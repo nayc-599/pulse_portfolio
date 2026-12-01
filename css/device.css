@@ -140,8 +140,12 @@
 .hero-opening .dhero__face,
 .hero-opening .hero__glow,
 .hero-opening .hero__cue { opacity: 0; }
-/* The ECG line, drawn by hero.js across the hero, behind the face. */
-.hero__ecg { position: absolute; pointer-events: none; overflow: visible; opacity: 0.4; }
+/* The ECG line, drawn by hero.js: its own layer at the very back of the
+   hero (z-index 0, behind the face and text at 1), never taking pointer
+   events. The hero is its own stacking context so none of this leaks out. */
+.dhero { isolation: isolate; }
+.dhero__inner { z-index: 1; }
+.hero__ecg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.4; }
 .hero__ecg path { fill: none; stroke: var(--ecg-colour); stroke-width: var(--ecg-stroke); stroke-linecap: round; stroke-linejoin: round; }
 /* Without JavaScript the grid is never built: a static lit face stands in. */
 .dhero__face-static { display: block; width: 358px; max-width: 70vw; height: auto; }

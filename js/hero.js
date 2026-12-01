@@ -142,8 +142,12 @@ if (root) {
 
   // The ECG line: across the hero's full width at the cube's vertical
   // centre, its beat's spike on the cube's centre, measured from where the
-  // cube actually is. Inserted before the hero's content, so the face draws
-  // over it. Returns the line and when (in ms) the pen reaches the beat.
+  // cube actually is. It is a full-size layer at the back of the hero (see
+  // .hero__ecg). The dot grid is mostly see-through, so the line is also
+  // cut where the cube is: a mask hides it inside the cube's bounds, faded
+  // in with the cube (setCut), so the beat is seen being drawn and the cube
+  // takes its place. Returns the line and when (in ms) the pen reaches the
+  // beat.
   function drawLine(gridRect, rootRect) {
     const W = root.clientWidth;
     const cx = gridRect.left - rootRect.left + gridRect.width / 2;
@@ -151,27 +155,36 @@ if (root) {
     const amp = gridRect.height * 0.16;            // the spike's height
     const bw = Math.min(180, gridRect.width * 0.5); // the beat's width
     const bx = cx - 0.44 * bw;                     // where the beat starts
-    let d = 'M0 ' + amp.toFixed(1) + ' L' + bx.toFixed(1) + ' ' + amp.toFixed(1);
-    for (const [a, h] of BEAT) d += ' L' + (bx + a * bw).toFixed(1) + ' ' + (amp + h * amp).toFixed(1);
-    d += ' L' + W + ' ' + amp.toFixed(1);
+    const at = (h) => (y + h * amp).toFixed(1);
+    let d = 'M0 ' + at(0) + ' L' + bx.toFixed(1) + ' ' + at(0);
+    for (const [a, h] of BEAT) d += ' L' + (bx + a * bw).toFixed(1) + ' ' + at(h);
+    d += ' L' + W + ' ' + at(0);
 
     const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'hero__ecg');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('width', W);
-    svg.setAttribute('height', (2 * amp).toFixed(1));
-    svg.style.left = '0px';
-    svg.style.top = (y - amp).toFixed(1) + 'px';
-    const path = document.createElementNS(NS, 'path');
-    path.setAttribute('d', d);
+    const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+    const svg = el('svg', { class: 'hero__ecg', 'aria-hidden': 'true', focusable: 'false' });
+    // The cut: white shows the line, the black box (the cube's bounds, a
+    // few px wider for the dots' glow) hides it, by the cube's opacity.
+    const pad = 4;
+    const mask = el('mask', { id: 'hero-ecg-cut', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: root.clientHeight });
+    mask.appendChild(el('rect', { x: 0, y: 0, width: W, height: root.clientHeight, fill: '#fff' }));
+    const cut = el('rect', {
+      x: (gridRect.left - rootRect.left - pad).toFixed(1), y: (gridRect.top - rootRect.top - pad).toFixed(1),
+      width: (gridRect.width + 2 * pad).toFixed(1), height: (gridRect.height + 2 * pad).toFixed(1),
+      fill: '#000', 'fill-opacity': 0,
+    });
+    mask.appendChild(cut);
+    const defs = el('defs', {});
+    defs.appendChild(mask);
+    svg.appendChild(defs);
+    const path = el('path', { d, mask: 'url(#hero-ecg-cut)' });
     svg.appendChild(path);
     root.insertBefore(svg, innerEl);
     const len = path.getTotalLength();
     path.style.strokeDasharray = len.toFixed(1);
     path.style.strokeDashoffset = len.toFixed(1);
     const lineMs = window.innerWidth < 768 ? LINE_SM_MS : LINE_MS;
-    return { svg, path, len, lineMs, beatAt: easeInOutAt(clamp(bx / len, 0, 1)) * lineMs };
+    return { svg, path, len, lineMs, beatAt: easeInOutAt(clamp(bx / len, 0, 1)) * lineMs, setCut: (v) => cut.setAttribute('fill-opacity', v.toFixed(3)) };
   }
 
   function fadeLine(line) {
@@ -263,6 +276,7 @@ if (root) {
       const appear = easeOut(clamp((t - L.beatAt) / CUBE_MS, 0, 1));
       faceEl.style.opacity = appear.toFixed(3);
       faceEl.style.scale = (CUBE_SCALE + (1 - CUBE_SCALE) * appear).toFixed(4);
+      L.setCut(appear);                              // the line gives way to the cube
       glowOp *= appear;
       // 3. At the right edge the line fades out.
       if (t >= L.lineMs && !L.faded) { L.faded = true; fadeLine(L); }
