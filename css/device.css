@@ -52,6 +52,10 @@
 :root footer { background: var(--night) !important; border-top: 0; margin-top: 0; }
 :root footer .pixel-grid { background: transparent; }   /* the face sits straight on the background */
 .footer-quiet { margin: 0; font: 400 14px/1.5 var(--font-sans); color: var(--ink-on-charcoal-62); }
+/* "Contact: address": the label in the footer's quiet text colour; the
+   address (a link once js/site.js has built it) never breaks mid-way. */
+.footer-contact { color: var(--ink-on-charcoal-62); }
+.footer-contact a, .footer-contact [data-contact-email] { white-space: nowrap; }
 
 /* LED plates sit on Ember, a step above Night, so a grid never vanishes. */
 :root .pixel-grid { background: var(--ember); }

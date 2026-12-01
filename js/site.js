@@ -16,3 +16,17 @@ if (progressFill) {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
+
+// Footer contact: the address is written "user [at] domain" in the HTML so
+// it isn't there to scrape as a plain address. Here it becomes a mailto:
+// link, styled like the footer's other links. Without JavaScript the
+// "[at]" text stays as it is.
+for (const el of document.querySelectorAll('[data-contact-email]')) {
+  const addr = el.textContent.trim().replace(/\s*\[at\]\s*/, '@');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) continue;
+  const a = document.createElement('a');
+  a.href = 'mailto:' + addr;
+  a.className = 'link-on-dark link-on-dark--underline';
+  a.textContent = addr;
+  el.replaceWith(a);
+}
