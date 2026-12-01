@@ -11,7 +11,7 @@ extraScripts:
 ---
 <main>
   <section class="hero dhero" aria-labelledby="hero-title">
-    <script>/* Home opening (js/hero.js): on the first home visit of a session, hide the copy before it paints so it can fade up once the face has lit. Removed by hero.js; the timer is a fallback if that never runs. */try{if(/[?&]intro=1(&|$)/.test(location.search)||(!sessionStorage.getItem('pulse-hero-played')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))){document.documentElement.classList.add('hero-opening');setTimeout(function(){document.documentElement.classList.remove('hero-opening')},4000)}}catch(e){}</script>
+    <script>/* Home opening (js/hero.js): on the first home visit of a session, start the hero empty (cube and copy hidden before they paint) so they can come in with the ECG line. Removed by hero.js; the timer is a fallback if that never runs. */try{if(/[?&]intro=1(&|$)/.test(location.search)||(!sessionStorage.getItem('pulse-hero-played')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))){document.documentElement.classList.add('hero-opening');setTimeout(function(){document.documentElement.classList.remove('hero-opening')},4000)}}catch(e){}</script>
     <span class="hero__glow" aria-hidden="true"></span>
     <div class="wrap dhero__inner">
       <div class="dhero__face" aria-hidden="true">

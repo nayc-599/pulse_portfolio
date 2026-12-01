@@ -131,15 +131,17 @@
   pointer-events: none;
 }
 /* Home opening (js/hero.js). On a first visit the head script in
-   index.html adds .hero-opening before the copy paints, so the copy (and
-   the scroll cue) start hidden; hero.js removes it once the face has lit
-   and the ECG line has drawn, and the copy fades up on the scroll-reveal
-   timing. Without the class nothing is hidden. */
+   index.html adds .hero-opening before anything paints, so the hero starts
+   empty: no cube, glow, copy or scroll cue. hero.js brings the cube in as
+   the ECG line's beat is drawn, then removes the class so the copy fades
+   up on the scroll-reveal timing. Without the class nothing is hidden. */
 .hero__copy { transition: opacity var(--reveal-dur) var(--reveal-ease), translate var(--reveal-dur) var(--reveal-ease); }
 .hero-opening .hero__copy { opacity: 0; translate: 0 var(--reveal-shift); }
+.hero-opening .dhero__face,
+.hero-opening .hero__glow,
 .hero-opening .hero__cue { opacity: 0; }
-/* The ECG line, drawn by hero.js between the face and the headline. */
-.hero__ecg { position: absolute; pointer-events: none; overflow: visible; opacity: 0.35; }
+/* The ECG line, drawn by hero.js across the hero, behind the face. */
+.hero__ecg { position: absolute; pointer-events: none; overflow: visible; opacity: 0.4; }
 .hero__ecg path { fill: none; stroke: var(--ecg-colour); stroke-width: var(--ecg-stroke); stroke-linecap: round; stroke-linejoin: round; }
 /* Without JavaScript the grid is never built: a static lit face stands in. */
 .dhero__face-static { display: block; width: 358px; max-width: 70vw; height: auto; }

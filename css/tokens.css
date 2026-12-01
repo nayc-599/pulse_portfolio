@@ -111,12 +111,15 @@
   --hover-lift: 3px;                               /* captions rise this far on hover */
   --page-fade: 200ms;                              /* cross-fade between pages */
 
-  /* Home opening (js/hero.js), once per visit: the face lights, an ECG
-     line draws towards the headline, then fades as the text fades up
-     (on the reveal timing above). */
-  --opening-light: 350ms;                          /* face, dim to fully lit */
-  --opening-line: 1200ms;                          /* ECG line drawing */
-  --opening-fade: 600ms;                           /* ECG line fading out */
+  /* Home opening (js/hero.js), once per visit: an ECG line draws across
+     the hero, the cube appears as its beat is drawn, the line fades and
+     the text fades up (on the reveal timing above). */
+  --opening-line: 1600ms;                          /* ECG line drawing, left to right */
+  --opening-line-sm: 1200ms;                       /* ...on phones, where the line is shorter */
+  --opening-cube: 450ms;                           /* cube fading in as the beat is drawn */
+  --opening-cube-scale: 0.94;                      /* ...growing from this scale to 1 */
+  --opening-fade: 600ms;                           /* ECG line fading out at the right edge */
+  --opening-text-gap: 200ms;                       /* text starts this long after the line ends */
 
   /* ECG line: one colour and stroke for every ECG trace on the site. */
   --ecg-colour: var(--amber);
