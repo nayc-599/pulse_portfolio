@@ -1,28 +1,29 @@
 // Home page hero: wake-on-input, blink, idle, and mouse-tracking face.
 // Builds on the shared pixel-grid primitives rather than re-implementing them.
 //
-// The intro (hero-cube.js: a shutter opens at screen centre onto the dot
-// cube, which glides into the face's place, turns and settles into the
-// face) plays once per browser session. Scrolling, clicking, pressing a key
-// or resizing during it skips straight to the final state. Later visits in
-// the same session show the final layout at once: the text is there, and
-// the face rests asleep until the first input, as before. Reduced motion
-// shows the final state with no motion at all.
+// The opening plays on the first home visit of a browser session (about 2s,
+// once): the face goes from dim to fully lit, a faint ECG line draws from
+// the face towards the headline with one beat near its start, then the line
+// fades while the hero text fades up. On phones (face above the text) there
+// is no line: the face lights and the text fades in. Later visits in the
+// same session show the text at once and the face rests asleep until the
+// first input, as before. Reduced motion: face lit and text shown at once.
+// Without JavaScript the copy is never hidden and index.html shows a static
+// lit face.
 //
 // Device layout: the face sits left of the text (stacked under 768px), so
 // the grid is sized by viewport width (13 / 9 / 7px cells) rather than by
-// the hero's height, and the cube glides from screen centre to the left.
+// the hero's height.
 
 import { makeGrid, paint, face, clamp, lerp, glancesOnOwn, makeGlance } from './pixel-grid.js';
-import { createCubeIntro, INTRO_SECONDS } from './hero-cube.js';
 
-// Debug override: ?intro=1 always plays the full intro, ignoring the
-// session flag and reduced motion. Harmless, so it stays in.
+// Debug override: ?intro=1 always plays the opening, ignoring the session
+// flag and reduced motion. Harmless, so it stays in.
 let FORCE_INTRO = false;
 try { FORCE_INTRO = new URLSearchParams(window.location.search).get('intro') === '1'; } catch { /* old browser */ }
 
 const PLAYED_KEY = 'pulse-hero-played';
-function introWanted() {
+function openingWanted() {
   let played = false;
   try { played = sessionStorage.getItem(PLAYED_KEY) === '1'; } catch { /* storage blocked: play */ }
   try { sessionStorage.setItem(PLAYED_KEY, '1'); } catch { /* fine */ }
@@ -33,6 +34,7 @@ function introWanted() {
 // devices. It now steps by real elapsed time; this rescales a per-frame
 // lerp fraction to match, so at a steady 60fps nothing changes.
 const follow = (k, dt) => 1 - Math.pow(1 - k, dt * 60);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
 // As the page scrolls past the hero, the face tips back and drifts up a
 // little: at most TILT_DEG and DRIFT_PX once the hero has scrolled away,
@@ -40,10 +42,26 @@ const follow = (k, dt) => 1 - Math.pow(1 - k, dt * 60);
 const TILT_DEG = 7;
 const DRIFT_PX = 18;
 
+// Opening timings come from tokens.css (--opening-*, --reveal-*).
+const css = getComputedStyle(document.documentElement);
+const ms = (name, fallback) => parseFloat(css.getPropertyValue(name)) || fallback;
+const LIGHT_MS = ms('--opening-light', 350);
+const LINE_MS = ms('--opening-line', 1200);
+const FADE_MS = ms('--opening-fade', 600);
+const TEXT_MS = ms('--reveal-dur', 500);
+const SHIFT_PX = ms('--reveal-shift', 16);
+const DIM = 0.3;                         // the face's brightness before it lights (its asleep level)
+
+// One heartbeat on the ECG line, as (along, height) pairs: along in 0..1 of
+// the beat's width, height in units of the spike (negative is up): a small
+// P wave, the QRS spike and a T wave, flat either side.
+const BEAT = [[0, 0], [0.08, -0.12], [0.16, 0], [0.3, 0], [0.36, 0.15], [0.44, -1], [0.52, 0.45], [0.58, 0], [0.72, 0], [0.82, -0.2], [0.92, 0], [1, 0]];
+
 const root = document.querySelector('.hero');
 if (root) {
   const gridEl = root.querySelector('.hero__grid');
   const copyEl = root.querySelector('.hero__copy');
+  const titleEl = root.querySelector('.dhero__title');
   const glowEl = root.querySelector('.hero__glow');
   const cueEl = root.querySelector('.hero__cue');
   const faceEl = root.querySelector('.dhero__face');
@@ -67,8 +85,10 @@ if (root) {
   // Touch screens: no pointer to follow, so the eyes glance around slowly.
   const glance = !rm && glancesOnOwn() ? makeGlance() : null;
 
-  let intro = !rm && grid && introWanted() ? createCubeIntro(root, grid) : null;
-  let introState = null;
+  // The opening's clock and state, or null once it is over (or not wanted).
+  // textAt is when the copy fades up: after the line on desktop, straight
+  // after the face lights on phones.
+  let opening = !rm && grid && openingWanted() ? { t0: null, line: null, lineTried: false, textAt: Infinity, shown: false } : null;
 
   function fitHero() {
     if (!grid || !gridEl) return;
@@ -97,51 +117,89 @@ if (root) {
         glowEl.style.height = sz + 'px';
       }
     }
-    // The shutter covers the whole section, so it follows any resize.
-    if (intro) intro.resize(cell);
   }
 
   // The glow sits on the grid's centre, not at a fixed share of the section
-  // (the copy below the grid pushes it above the section's middle), offset
-  // by (ox, oy) while the cube's silhouette is off-centre. Its heartbeat
-  // scale pivots on the grid's centre, the point the cube pumps around and
-  // the grid scales about once the face has landed, so all three share one
-  // origin. The rects are passed in, measured before any style writes.
+  // (the copy below the grid pushes it above the section's middle).
   // Positioned by transform alone (left/top pinned at 0), so moving it
-  // every frame never triggers layout. The rects include the grid's own
-  // transform, so the glow also follows the cube's glide into place.
-  function placeGlow(gridRect, rootRect, ox, oy, scale) {
+  // every frame never triggers layout. The rects are passed in, measured
+  // before any style writes.
+  function placeGlow(gridRect, rootRect) {
     if (!glowEl) return;
     const half = state.glowSize / 2;
     const gx = gridRect.left - rootRect.left + gridRect.width / 2;
     const gy = gridRect.top - rootRect.top + gridRect.height / 2;
-    glowEl.style.transformOrigin = (half - ox).toFixed(1) + 'px ' + (half - oy).toFixed(1) + 'px';
-    glowEl.style.transform = 'translate(' + (gx + ox - half).toFixed(1) + 'px,' + (gy + oy - half).toFixed(1) + 'px)'
-      + (scale !== 1 ? ' scale(' + scale.toFixed(4) + ')' : '');
+    glowEl.style.transform = 'translate(' + (gx - half).toFixed(1) + 'px,' + (gy - half).toFixed(1) + 'px)';
   }
 
-  // Straight to the intro's final state: face in place, content visible,
-  // with no fade (the copy's 2.4s transition is suspended for one change).
-  function skipIntro() {
-    if (!intro) return;
-    intro.skip();
-    intro = null;
-    introState = null;
-    gridEl.style.transform = '';
-    gridEl.style.willChange = '';
-    if (copyEl) {
-      copyEl.style.transition = 'none';
-      copyEl.style.opacity = '1';
-      requestAnimationFrame(() => requestAnimationFrame(() => { copyEl.style.transition = ''; }));
-    }
-    state.blinkAt = Date.now() + 4000 + Math.random() * 4000;
+  // The ECG line: from just right of the face to just short of the
+  // headline, at the headline's height (kept within the face's middle
+  // band), drawn left to right. Only where the gap is wide enough to read
+  // as a line (desktop: about 70px); tablets and phones skip it.
+  function drawLine() {
+    if (window.innerWidth < 768 || !titleEl || !grid) return null;
+    const r = root.getBoundingClientRect();
+    const g = gridEl.getBoundingClientRect();
+    const t = titleEl.getBoundingClientRect();
+    const x0 = g.right - r.left + 10;
+    const x1 = t.left - r.left - 14;
+    const w = x1 - x0;
+    if (w < 56) return null;
+    // The copy is still shifted down by the reveal offset; measure without it.
+    const titleMid = t.top + t.height / 2 - SHIFT_PX;
+    const y = clamp(titleMid, g.top + g.height * 0.2, g.bottom - g.height * 0.2) - r.top;
+    const amp = Math.min(12, g.height * 0.04);   // the spike's height, in proportion to a short line
+    const bw = Math.min(30, w * 0.4);       // the beat's width
+    const bx = w * 0.12;                    // near the start of the line
+    let d = 'M0 ' + amp + ' L' + bx.toFixed(1) + ' ' + amp;
+    for (const [a, h] of BEAT) d += ' L' + (bx + a * bw).toFixed(1) + ' ' + (amp + h * amp).toFixed(1);
+    d += ' L' + w.toFixed(1) + ' ' + amp;
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'hero__ecg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', w.toFixed(1));
+    svg.setAttribute('height', (2 * amp).toFixed(1));
+    svg.style.left = x0.toFixed(1) + 'px';
+    svg.style.top = (y - amp).toFixed(1) + 'px';
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    root.appendChild(svg);
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len.toFixed(1);
+    path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: LINE_MS, easing: 'linear', fill: 'both' });
+    return svg;
+  }
+
+  function fadeLine(svg) {
+    if (!svg) return;
+    const a = svg.animate([{ opacity: getComputedStyle(svg).opacity }, { opacity: 0 }], { duration: FADE_MS, easing: 'ease-out', fill: 'forwards' });
+    a.onfinish = () => svg.remove();
+  }
+
+  // The copy fades up (its transition is in device.css).
+  function showText() {
+    if (!opening || opening.shown) return;
+    opening.shown = true;
+    document.documentElement.classList.remove('hero-opening');
+    fadeLine(opening.line);
+  }
+
+  // Straight to the end: face lit, line gone, text shown.
+  function finishOpening() {
+    if (!opening) return;
+    if (opening.line) opening.line.remove();
+    opening.line = null;
+    showText();
+    opening = null;
   }
 
   function wake() {
     if (state.awake) return;
     state.awake = true;
     state.brightT = 1;
-    if (copyEl) copyEl.style.opacity = '1';
   }
 
   function frame(ts) {
@@ -158,8 +216,7 @@ if (root) {
     const target = closed ? 1 : Math.sin(clamp(state.blinking, 0, 1) * Math.PI);
     state.blink = lerp(state.blink, target, follow(closed ? 0.05 : 0.35, dt));
 
-    // Measured before the intro writes 576 cell styles this frame; reading
-    // it after them would force a relayout of all of them.
+    // Measured before this frame writes any styles.
     let rect = null, rootRect = null;
     if (grid && grid.el) {
       rect = grid.el.getBoundingClientRect();
@@ -177,45 +234,40 @@ if (root) {
     // How far the hero has scrolled away, 0..1 (read with the rects above,
     // before this frame writes any styles).
     const away = clamp(window.scrollY / Math.max(1, root.offsetHeight), 0, 1);
-    // Until the cube has landed the gaze is held centred: tracked eyes reach
-    // grid columns 4-5 and 18-19, which are cube side-face dots, not the
-    // front face the face lands from.
-    const holdGaze = intro && !(introState && introState.landed);
     const eyeK = glance ? 0.06 : 0.35;               // a glance is slower than following the pointer
-    state.eye.x = lerp(state.eye.x, holdGaze ? 0 : state.eye.tx, follow(eyeK, dt));
-    state.eye.y = lerp(state.eye.y, holdGaze ? 0 : state.eye.ty, follow(eyeK, dt));
+    state.eye.x = lerp(state.eye.x, state.eye.tx, follow(eyeK, dt));
+    state.eye.y = lerp(state.eye.y, state.eye.ty, follow(eyeK, dt));
 
     const breath = 0.5 + 0.5 * Math.sin(state.time * 2 * Math.PI / 10);
     state.brightT = !state.awake ? 0.30 : idle ? 0.34 : 0.86 + 0.14 * breath;
     state.bright = lerp(state.bright, state.brightT, follow(0.05, dt));
 
-    face(grid, { dx: state.eye.x, dy: state.eye.y, blink: state.blink, flat: 0 });
-
     let glowOp = state.awake ? (idle ? 0.32 : 0.55 + breath * 0.45) : 0.22;
     let cueOp = state.awake ? 0.45 + breath * 0.4 : 0.25;
-    let glowX = 0, glowY = 0, glowScale = 1;
-    if (intro) {
-      introState = intro.frame(ts, state.bright);
-      const { pulse, landed, finished, glowMul, reveal } = introState;
-      if (landed) paint(grid, grid.buf, state.bright * (1 + 0.16 * pulse));
-      // The grid is the wrapper the cube glides on (translate), and once the
-      // face has landed it also carries the beat (scale, about its centre).
-      const { offX, offY } = introState;
-      const moved = Math.abs(offX) > 0.05 || Math.abs(offY) > 0.05;
-      const beatScale = landed && pulse > 0.001;
-      gridEl.style.transform = (moved ? 'translate(' + offX.toFixed(2) + 'px,' + offY.toFixed(2) + 'px)' : '')
-        + (beatScale ? ' scale(' + (1 + 0.02 * pulse).toFixed(4) + ')' : '');
-      if (reveal > 0 && copyEl && copyEl.style.opacity !== '1') copyEl.style.opacity = '1';
-      glowOp = clamp(glowOp * glowMul * (1 + 0.6 * pulse), 0, 1);
-      cueOp *= reveal;
-      glowX = introState.cx; glowY = introState.cy;
-      if (pulse > 0.001) glowScale = 1 + 0.06 * pulse;
-      if (finished) { intro = null; introState = null; gridEl.style.transform = ''; gridEl.style.willChange = ''; }
-    } else {
-      paint(grid, grid.buf, state.bright);
+
+    if (opening) {
+      if (opening.t0 === null) opening.t0 = ts;
+      const t = ts - opening.t0;
+      // 1. The face lights, dim to its resting brightness.
+      const lit = easeInOut(clamp(t / LIGHT_MS, 0, 1));
+      state.bright = lerp(DIM, state.brightT, lit);
+      glowOp *= lit;
+      // 2. Then the line draws (desktop), or straight on to the text (phones).
+      if (t >= LIGHT_MS && !opening.lineTried) {
+        opening.lineTried = true;
+        opening.line = drawLine();
+        opening.textAt = LIGHT_MS + (opening.line ? LINE_MS : 0);
+      }
+      // 3. The line fades as the text fades up; the cue comes in with it.
+      if (t >= opening.textAt) showText();
+      cueOp *= opening.shown ? clamp((t - opening.textAt) / TEXT_MS, 0, 1) : 0;
+      if (opening.shown && t >= opening.textAt + Math.max(FADE_MS, TEXT_MS)) opening = null;
     }
 
-    // Scroll tilt, on the face's column (the intro moves the grid inside it).
+    face(grid, { dx: state.eye.x, dy: state.eye.y, blink: state.blink, flat: 0 });
+    paint(grid, grid.buf, state.bright);
+
+    // Scroll tilt, on the face's column.
     state.tilt = lerp(state.tilt, away, follow(0.12, dt));
     if (faceEl && Math.abs(state.tilt - state.tiltShown) > 0.0005) {
       state.tiltShown = state.tilt;
@@ -223,7 +275,7 @@ if (root) {
         : 'perspective(900px) translateY(' + (-DRIFT_PX * state.tilt).toFixed(2) + 'px) rotateX(' + (TILT_DEG * state.tilt).toFixed(2) + 'deg)';
     }
 
-    if (rect) placeGlow(rect, rootRect, glowX, glowY, glowScale);
+    if (rect) placeGlow(rect, rootRect);
     if (glowEl) glowEl.style.opacity = glowOp.toFixed(3);
     if (cueEl) cueEl.style.opacity = cueOp.toFixed(3);
   }
@@ -237,16 +289,17 @@ if (root) {
     glowEl.style.willChange = 'transform, opacity';
   }
 
-  if (rm) {
+  if (rm || !grid) {
     state.awake = true; state.bright = 1; state.blink = 0;
-    face(grid, { dx: 0, dy: 0, blink: 0, flat: 0 });
-    paint(grid, grid.buf, 1);
-    if (copyEl) copyEl.style.opacity = '1';
+    if (grid) {
+      face(grid, { dx: 0, dy: 0, blink: 0, flat: 0 });
+      paint(grid, grid.buf, 1);
+    }
     if (glowEl) glowEl.style.opacity = '0.6';
     if (cueEl) cueEl.style.opacity = '0.7';
     // No frame loop here, so place the glow now and again whenever the
     // layout can shift: on resize, and once web fonts have set the copy.
-    const placeStatic = () => { if (gridEl) placeGlow(gridEl.getBoundingClientRect(), root.getBoundingClientRect(), 0, 0, 1); };
+    const placeStatic = () => { if (gridEl) placeGlow(gridEl.getBoundingClientRect(), root.getBoundingClientRect()); };
     placeStatic();
     window.addEventListener('resize', placeStatic);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeStatic);
@@ -258,40 +311,33 @@ if (root) {
     window.addEventListener('keydown', onAny);
 
     // Back/forward from the bfcache resumes this page exactly as it was
-    // left, possibly mid-intro, without re-running this script. Show the
-    // resting face instead of resuming the intro where it stopped.
-    window.addEventListener('pageshow', (e) => { if (e.persisted) skipIntro(); });
+    // left, possibly mid-opening, without re-running this script: show the
+    // end state. A resize while the line is up would strand it, so that
+    // ends the opening too. (Not otherwise: phones fire resize as the
+    // address bar moves.)
+    window.addEventListener('pageshow', (e) => { if (e.persisted) finishOpening(); });
+    window.addEventListener('resize', () => { if (opening && opening.line) finishOpening(); });
 
-    if (intro) {
-      // Any deliberate input during the intro skips it. (Pointer movement
-      // alone doesn't: it only wakes the face, as before.)
-      for (const type of ['scroll', 'wheel', 'touchmove', 'pointerdown', 'keydown']) {
-        window.addEventListener(type, skipIntro, { passive: true });
-      }
-      gridEl.style.willChange = 'transform';
-      if (copyEl) copyEl.style.opacity = '0';
-      window.addEventListener('resize', skipIntro, { once: true });
-
-      // The intro's face lands awake: eyes open, full resting brightness,
-      // no blink until the beat has died away. The copy is revealed when the
-      // cube arrives in place (the intro's reveal), not on wake().
+    if (opening) {
+      // The opening's face is awake from the start, eyes open; no blink
+      // until it is over.
       state.awake = true;
       state.blink = 0;
-      state.brightT = state.bright = 0.93;
-      state.blinkAt = Date.now() + INTRO_SECONDS * 1000 + 4000 + Math.random() * 4000;
+      state.bright = DIM;
+      state.blinkAt = Date.now() + LIGHT_MS + LINE_MS + FADE_MS + 4000 + Math.random() * 4000;
     } else {
-      if (copyEl) { copyEl.style.transition = 'none'; copyEl.style.opacity = '1'; requestAnimationFrame(() => requestAnimationFrame(() => { copyEl.style.transition = ''; })); }
       setTimeout(wake, 4500);
     }
 
-    // One frame now, as before, so the first paint is the face (or the
-    // closed shutter) rather than an empty grid.
+    // One frame now, so the first paint is the face rather than an empty grid.
     const loop = (ts) => { frame(ts); requestAnimationFrame(loop); };
     frame(performance.now());
     requestAnimationFrame(loop);
   }
-}
 
-// The head script hides the copy until this runs; from here the inline
-// styles above decide.
-document.documentElement.classList.remove('hero-intro');
+  // The head script hides the copy for the opening; with no opening to run
+  // (a later visit, reduced motion), show it now.
+  if (!opening) document.documentElement.classList.remove('hero-opening');
+} else {
+  document.documentElement.classList.remove('hero-opening');
+}

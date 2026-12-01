@@ -94,7 +94,6 @@
   --dur-lightbox: 260ms;
   --dur-nav: 400ms;
   --dur-hover: 900ms;
-  --dur-copy: 2400ms;
   --dur-breath: 10s;
 
   /* Scroll reveals (js/reveal.js, rules in components.css). One timing for
@@ -111,4 +110,15 @@
   --hover-scale: 1.02;                             /* gallery and journal images on hover */
   --hover-lift: 3px;                               /* captions rise this far on hover */
   --page-fade: 200ms;                              /* cross-fade between pages */
+
+  /* Home opening (js/hero.js), once per visit: the face lights, an ECG
+     line draws towards the headline, then fades as the text fades up
+     (on the reveal timing above). */
+  --opening-light: 350ms;                          /* face, dim to fully lit */
+  --opening-line: 1200ms;                          /* ECG line drawing */
+  --opening-fade: 600ms;                           /* ECG line fading out */
+
+  /* ECG line: one colour and stroke for every ECG trace on the site. */
+  --ecg-colour: var(--amber);
+  --ecg-stroke: 1.5px;
 }
