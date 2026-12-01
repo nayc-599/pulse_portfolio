@@ -5,7 +5,7 @@
 {% from "journal-thumb.njk" import journalThumb %}
 {% from "byline.njk" import byline %}
 {% macro journalCard(post, titleSize) %}
-<li class="journal-entry rule-top--list" data-category="{{ post.data.category }}">
+<li class="journal-entry rule-top--list" data-reveal data-category="{{ post.data.category }}">
   <a href="{{ post.url }}" class="journal-entry__link hover-shift">
     {{ journalThumb(post, 7, 6, 2) }}
     <span style="display:flex;flex-direction:column;gap:9px;min-width:0">

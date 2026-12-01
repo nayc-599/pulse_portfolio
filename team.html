@@ -29,8 +29,7 @@ banner:
     <div class="page-hero__intro">
       <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;max-width:70ch">
         <img class="page-hero__on-photo" src="/assets/brand/mdn-mark-white.png" alt="Monash DeepNeuron" style="height:34px;width:auto;margin-top:6px" />
-        <img class="page-hero__on-page mdn-mark--light" src="/assets/brand/mdn-mark-purple.png" alt="Monash DeepNeuron" style="height:34px;width:auto;margin-top:6px" />
-        <img class="page-hero__on-page mdn-mark--dark" src="/assets/brand/mdn-mark-white.png" alt="Monash DeepNeuron" style="height:34px;width:auto;margin-top:6px" />
+        <img class="page-hero__on-page" src="/assets/brand/mdn-mark-white.png" alt="Monash DeepNeuron" style="height:34px;width:auto;margin-top:6px" />
         <p class="page-hero__lede" style="flex:1 1 380px;min-width:0">We meet one evening a week on Zoom, inside <a href="https://deepneuron.org">Monash DeepNeuron</a>, Monash University's premier team in Artificial Intelligence and Optimised Computing. Nobody here has built a medical device before, which is roughly the point: this is a place to learn in public, and Pulse is what we chose to learn on.</p>
       </div>
     </div>
@@ -41,7 +40,7 @@ banner:
   <section aria-label="Team members">
   <div class="team-grid">
     <ul class="team-grid__members" role="list" aria-label="Team members">
-      <li class="rule-top" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
+      <li class="rule-top" data-reveal style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
         <img src="/media/naychi-avatar.jpg" alt="Nay Chi Moe Htet" width="72" height="72" loading="lazy" style="flex:0 0 72px;width:72px;height:72px;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block" />
         <span style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:14px">
           <span style="display:flex;flex-direction:column;gap:6px">
@@ -52,7 +51,7 @@ banner:
           <a href="https://www.linkedin.com/in/nay-chi-m-612005355/" target="_blank" rel="noopener noreferrer" class="is-plain social-link" style="font-variant-numeric:tabular-nums;align-self:flex-start;margin-top:auto;font: 400 12px/1 var(--font-sans);letter-spacing:0;text-transform:none;text-decoration:none">LinkedIn</a>
         </span>
       </li>
-      <li class="rule-top" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
+      <li class="rule-top" data-reveal style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
         <img src="/media/amelie-avatar.jpg" alt="Amelie Haigh" width="72" height="72" loading="lazy" style="flex:0 0 72px;width:72px;height:72px;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block" />
         <span style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:14px">
           <span style="display:flex;flex-direction:column;gap:6px">
@@ -63,7 +62,7 @@ banner:
           <a href="https://www.linkedin.com/in/amelie-haigh-6a5154340/" target="_blank" rel="noopener noreferrer" class="is-plain social-link" style="font-variant-numeric:tabular-nums;align-self:flex-start;margin-top:auto;font: 400 12px/1 var(--font-sans);letter-spacing:0;text-transform:none;text-decoration:none">LinkedIn</a>
         </span>
       </li>
-      <li class="rule-top" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
+      <li class="rule-top" data-reveal style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
         <img src="/media/aaron-avatar.jpg" alt="Aaron Ryan" width="72" height="72" loading="lazy" style="flex:0 0 72px;width:72px;height:72px;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block" />
         <span style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:14px">
           <span style="display:flex;flex-direction:column;gap:6px">
@@ -74,7 +73,7 @@ banner:
           <a href="https://www.linkedin.com/in/aaron-ryan-872900353/" target="_blank" rel="noopener noreferrer" class="is-plain social-link" style="font-variant-numeric:tabular-nums;align-self:flex-start;margin-top:auto;font: 400 12px/1 var(--font-sans);letter-spacing:0;text-transform:none;text-decoration:none">LinkedIn</a>
         </span>
       </li>
-      <li class="rule-top" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
+      <li class="rule-top" data-reveal style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
         <img src="/media/chris-avatar.jpg" alt="Christopher Darsono" width="72" height="72" loading="lazy" style="flex:0 0 72px;width:72px;height:72px;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block" />
         <span style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:14px">
           <span style="display:flex;flex-direction:column;gap:6px">
@@ -87,7 +86,7 @@ banner:
       </li>
       {#- TODO(team): add Nageeb's LinkedIn URL here. The LINKEDIN link stays hidden while this is empty. -#}
       {% set nageebLinkedin = "" %}
-      <li class="rule-top" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
+      <li class="rule-top" data-reveal style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
         <img src="/media/nageeb-avatar.jpg" alt="Nageeb Moin" width="72" height="72" loading="lazy" style="flex:0 0 72px;width:72px;height:72px;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block" />
         <span style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:14px">
           <span style="display:flex;flex-direction:column;gap:6px">
@@ -100,7 +99,7 @@ banner:
       </li>
     </ul>
     {#- The project card shares the grid but sits outside the member list, so it is never counted as a person. -#}
-    <div class="rule-top team-grid__project" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
+    <div class="rule-top team-grid__project" data-reveal style="display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px;padding-top:22px;min-width:0">
       <span class="pixel-grid" data-pixel-grid data-pattern="face" data-n="5" aria-hidden="true" style="flex:0 0 72px;width:72px;height:72px">
         <span class="pixel-grid__cells" style="display:grid;grid-template-columns:repeat(5,10px);grid-auto-rows:10px;gap:3px"></span>
       </span>

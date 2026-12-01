@@ -13,7 +13,7 @@
 // the grid is sized by viewport width (13 / 9 / 7px cells) rather than by
 // the hero's height, and the cube glides from screen centre to the left.
 
-import { makeGrid, paint, face, clamp, lerp } from './pixel-grid.js';
+import { makeGrid, paint, face, clamp, lerp, glancesOnOwn, makeGlance } from './pixel-grid.js';
 import { createCubeIntro, INTRO_SECONDS } from './hero-cube.js';
 
 // Debug override: ?intro=1 always plays the full intro, ignoring the
@@ -34,12 +34,19 @@ function introWanted() {
 // lerp fraction to match, so at a steady 60fps nothing changes.
 const follow = (k, dt) => 1 - Math.pow(1 - k, dt * 60);
 
+// As the page scrolls past the hero, the face tips back and drifts up a
+// little: at most TILT_DEG and DRIFT_PX once the hero has scrolled away,
+// eased (never snapped) towards the scroll position.
+const TILT_DEG = 7;
+const DRIFT_PX = 18;
+
 const root = document.querySelector('.hero');
 if (root) {
   const gridEl = root.querySelector('.hero__grid');
   const copyEl = root.querySelector('.hero__copy');
   const glowEl = root.querySelector('.hero__glow');
   const cueEl = root.querySelector('.hero__cue');
+  const faceEl = root.querySelector('.dhero__face');
 
   const rm = !FORCE_INTRO && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const grid = makeGrid(gridEl, 24, true);
@@ -55,7 +62,10 @@ if (root) {
     lastTs: 0,
     heroCell: null,
     glowSize: 460,
+    tilt: 0, tiltShown: 0,
   };
+  // Touch screens: no pointer to follow, so the eyes glance around slowly.
+  const glance = !rm && glancesOnOwn() ? makeGlance() : null;
 
   let intro = !rm && grid && introWanted() ? createCubeIntro(root, grid) : null;
   let introState = null;
@@ -159,12 +169,21 @@ if (root) {
       state.eye.tx = clamp(dx * 2.2, -2, 2);
       state.eye.ty = clamp(dy * 1.6, -1.5, 1.5);
     }
+    if (glance) {
+      const at = glance(now);
+      state.eye.tx = at.x * 2;
+      state.eye.ty = at.y * 1.5;
+    }
+    // How far the hero has scrolled away, 0..1 (read with the rects above,
+    // before this frame writes any styles).
+    const away = clamp(window.scrollY / Math.max(1, root.offsetHeight), 0, 1);
     // Until the cube has landed the gaze is held centred: tracked eyes reach
     // grid columns 4-5 and 18-19, which are cube side-face dots, not the
     // front face the face lands from.
     const holdGaze = intro && !(introState && introState.landed);
-    state.eye.x = lerp(state.eye.x, holdGaze ? 0 : state.eye.tx, follow(0.35, dt));
-    state.eye.y = lerp(state.eye.y, holdGaze ? 0 : state.eye.ty, follow(0.35, dt));
+    const eyeK = glance ? 0.06 : 0.35;               // a glance is slower than following the pointer
+    state.eye.x = lerp(state.eye.x, holdGaze ? 0 : state.eye.tx, follow(eyeK, dt));
+    state.eye.y = lerp(state.eye.y, holdGaze ? 0 : state.eye.ty, follow(eyeK, dt));
 
     const breath = 0.5 + 0.5 * Math.sin(state.time * 2 * Math.PI / 10);
     state.brightT = !state.awake ? 0.30 : idle ? 0.34 : 0.86 + 0.14 * breath;
@@ -194,6 +213,14 @@ if (root) {
       if (finished) { intro = null; introState = null; gridEl.style.transform = ''; gridEl.style.willChange = ''; }
     } else {
       paint(grid, grid.buf, state.bright);
+    }
+
+    // Scroll tilt, on the face's column (the intro moves the grid inside it).
+    state.tilt = lerp(state.tilt, away, follow(0.12, dt));
+    if (faceEl && Math.abs(state.tilt - state.tiltShown) > 0.0005) {
+      state.tiltShown = state.tilt;
+      faceEl.style.transform = state.tilt < 0.001 ? ''
+        : 'perspective(900px) translateY(' + (-DRIFT_PX * state.tilt).toFixed(2) + 'px) rotateX(' + (TILT_DEG * state.tilt).toFixed(2) + 'deg)';
     }
 
     if (rect) placeGlow(rect, rootRect, glowX, glowY, glowScale);

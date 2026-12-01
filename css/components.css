@@ -730,9 +730,6 @@ main section[id] { scroll-margin-top: 74px; }
  font-variant-numeric: tabular-nums; }
 
 /* Image placeholder texture (Brand Kit §6) */
-.placeholder-tile {
-  background: repeating-linear-gradient(135deg, var(--bone-2) 0 8px, var(--placeholder-bone-alt) 8px 16px);
-}
 .placeholder-tile--dark {
   background: repeating-linear-gradient(135deg, var(--placeholder-charcoal) 0 10px, var(--placeholder-charcoal-alt) 10px 20px);
 }
@@ -1258,3 +1255,67 @@ main section[id] { scroll-margin-top: 74px; }
 .eyebrow .is-plain { font-size: 14px !important; font-weight: 500; }
 .fig-cap { font: 400 14px/1.5 var(--font-sans); letter-spacing: 0; color: var(--ink-body); }
 .fig-num { font: 400 12px/1 var(--font-sans); letter-spacing: 0; color: var(--ink-muted); margin-right: 6px;  font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- Scroll reveals
+   Mark an element with data-reveal and it fades in and rises into place the
+   first time it scrolls into view (js/reveal.js; timing tokens in
+   tokens.css). data-reveal="banner" is the page-top banner photo: a fade
+   and a slight settle once it has loaded. Remove the attribute and the
+   element simply shows.
+
+   Nothing is hidden unless the script has run: the hidden state only applies
+   under html.reveal-on, which js/reveal.js adds after marking everything
+   already on screen as shown. Reduced motion, and print, never hide anything.
+   translate/scale (not transform) so an element's own transform, such as a
+   hover shift, is never overridden. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-on [data-reveal]:not([data-reveal="banner"]):not(.is-shown) {
+    opacity: 0;
+    translate: 0 var(--reveal-shift);
+  }
+  .reveal-on [data-reveal].is-revealing {
+    transition:
+      opacity var(--reveal-dur) var(--reveal-ease) var(--reveal-delay, 0ms),
+      translate var(--reveal-dur) var(--reveal-ease) var(--reveal-delay, 0ms);
+  }
+  .reveal-on [data-reveal="banner"].is-waiting { opacity: 0; }
+  .reveal-on [data-reveal="banner"].is-settling { animation: banner-settle var(--banner-dur) var(--reveal-ease) both; }
+}
+@keyframes banner-settle {
+  from { opacity: 0; scale: var(--banner-scale); }
+  to { opacity: 1; scale: 1; }
+}
+
+/* ---------------------------------------------------------------- page cross-fade
+   A short cross-fade between pages (View Transitions). Browsers without it
+   just load the next page as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--page-fade);
+    animation-timing-function: var(--reveal-ease);
+  }
+}
+
+/* ---------------------------------------------------------------- image hover
+   Media gallery and journal images ease up to --hover-scale inside their
+   frame (which clips them), and the caption rises a little. Mouse and
+   trackpad only: nothing on touch, nothing with reduced motion. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .media-tile__img,
+  .media-thumb img {
+    transition: scale var(--hover-dur) var(--reveal-ease), filter var(--dur-hover) var(--ease);
+  }
+  .media-tile__meta,
+  .journal-entry__link > span:not(.media-thumb),
+  .journal-featured a > span:not(.media-thumb) {
+    transition: translate var(--hover-dur) var(--reveal-ease);
+  }
+  .media-tile:hover .media-tile__img,
+  .journal-entry__link:hover .media-thumb img,
+  .journal-featured a:hover .media-thumb img { scale: var(--hover-scale); }
+  .media-tile:hover .media-tile__meta,
+  .journal-entry__link:hover > span:not(.media-thumb),
+  .journal-featured a:hover > span:not(.media-thumb) { translate: 0 calc(-1 * var(--hover-lift)); }
+}

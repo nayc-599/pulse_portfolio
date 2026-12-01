@@ -11,25 +11,9 @@ function cssVar(name, fallback) {
   return value || fallback;
 }
 
-// `let`, not `const`: the light/dark switch changes them at runtime, and ES
-// module bindings are live, so importers see the new values.
-export let AMBER = cssVar('--amber', '#F5C86B');
-export let AMBER_DIM = cssVar('--amber-dim', '#8A7043');
-export let AMBER_RGB = cssVar('--amber-rgb', '245, 200, 107');
-
-// Every grid on the page, so a theme change can repaint them all in the new
-// colours. paint() remembers each grid's last brightness for that.
-const GRIDS = [];
-export function refreshColours() {
-  AMBER = cssVar('--amber', '#F5C86B');
-  AMBER_DIM = cssVar('--amber-dim', '#8A7043');
-  AMBER_RGB = cssVar('--amber-rgb', '245, 200, 107');
-  for (const g of GRIDS) {
-    g.prev.fill(-1);
-    paint(g, g.buf, g.lastBright == null ? 1 : g.lastBright);
-  }
-}
-if (typeof window !== 'undefined') window.addEventListener('pulse:themechange', refreshColours);
+export const AMBER = cssVar('--amber', '#e9bb63');
+export const AMBER_DIM = cssVar('--amber-dim', '#998256');
+export const AMBER_RGB = cssVar('--amber-rgb', '233, 187, 99');
 export const EASE = cssVar('--ease', 'cubic-bezier(0.37,0,0.63,1)');
 
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -56,14 +40,36 @@ export function makeGrid(el, n, glow) {
     el.appendChild(d);
     cells.push(d);
   }
-  const g = { el, n, cells, prev: new Float32Array(n * n), buf: new Float32Array(n * n), glow: glow !== false, lastBright: null };
-  GRIDS.push(g);
+  const g = { el, n, cells, prev: new Float32Array(n * n), buf: new Float32Array(n * n), glow: glow !== false };
   return g;
+}
+
+// Touch screens have no pointer for the eyes to follow, so the faces that
+// track it (the header face, the home hero) glance around slowly on their
+// own instead. Never with reduced motion.
+export const glancesOnOwn = () =>
+  typeof window !== 'undefined' && !prefersReducedMotion() &&
+  !!window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+// A slow, unhurried gaze: every 2.2-4.8s a new point to look at, in -1..1
+// (narrower vertically), and about one look in three back to the centre.
+// Call it with Date.now() each frame; ease towards the point it returns.
+export function makeGlance() {
+  const at = { x: 0, y: 0 };
+  let next = Date.now() + 1500;
+  return (now) => {
+    if (now >= next) {
+      const centre = Math.random() < 0.35;
+      at.x = centre ? 0 : Math.random() * 2 - 1;
+      at.y = centre ? 0 : (Math.random() * 2 - 1) * 0.6;
+      next = now + 2200 + Math.random() * 2600;
+    }
+    return at;
+  };
 }
 
 export function paint(g, buf, bright) {
   if (!g) return;
-  g.lastBright = bright;
   const cells = g.cells, prev = g.prev;
   for (let i = 0; i < cells.length; i++) {
     const v = clamp(buf[i] * bright, 0, 1);
@@ -206,7 +212,10 @@ function mountOne(el) {
   render();
   if (rm || !live) return;
 
-  if (track) {
+  const glance = track && glancesOnOwn() ? makeGlance() : null;
+  if (glance) {
+    // Eased slowly towards wherever the glance points, in the loop below.
+  } else if (track) {
     window.addEventListener('pointermove', (e) => {
       state.mouse.cx = e.clientX;
       state.mouse.cy = e.clientY;
@@ -229,6 +238,11 @@ function mountOne(el) {
     if (now > state.blinkAt) { state.blinking = 1; state.blinkAt = now + 4000 + Math.random() * 4000; }
     if (state.blinking > 0) { state.blinking -= 1 / 14; if (state.blinking < 0) state.blinking = 0; }
     state.blink = lerp(state.blink, Math.sin(clamp(state.blinking, 0, 1) * Math.PI), 0.35);
+    if (glance) {
+      const at = glance(now);
+      state.mdx = lerp(state.mdx, at.x, 0.03);
+      state.mdy = lerp(state.mdy, at.y, 0.03);
+    }
     render();
     requestAnimationFrame(loop);
   };

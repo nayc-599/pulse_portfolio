@@ -7,52 +7,59 @@
 */
 
 :root {
-  /* Core palette (Brand Kit §1) */
-  --bone: #F4F1EA;
-  --bone-rgb: 244, 241, 234;
-  --bone-2: #E8E3D8;
-  --bone-2-rgb: 232, 227, 216;
-  --charcoal: #1C1A17;
-  --charcoal-rgb: 28, 26, 23;
-  --amber: #F5C86B;
-  --amber-rgb: 245, 200, 107;
-  --amber-dim: #8A7043;
-  --amber-dim-rgb: 138, 112, 67;
+  /* Palette: dark is the only theme (see the notes at the top of device.css).
+     Warm charcoal, not black. */
+  --night: #1b1a17;                   /* background: page, footer, banner fades */
+  --night-rgb: 27, 26, 23;
+  --shelf: #24221e;                   /* raised surface: figure panels, cards, strips */
+  --line: #302d28;                    /* quiet lines (header, footer) */
+  --line-2: #423d35;                  /* frames, list rules, the Figure 1 connector */
+  --paper: #d9d2c5;                   /* body text: 11.6:1, gentler than near-white */
+  --heading: #e6e0d4;                 /* headings: 13.2:1, a step brighter so they lead */
+  --dust: #9a9387;                    /* muted: 5.7:1 on background, 5.2:1 on surface */
+  --ember: #24221e;                   /* LED plates, a step above Night */
+  --btn-outline: #4a443a;
+
+  /* The original component tokens, mapped onto the palette so every
+     component follows it. */
+  --bone: var(--night);
+  --bone-2: var(--shelf);
+  --bone-rgb: 235, 229, 217;          /* light-on-dark alphas: the text colour */
+  --charcoal: var(--night);
+  --charcoal-rgb: 27, 26, 23;
+  --amber: #e9bb63;                   /* honey */
+  --amber-rgb: 233, 187, 99;
+  --amber-dim: #998256;               /* unlit pixels: honey, desaturated, so the grid stays faintly visible */
+  --amber-dim-rgb: 153, 130, 86;
   --amber-deep: #6B5528;
-  --amber-deep-rgb: 107, 85, 40;
-  --signal: #A03A1E;
-  --signal-rgb: 160, 58, 30;
+  --amber-on-charcoal: #e9bb63;
+  --signal: #e07a5f;                  /* status red: 5.9:1 */
+  --signal-rgb: 224, 122, 95;
 
   /* Placeholder texture (Brand Kit §6, image placeholders) */
-  --placeholder-bone-alt: #DFD9CC;
   --placeholder-charcoal: #232120;
   --placeholder-charcoal-alt: #2B2825;
 
-  /* Text on bone */
-  --ink-primary: #2B2925;              /* headings and primary text: warm charcoal, not black (12.9:1 on bone) */
-  --ink-body: #4A453D;
-  --ink-body-rgb: 74, 69, 61;
-  --ink-muted: #5C574D;
-  --ink-eyebrow: #6B5528;
-  --ink-signal: #A03A1E;
-
-  /* Text on charcoal (alpha over --charcoal) */
-  --ink-on-charcoal: #F4F1EA;
-  --ink-on-charcoal-86: rgba(var(--bone-rgb), 0.86);
-  --ink-on-charcoal-62: rgba(var(--bone-rgb), 0.62);
-  --ink-on-charcoal-55: rgba(var(--bone-rgb), 0.55);
-  --amber-on-charcoal: #F5C86B;
-
+  /* Text */
+  --ink-primary: var(--heading);
+  --ink-body: var(--paper);
+  --ink-muted: var(--dust);
+  --ink-eyebrow: var(--dust);
+  --ink-signal: #e07a5f;
+  --ink-on-charcoal: var(--paper);
+  --ink-on-charcoal-86: var(--paper);
+  --ink-on-charcoal-62: var(--dust);
+  --ink-on-charcoal-55: var(--dust);
 
   /* Hairlines and dividers (Brand Kit §4) */
-  --rule-bone-16: rgba(var(--charcoal-rgb), 0.16);
-  --rule-bone-18: rgba(var(--charcoal-rgb), 0.18);
-  --rule-bone-14: rgba(var(--charcoal-rgb), 0.14);
-  --rule-bone-30: rgba(var(--charcoal-rgb), 0.3);
-  --rule-bone-28: rgba(var(--charcoal-rgb), 0.28);
-  --rule-bone-12: rgba(var(--charcoal-rgb), 0.12);
-  --rule-charcoal-14: rgba(var(--bone-rgb), 0.14);
-  --rule-charcoal-18: rgba(var(--bone-rgb), 0.18);
+  --rule-bone-12: var(--line);
+  --rule-bone-14: var(--line);
+  --rule-bone-16: var(--line-2);
+  --rule-bone-18: var(--line-2);
+  --rule-bone-28: var(--line-2);
+  --rule-bone-30: var(--line-2);
+  --rule-charcoal-14: var(--line);
+  --rule-charcoal-18: var(--line-2);
 
   /* Typography (Brand Kit §2) */
   --font-sans: 'General Sans', system-ui, sans-serif;
@@ -89,4 +96,19 @@
   --dur-hover: 900ms;
   --dur-copy: 2400ms;
   --dur-breath: 10s;
+
+  /* Scroll reveals (js/reveal.js, rules in components.css). One timing for
+     every [data-reveal] element on the site. */
+  --reveal-dur: 500ms;
+  --reveal-ease: cubic-bezier(0.25, 1, 0.5, 1);   /* ease-out */
+  --reveal-shift: 16px;                            /* starts this far below its place */
+  --reveal-stagger: 70ms;                          /* between items entering together */
+  --banner-dur: 800ms;                             /* page-top banner photo, on load */
+  --banner-scale: 1.03;                            /* ...settling from this scale to 1 */
+
+  /* Small interactions, on the same ease-out as the reveals. */
+  --hover-dur: 300ms;                              /* image zoom, caption lift, link underline */
+  --hover-scale: 1.02;                             /* gallery and journal images on hover */
+  --hover-lift: 3px;                               /* captions rise this far on hover */
+  --page-fade: 200ms;                              /* cross-fade between pages */
 }

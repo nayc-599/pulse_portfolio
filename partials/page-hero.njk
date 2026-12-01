@@ -26,7 +26,7 @@
   {% if b %}
   <picture>
     {% if b.webp %}<source srcset="{{ b.webp }}" type="image/webp" />{% endif %}
-    <img class="page-hero__img" src="{{ b.jpg }}" width="{{ b.width }}" height="{{ b.height }}" alt="{{ b.alt }}" fetchpriority="high" decoding="async" />
+    <img class="page-hero__img" data-reveal="banner" src="{{ b.jpg }}" width="{{ b.width }}" height="{{ b.height }}" alt="{{ b.alt }}" fetchpriority="high" decoding="async" />
   </picture>
   {% endif %}
 </div>
@@ -38,7 +38,7 @@
     desktop, four at tablet width, three on phones (CSS hides the extras). -#}
 {% macro pageHeroMosaic(items) %}
 <div class="page-hero__bg page-hero__bg--mosaic">
-  <div class="page-hero__mosaic" aria-hidden="true">
+  <div class="page-hero__mosaic" data-reveal="banner" aria-hidden="true">
     {% for it in items %}
     {% set slug = it.poster if it.type == "video" else it.src %}
     {% set base = "/media/gallery/mosaic-" + (slug | replace("/media/gallery/", "")) %}

@@ -214,15 +214,51 @@ Write the way a student would explain the project to a friend.
 
 ## 10. Dashboard
 
-The carer dashboard (pulse-ai, `dashboard/frontend`) uses this kit's two palettes and General Sans, with one difference in how colour is used.
+The carer dashboard (pulse-ai, `dashboard/frontend`, tokens in `src/app/ui/tokens.css`) uses this kit's two palettes and General Sans, with its own rule for colour: **calm stays quiet, problems are unmissable.** Semantic colour is used sparingly, and colour is never the only signal: every coloured state also has a word, an icon shape or a position.
 
-- **Dashboard UI is neutral; honey only for the wordmark, empty states and video overlays; alarm colours only for alarms.**
-- Navigation, buttons, switches, links, focus rings and selections use the heading, body and muted colours. Primary button: heading-colour fill (`#e6e0d4`) with background-colour text in dark mode; `#2b2925` with cream text in light mode. Focus ring: 2px in the heading colour, 2px offset.
-- Honey (`#e9bb63` dark, `#6b5528` light) appears only on the "Pulse" wordmark (optional), the pixel face in empty and loading states, and the face box and tracking lines drawn over video (always `#e9bb63`, since they sit on the camera picture).
-- Alarm colours: Urgent `#ff4d5e`, Check `#f2d14b`, Technical `#5ccfe6` in dark mode; `#b4142c`, `#735700`, `#08687c` in light mode. Every alarm also has its own icon shape, so colour is never the only signal.
+### Dashboard colours
+
+| Name | Dark | Light | Role | Contrast |
+|---|---|---|---|---|
+| Page | `#1b1a17` | `#f4f1ea` | Page background; the status bar sits on it (no separate shade) | |
+| Raised | `#25231f` | `#e8e3d8` | Blocks and panels | |
+| Highest | `#302d28` | `#dfd9cc` | Active tab, hovered row | |
+| Heading / Body / Muted | `#e6e0d4` / `#d9d2c5` / `#9a9387` | `#2b2925` / `#4a453d` / `#5c574d` | Text | Dark: heading 13.2 / 11.9 / 10.4, body 11.6 / 10.4 / 9.1, muted 5.7 / 5.2 / 4.5 on page / raised / highest. Light: heading 12.9 / 11.3 / 10.3, body 8.4 / 7.4 / 6.8, muted 6.4 / 5.6 / 5.1 |
+| OK | `#7fb08a` | `#3f774d` | Normal: small marks only | Dark 5.5:1 or more, light 3.8:1 or more on every surface (marks need 3:1) |
+| Check | `#f2d14b` | `#735700` | Check-level attention only | |
+| Urgent | `#ff4d5e` | `#b4142c` | Urgent only | |
+| Urgent bar | `#c7283a` at 85% | same | The Urgent alarm row over video | Heading text on it 5.1:1 |
+| Technical | `#5ccfe6` | `#08687c` | Technical problems only | |
+| Video overlay | `#e6e0d4` at 80% | same | Face box, face mesh, tracking lines | |
+| Primary button | `#cfc8bb`, page-colour text | `#4a453d`, cream text | Every primary button | 10.5:1 / 8.4:1 |
+| Acknowledge | `#e6e0d4`, page-colour text | `#2b2925`, cream text | Only Acknowledge on an active alarm card: the brightest fill | 13.2:1 / 12.9:1 |
+
+### Where colour goes
+
+- **Calm: small marks only.** Green appears only as small marks: the live dot in each video's info bar, the dot by "All quiet" in the top bar, thin bars (repositioning under 75% of its interval, face visible 70% of the hour or more) and the faint calm zone of the pain bar. Never as a large fill, a background or big text.
+- **Pain zone bar** (bed view): the calm, Check and Urgent zones tinted at about 18% all the time; the zone whose alarm is on at about 35%. The marker stays neutral, and the pain number is never coloured.
+- **Live dot:** green while frames arrive, muted grey after 3 s without frames, cyan on a camera error. The state word ("Live", "No frames for 3 s") always says the same.
+- **Repositioning:** green under 75% of the interval, yellow from 75% and when overdue (with the Check icon). **Signal quality:** green at 70% face-visible or more, cyan below (with "pain readings less reliable"). **Checks this shift:** neutral dots; gaps longer than the check interval in faint yellow.
+- Red only for Urgent, yellow only for Check-level attention, cyan only for technical.
+
+### Alarm emphasis
+
+- **Urgent:** a 4px red outline inside the video (no layout shift); the alarm row over the video is a solid red bar (`#c7283a` at 85%) with heading-colour text; the icon flashes at 2 Hz (IEC 60601-1-8 high priority: 1.4 to 2.8 Hz) until acknowledged.
+- **Check:** a 3px yellow outline; the alarm row stays the dark bar with the yellow icon pulsing slowly (0.5 Hz) until acknowledged.
+- **Technical:** a 2px cyan outline, steady icon, no flashing.
+- **Acknowledged:** the outline thins to 2px, flashing stops, the icon becomes the grey check.
+- **Top bar:** "All quiet" with a small green dot, or a small pill filled in the highest open priority's colour with its icon and counts ("1 urgent · 1 check"), dark text on it.
+- **Browser tab:** a coloured circle and the priority word before the title ("🔴 Urgent · (2) Pulse · Ward"), and a dot in its colour on the favicon.
+- **Reduced motion:** no flashing or pulsing; colours and the thicker outlines stay.
+
+### Other rules
+
+- **Honey is brand only:** the "Pulse" wordmark and the pixel face in empty states. Never on video (what Pulse draws there is light neutral, so yellow on a video only ever means a Check alarm), never an alarm, a button or a focus ring.
+- Navigation, buttons, switches, links, focus rings and selections use the heading, body and muted colours. Focus ring: 2px in the heading colour, 2px offset.
+- Every alarm has its own icon shape (Urgent triangle, Check circle, Technical rounded square, acknowledged grey check), so priority never depends on colour.
 - Info bar over video: each bed's readings sit in a solid translucent bar along the bottom of its video (`#1b1a17` at 83%), no fade, border, corners or blur. It is always dark, so it uses the dark-mode text and alarm colours in both themes. 83% is the lowest that keeps everything at AA over a white picture: labels 4.58:1, body text 6.80:1, Urgent red 3.15:1.
-- Privacy view is a setting, off by default: when on, every video is blurred so patients can't be identified, carers can still tap View camera (60 s, logged), and the face mesh (honey dots) shows over the blur at 60%; over the real picture at 35%.
-- No borders or divider lines: areas are separated by space and surface colour. Lines only where they carry meaning: the 2px gaps between videos, the alarm outline around a video, chart axes and threshold lines, and the bottom edge of form fields.
+- Privacy view is a setting, off by default: when on, every video is blurred so patients can't be identified, carers can still tap View camera (60 s, logged), and the face mesh (overlay dots) shows over the blur at 60%; over the real picture at 35%.
+- No borders or divider lines, and no dotted or dashed lines anywhere: areas are separated by space and surface colour. Lines only where they carry meaning (the gaps between videos, alarm outlines, chart axes and thresholds as faint solid lines, the bottom edge of form fields).
 
 ## 11. Don'ts
 

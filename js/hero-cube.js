@@ -1,5 +1,6 @@
-// Home page hero intro: a shutter opens onto a beating, rocking dot cube,
-// which turns to face you and settles into the resting face. Driven by
+// Home page hero intro: a shutter opens onto a rocking dot cube, which
+// glides into place on two heartbeats, turns to face you and settles into
+// the resting face. Driven by
 // hero.js, which owns the resting loop (eyes, blinks, breathing) and hands
 // this module the face buffer every frame; this module only moves and
 // styles the grid's own cells until they land, then gives them back.
@@ -13,20 +14,14 @@
 //
 // Tuned in preview/hero-cube.SCRATCH.html (not deployed), which has sliders
 // for the rocking, heartbeat and shimmer. The live intro has since been
-// shortened and sped up; the tunables are the named constants just below.
+// shortened and sped up, and no longer holds at screen centre before the
+// glide; the tunables are the named constants just below.
 
 import { clamp, lerp, AMBER, AMBER_DIM, AMBER_RGB } from './pixel-grid.js';
 
 // ---- Tune these ----
-// false: no thinking stage. The shutter opens straight onto the glide and
-// the Turn, with no hold, no heartbeat and no sparks; everything else (the
-// shutter, the glide, the Turn, the glow) is unchanged. true: the full
-// rocking-and-heartbeat hold before the glide.
-const ENABLE_HEARTBEAT = true;
-const BPM = 120;                         // heartbeat: one lub-dub every 60/120 = 0.5s, so 3 beats take 1.5s
-const HOLD_BEATS = 3;                    // the cube thinks at screen centre for exactly this many
-                                          // complete lub-dub cycles, back to back, then moves on
-const MOVE_SECONDS = 0.8;                // then glides up into the face's place over this long
+const BPM = 120;                         // heartbeat during the glide: one lub-dub every 60/120 = 0.5s
+const MOVE_SECONDS = 0.8;                // the glide into the face's place takes this long
 // --------------------
 
 const N = 24;
@@ -50,10 +45,9 @@ const DUB = 0.17 * BEAT_SCALE;           // the dub lands this long after the lu
 const DUB_GAIN = 0.55;                   // and is this much softer
 const PUSH = 0.06;                       // radial push, in cube half-widths (3% of its size)
 const RIPPLE = 0.075 * BEAT_SCALE;       // seconds of delay per cube half-width from the front face's centre
-// Shimmer and sparks.
+// Shimmer.
 const SHIMMER_LIGHT = 0.16;              // +/- brightness
 const SHIMMER_POS = 0.012;               // +/- position, in cube half-widths (about 1px)
-const SPARK_GAIN = 0.55;                 // extra opacity at a spark's peak
 // The dots' glow during the intro is ONE drop-shadow filter on the whole
 // grid, not a box-shadow per dot. 576 per-dot blurred shadows, restyled
 // every frame, were what made the rocking stutter (about 28fps in Chrome);
@@ -65,36 +59,27 @@ const bloom = (a) => (a > 0.004 ? 'drop-shadow(0 0 4px rgba(' + AMBER_RGB + ',' 
 /* ---------------------------------------------------------------------
    Timeline, in seconds from the first frame (defaults in brackets):
      0 .. AP             the shutter opens at screen centre [0 - 0.9]
-     AP .. H             the cube thinks at screen centre: HOLD_BEATS lub-dubs,
-                         one every BEAT seconds [0.9 - 2.4: 3 beats]
-     H .. TURN           the glide into the face's place; the heart keeps the
-                         same rhythm [2.4 - 3.2: 2 more beats, at 2.4 and 2.9]
-     TURN .. SETTLE      the Turn, in place; the hero content fades in [3.2 - 5.4]
+     AP .. TURN          the glide into the face's place, on two heartbeats
+                         [0.9 - 1.7: beats at 0.9 and 1.4]
+     TURN .. SETTLE      the Turn, in place; the hero content fades in [1.7 - 3.9]
                          No heartbeat from the Turn on.
 
    The heart's phase is linear in t and anchored at AP, so the first lub
-   lands the moment the cube appears and each later one exactly BEAT
-   seconds after the last. beatAmp() is 1 from AP up to TURN and 0 outside,
-   and the last lub before TURN has died away before TURN arrives.
+   lands the moment the glide starts and the next exactly BEAT seconds
+   later. beatAmp() is 1 from AP up to TURN and 0 outside, and the last lub
+   before TURN has died away before TURN arrives.
    --------------------------------------------------------------------- */
-const H = AP + (ENABLE_HEARTBEAT ? HOLD_BEATS * BEAT : 0);
-const TURN = H + MOVE_SECONDS;
+const TURN = AP + MOVE_SECONDS;
 const SETTLE = TURN + D;
-const END = SETTLE;                      // the beat stops at H, so nothing is left to decay after the Turn
+const END = SETTLE;                      // the beat stops at TURN, so nothing is left to decay after the Turn
 export const INTRO_SECONDS = END;        // from the first frame until the face has settled
 
 const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-const mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.trim().slice(i, i + 2), 16));
-// Small seeded PRNG: fixed shimmer phases, and a fresh spark plan per play.
+// Small seeded PRNG: fixed shimmer phases.
 const mulberry32 = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
-const RGB_AMBER = hex(AMBER);
-const RGB_SPARK = [255, 238, 196];       // a spark warms dots towards a paler, hotter amber
-
-// Counts whole beats since AP: an integer exactly at every lub, so the
-// HOLD_BEATS-th one coincides exactly with H (see the timeline above).
+// Counts whole beats since AP: an integer exactly at every lub.
 function heartPhase(t) {
   return (t - AP) / BEAT;
 }
@@ -103,14 +88,12 @@ function sinceLub(t) {
   const ph = heartPhase(t);
   return (ph - Math.floor(ph)) * BEAT;
 }
-// One continuous heartbeat from the cube's appearance (AP) to the Turn:
-// HOLD_BEATS beats at screen centre, then the same 0.5s rhythm carries on
-// through the glide. MOVE_SECONDS is chosen so the glide's last lub (at
-// H + 0.5) has fully decayed (about 0.25s) before the Turn at H + 0.8, and
-// the next lub (H + 1.0) falls after it, so no beat is ever cut off.
-// Nothing beats while the shutter opens or after the Turn.
+// The heart beats only through the glide, from AP to the Turn. MOVE_SECONDS
+// is chosen so the glide's last lub (at AP + 0.5) has fully decayed (about
+// 0.25s) before the Turn at AP + 0.8, and the next lub (AP + 1.0) falls
+// after it, so no beat is ever cut off. Nothing beats while the shutter
+// opens or after the Turn.
 function beatAmp(t) {
-  if (!ENABLE_HEARTBEAT) return 0;
   return t >= AP && t < TURN ? 1 : 0;
 }
 
@@ -186,13 +169,10 @@ for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
    RX/RY/RZ  unit direction from the cube's centre: the heartbeat pushes along it.
    DELAY     ripple delay, by 3D distance from the centre of the front face,
              so each beat starts there and travels back over the cube.
-   FID       which plane the dot is on, for the face sparks.
    SF/SP     smooth-noise frequencies (0.2-0.7Hz) and phases, so each dot's
              shimmer drifts on its own instead of flickering. */
 const RX = new Float32Array(N * N), RY = new Float32Array(N * N), RZ = new Float32Array(N * N);
 const DELAY = new Float32Array(N * N);
-const F_FRONT = 0, F_TOP = 2;
-const FID = new Uint8Array(N * N);
 const SF = new Float32Array(N * N * 5), SP = new Float32Array(N * N * 5);
 {
   const rnd = mulberry32(576);
@@ -200,55 +180,8 @@ const SF = new Float32Array(N * N * 5), SP = new Float32Array(N * N * 5);
     const len = Math.hypot(BX[i], BY[i], BZ[i]);
     RX[i] = BX[i] / len; RY[i] = BY[i] / len; RZ[i] = BZ[i] / len;
     DELAY[i] = RIPPLE * Math.hypot(BX[i], BY[i], BZ[i] - 1);
-    FID[i] = FACE[i] === FRONT ? F_FRONT : FACE[i] === SIDE && BY[i] === 1 ? F_TOP : 255;
     for (let k = 0; k < 5; k++) { SF[i * 5 + k] = TAU * (0.2 + 0.5 * rnd()); SP[i * 5 + k] = TAU * rnd(); }
   }
-}
-
-// Sparks only use the front and top faces and their seven edges: the
-// downward look keeps those in view, and a spark anywhere else is lost
-// behind the cube.
-const EDGES = [];
-for (let axis = 0; axis < 3; axis++) for (const a of [-1, 1]) for (const b of [-1, 1]) {
-  const s = [0, 0, 0], e = [0, 0, 0];
-  const o = [0, 1, 2].filter((k) => k !== axis);
-  s[o[0]] = e[o[0]] = a; s[o[1]] = e[o[1]] = b;
-  s[axis] = -1; e[axis] = 1;
-  if ((s[2] === 1 && e[2] === 1) || (s[1] === 1 && e[1] === 1)) EDGES.push([s, e]);
-}
-const SPARK_FACES = [[F_FRONT, [0, 1]], [F_TOP, [0, 2]]];
-
-// One every 1.7-2.7s while the cube is thinking, each 0.75-0.95s long:
-// a point of light running an edge, or a soft band sweeping a face.
-function planSparks(rnd) {
-  const out = [];
-  for (let s = AP + 0.5; s < H - 0.7; s += 1.7 + rnd()) {
-    const dur = 0.75 + 0.2 * rnd();
-    if (rnd() < 0.6) {
-      const [a, b] = EDGES[Math.floor(rnd() * EDGES.length)];
-      const flip = rnd() < 0.5;
-      out.push({ kind: 'edge', t0: s, dur, from: flip ? b : a, to: flip ? a : b });
-    } else {
-      const [fid, axes] = SPARK_FACES[Math.floor(rnd() * SPARK_FACES.length)];
-      out.push({ kind: 'face', t0: s, dur, fid, axis: axes[rnd() < 0.5 ? 0 : 1], dir: rnd() < 0.5 ? 1 : -1 });
-    }
-  }
-  return out;
-}
-function liveSparks(sparks, t) {
-  const out = [];
-  for (const sp of sparks) {
-    const u = (t - sp.t0) / sp.dur;
-    if (u <= 0 || u >= 1) continue;
-    const env = Math.sin(Math.PI * u);
-    const along = lerp(-0.15, 1.15, u);
-    if (sp.kind === 'edge') {
-      out.push({ kind: 'edge', env, x: lerp(sp.from[0], sp.to[0], along), y: lerp(sp.from[1], sp.to[1], along), z: lerp(sp.from[2], sp.to[2], along) });
-    } else {
-      out.push({ kind: 'face', env, fid: sp.fid, axis: sp.axis, pos: sp.dir * lerp(-1.3, 1.3, u) });
-    }
-  }
-  return out;
 }
 
 // paint()'s value-to-style mapping, so a dot can take on what paint() will
@@ -263,7 +196,6 @@ function landedLook(v) {
 }
 
 const BLADES = 8;
-const SPARK_LEVELS = 3;                      // spark tint steps: colour changes only between these
 
 /* Creates the intro for one hero. root is the .hero section (the shutter
    covers it); grid is its makeGrid() result. Call resize(cell) whenever
@@ -283,16 +215,12 @@ const SPARK_LEVELS = 3;                      // spark tint steps: colour changes
 
    Performance: per frame, each dot only has its transform and opacity
    written. Colour, shadow and z-index are written only when they actually
-   change: a spark passing, a dot landing, or a dot moving into a different
-   depth bucket. The glow is one filter on the grid (see BLOOM_ALPHA). */
+   change: a dot landing, or a dot moving into a different depth bucket. The glow is one filter on the grid (see BLOOM_ALPHA). */
 export function createCubeIntro(root, grid) {
   const cells = grid.cells;
   const orig = { transition: cells[0].style.transition, radius: cells[0].style.borderRadius };
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const charcoal = getComputedStyle(document.documentElement).getPropertyValue('--charcoal-rgb').trim() || '28, 26, 23';
-  const sparks = planSparks(mulberry32((Math.random() * 4294967296) >>> 0));
-  const sparkBg = [];
-  for (let k = 0; k <= SPARK_LEVELS; k++) { const c = mix3(RGB_AMBER, RGB_SPARK, 0.7 * k / SPARK_LEVELS); sparkBg.push('rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')'); }
 
   // The shutter covers the whole hero section, so its opaque blades (the
   // hero's own charcoal) have no edge inside the view. The hero becomes its
@@ -426,14 +354,14 @@ export function createCubeIntro(root, grid) {
     }
   }
 
-  // The cube: thinking, then the Turn. Yaw and pitch sway; at the Turn both
+  // The cube: the glide, then the Turn. Yaw and pitch sway; at the Turn both
   // are multiplied by an ease-in-out envelope that reaches 0 over the first
   // 55% of it, so the rocking arrives at rest with zero velocity. Front
   // dots then fly home centre-out; back and side dots fade, travel unseen
   // and land as whatever paint() will draw there. On each dot, before
   // rotation: the heartbeat's radial push and light (delayed by distance
-  // from the front face's centre, so each beat ripples back over the cube),
-  // shimmer, and sparks. Perspective projection, x*f/(f - z).
+  // from the front face's centre, so each beat ripples back over the cube)
+  // and shimmer. Perspective projection, x*f/(f - z).
   function cube(t, bright, tau, amp) {
     const buf = grid.buf;
     const u = clamp((t - TURN) / D, 0, 1);
@@ -442,7 +370,6 @@ export function createCubeIntro(root, grid) {
     const tilt = (PITCH0 + SWAY * Math.sin(TAU * t / SWAY_PERIOD + 1.1)) * settle;
     const cY = Math.cos(yaw), sY = Math.sin(yaw), cP = Math.cos(tilt), sP = Math.sin(tilt);
     const h = 6 * pitch * CUBE_SIZE, f = FOCAL * h;
-    const live = liveSparks(sparks, t);
 
     // The cube's centre always projects onto the grid's centre (that is
     // what the heartbeat pumps around), but with perspective and the
@@ -467,17 +394,6 @@ export function createCubeIntro(root, grid) {
       const glow = amp * lubDub(lightEnv, s);
       const q = i * 5;
       const n0 = 0.6 * Math.sin(t * SF[q] + SP[q]) + 0.4 * Math.sin(t * SF[q + 1] + SP[q + 1]);
-      let spark = 0;
-      for (const sp of live) {
-        if (sp.kind === 'edge') {
-          const dx = BX[i] - sp.x, dy = BY[i] - sp.y, dz = BZ[i] - sp.z;
-          spark += sp.env * Math.exp(-(dx * dx + dy * dy + dz * dz) / (2 * 0.2 * 0.2));
-        } else if (FID[i] === sp.fid) {
-          const v = sp.axis === 0 ? BX[i] : sp.axis === 1 ? BY[i] : BZ[i];
-          spark += sp.env * Math.exp(-(v - sp.pos) * (v - sp.pos) / (2 * 0.13 * 0.13));
-        }
-      }
-      spark = Math.min(1, spark);
 
       const X = (BX[i] + RX[i] * PUSH * push + SHIMMER_POS * Math.sin(t * SF[q + 2] + SP[q + 2])) * h;
       const Y = (BY[i] + RY[i] * PUSH * push + SHIMMER_POS * Math.sin(t * SF[q + 3] + SP[q + 3])) * h;
@@ -503,18 +419,16 @@ export function createCubeIntro(root, grid) {
       // Depth look: near dots larger and brighter (the grid's bloom glows
       // brighter around brighter dots on its own).
       const w = Math.pow(d, 1.3);
-      const cubeOp = (lerp(0.12, 1, w) * (1 + SHIMMER_LIGHT * n0) * (1 + 0.4 * glow) + SPARK_GAIN * spark) * vis;
-      const scale = lerp(0.3, 0.62, d) * P * (1 + 0.1 * glow + 0.3 * spark);
+      const cubeOp = lerp(0.12, 1, w) * (1 + SHIMMER_LIGHT * n0) * (1 + 0.4 * glow) * vis;
+      const scale = lerp(0.3, 0.62, d) * P * (1 + 0.1 * glow);
 
-      // Colour and shadow: the cube look (with a stepped spark tint) until
-      // the dot is half landed, then paint()'s look for its cell. Opacity
-      // carries the blend either side of that one switch.
+      // Colour and shadow: the cube look until the dot is half landed, then
+      // paint()'s look for its cell. Opacity carries the blend either side
+      // of that one switch.
       const el = cells[i], st = el.style;
       let op;
       if (lit < 0.5) {
-        const lvl = Math.round(spark * SPARK_LEVELS);
-        const key = 'C' + lvl;
-        if (lookKey[i] !== key) { st.backgroundColor = sparkBg[lvl]; st.boxShadow = 'none'; lookKey[i] = key; }
+        if (lookKey[i] !== 'C') { st.backgroundColor = AMBER; st.boxShadow = 'none'; lookKey[i] = 'C'; }
         op = lerp(cubeOp, landedLook(clamp(buf[i] * bright, 0, 1)).op, lit);
       } else {
         const tg = landedLook(clamp(buf[i] * bright, 0, 1));
@@ -574,8 +488,9 @@ export function createCubeIntro(root, grid) {
     shutter(p, bright);
     if (t >= END && !finished) { finished = true; canvas.remove(); }
     // The glide: from screen centre to the grid's own place, eased in and
-    // out, starting on the lub at H. The heart and the rocking run through it.
-    const away = 1 - ease(clamp((t - H) / MOVE_SECONDS, 0, 1));
+    // out, starting on the first lub, as the shutter finishes opening. The
+    // heart and the rocking run through it.
+    const away = 1 - ease(clamp((t - AP) / MOVE_SECONDS, 0, 1));
     return {
       landed, finished, pulse,
       glowMul: lerp(0.12, 1, smoothstep(0, 0.9, p)),

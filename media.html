@@ -40,7 +40,7 @@ extraScripts:
 
 <main class="wrap media-page">
   {% if featured %}
-  <section class="media-featured" aria-labelledby="featured-title">
+  <section class="media-featured" data-reveal aria-labelledby="featured-title">
     <div class="media-featured__photo">
       <button type="button" class="media-tile__open" data-viewer-item="{{ featured.id }}" aria-label="Open full size: {{ featured.caption }}">
         {{ picture(featured.src, featured.width, featured.height, featured.alt, "media-featured__img", "(min-width: 768px) 60vw, 100vw", true) }}
@@ -72,7 +72,7 @@ extraScripts:
   {% set items = galleryItems | where("group", g.id) | byWeek %}
   {% if items | length >= 2 or (items | length >= 1 and g.keepWhenSmall) %}
   <section class="media-section" id="{{ g.id }}" data-group="{{ g.id }}" aria-labelledby="{{ g.id }}-title">
-    <div class="media-section__head">
+    <div class="media-section__head" data-reveal>
       <h2 id="{{ g.id }}-title" class="media-section__title">{{ g.label }}</h2>
       <span class="media-section__count">{{ items | length }} {{ "item" if items | length == 1 else "items" }}</span>
     </div>
@@ -82,7 +82,7 @@ extraScripts:
       {% set label = "Play video: " if it.type == "video" else "Open full size: " %}
       {% set who = (" Shows " + (it.people | join(" and ")) + ".") if (it.type == "video" and it.people | length) else "" %}
       {% if it.meta %}{% set meta = it.meta %}{% elif it.type == "video" %}{% set meta = "Video · " + it.duration + " · Week " + it.week %}{% elif it.type == "pdf" %}{% set meta = "Poster · PDF · Week " + it.week %}{% else %}{% set meta = "Week " + it.week %}{% endif %}
-      <li class="media-tile{% if loop.index > 6 %} media-tile--extra{% elif loop.index > 3 %} media-tile--extra-sm{% endif %}" data-group="{{ g.id }}" style="--focus:{{ it.focus or '50% 50%' }}">
+      <li data-reveal class="media-tile{% if loop.index > 6 %} media-tile--extra{% elif loop.index > 3 %} media-tile--extra-sm{% endif %}" data-group="{{ g.id }}" style="--focus:{{ it.focus or '50% 50%' }}">
         <button type="button" class="media-tile__open" data-viewer-item="{{ it.id }}" aria-label="{{ label }}{{ it.caption }}{{ who }}">
           <span class="media-tile__media">
             {% if it.svg %}
@@ -110,13 +110,13 @@ extraScripts:
 
   {% if media.posts | length %}
   <section class="media-section" aria-labelledby="posts-title">
-    <div class="media-section__head">
+    <div class="media-section__head" data-reveal>
       <h2 id="posts-title" class="media-section__title">Posts and coverage</h2>
       <span class="metadata">{{ media.posts | length }}</span>
     </div>
     <ul class="media-posts">
       {% for p in media.posts %}
-      <li>
+      <li data-reveal>
         <span class="metadata">{{ p.date | dateDisplay }}</span>
         <span class="media-posts__title">{{ p.title }}</span>
         <span class="metadata is-plain">{{ p.source }}</span>

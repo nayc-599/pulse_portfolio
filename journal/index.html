@@ -59,7 +59,7 @@ extraScripts:
     <div class="wrap" style="padding:14px 24px 0"><p class="journal-tab-desc">Longer posts on how we built each part of Pulse.</p></div>
     <section class="journal-featured" aria-label="Featured entry" style="background:var(--bone-2);border-bottom:1px solid var(--rule-bone-14);margin-top:28px">
       <div class="wrap" style="padding:56px 24px">
-        <a href="{{ featured.url }}" style="display:flex;gap:44px;flex-wrap:wrap;align-items:center;text-decoration:none;color:var(--ink-primary)">
+        <a href="{{ featured.url }}" data-reveal style="display:flex;gap:44px;flex-wrap:wrap;align-items:center;text-decoration:none;color:var(--ink-primary)">
           {{ journalThumb(featured, 14, 9, 3, "journal-featured__thumb") }}
           <span style="display:flex;flex-direction:column;gap:14px;flex:1 1 400px;min-width:0">
             <span class="metadata is-plain" style="color:var(--ink-eyebrow)">Featured · {{ featured.data | postMeta }}</span>
@@ -77,7 +77,7 @@ extraScripts:
     <section aria-label="Build log entries" class="wrap journal-list" style="padding:72px 24px 24px">
       {%- for group in builds | without(featured) | byMonth %}
       <div class="journal-month">
-        <h2 class="journal-month__title">{{ group.label }}</h2>
+        <h2 class="journal-month__title" data-reveal>{{ group.label }}</h2>
         <ul class="journal-month__list">
           {%- for post in group.posts %}
           {{ journalCard(post, 23) }}
@@ -94,7 +94,7 @@ extraScripts:
     <section aria-label="Weekly updates, oldest first" class="wrap journal-list" style="padding:40px 24px 24px">
       {%- for group in updates | reverse | byMonth %}
       <div class="journal-month">
-        <h2 class="journal-month__title">{{ group.label }}</h2>
+        <h2 class="journal-month__title" data-reveal>{{ group.label }}</h2>
         <ul class="journal-month__list">
           {%- for post in group.posts %}
           {{ journalCard(post, 23) }}
