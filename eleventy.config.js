@@ -68,9 +68,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("byCategory", (arr, c) => (arr || []).filter((p) => p.data.category === c));
   // The meta line on cards: "Build log · 27 Sep 2026", or for a weekly update
   // "Weekly update · Week 3 · 27 Aug 2026" (week = the team-meeting count).
+  // A post outside the semester count sets `weekLabel` instead of `week`
+  // ("Summer week 1"), shown as written.
   eleventyConfig.addFilter("postMeta", (d) =>
     d.category === "update"
-      ? ["Weekly update", d.week ? "Week " + d.week : null, compactDate(d.date)].filter(Boolean).join(" · ")
+      ? ["Weekly update", d.weekLabel || (d.week ? "Week " + d.week : null), compactDate(d.date)].filter(Boolean).join(" · ")
       : "Build log · " + compactDate(d.date));
   // Month heading for the Journal list: "October 2026".
   const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

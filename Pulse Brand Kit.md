@@ -8,7 +8,9 @@ The device direction. The site is dark-first and looks like the cube's own pixel
 
 **A calm night-light with a face.**
 
-Pulse sits on a bedside table in a dark room and watches so a carer doesn't have to. It should feel like something you'd be fine leaving on all night: warm, quiet, a little alive. It is not a medical console, a security camera or a tech demo.
+Pulse is a contactless patient monitor: cameras and computer vision, with nothing worn by the patient. It detects pain and falls and alerts nurses on a dashboard in real time. Heart and breathing rate from video, and further contactless sensors such as thermal, are in development over summer.
+
+The device sits on a bedside table in a dark room and watches so a nurse doesn't have to. It should feel like something you'd be fine leaving on all night: warm, quiet, a little alive. It is not a medical console, a security camera or a tech demo.
 
 - Calm before clever. Nothing flashes, nothing competes for attention.
 - One warm light in a dark room. Amber is the only colour that glows.
@@ -196,6 +198,10 @@ Write the way a student would explain the project to a friend.
 
 - First person plural: "we". Short, normal sentences. Specific facts and numbers.
 - Say what it is plainly: a research prototype built by students, not a medical device, not tested with patients.
+- Describe Pulse as a contactless patient monitor: cameras and computer vision, nothing worn by the patient. It detects pain and falls and alerts nurses on a dashboard in real time.
+- Heart and breathing rate from video, and thermal and other contactless sensors, are in development. Never present them as working.
+- Don't say "video only" or "camera only": more contactless sensors are planned.
+- "Nurse" in the main positioning; "carer" only for home use.
 - No wordplay, aphorisms, setups and payoffs, "not X but Y" turns, rhetorical questions or lists of three for rhythm.
 - Avoid: journey, unlock, seamless, empower, leverage, robust, cutting-edge, delve, game-changer, at its core, it's worth noting, under the hood.
 - No em-dashes.
@@ -214,7 +220,7 @@ Write the way a student would explain the project to a friend.
 
 ## 10. Dashboard
 
-The carer dashboard (pulse-ai, `dashboard/frontend`, tokens in `src/app/ui/tokens.css`) uses this kit's two palettes and General Sans, with its own rule for colour: **calm stays quiet, problems are unmissable.** Semantic colour is used sparingly, and colour is never the only signal: every coloured state also has a word, an icon shape or a position.
+The nurse dashboard (pulse-ai, `dashboard/frontend`, tokens in `src/app/ui/tokens.css`) uses this kit's two palettes and General Sans, with its own rule for colour: **calm stays quiet, problems are unmissable.** Semantic colour is used sparingly, and colour is never the only signal: every coloured state also has a word, an icon shape or a position.
 
 ### Dashboard colours
 
@@ -257,7 +263,7 @@ The carer dashboard (pulse-ai, `dashboard/frontend`, tokens in `src/app/ui/token
 - Navigation, buttons, switches, links, focus rings and selections use the heading, body and muted colours. Focus ring: 2px in the heading colour, 2px offset.
 - Every alarm has its own icon shape (Urgent triangle, Check circle, Technical rounded square, acknowledged grey check), so priority never depends on colour.
 - Info bar over video: each bed's readings sit in a solid translucent bar along the bottom of its video (`#1b1a17` at 83%), no fade, border, corners or blur. It is always dark, so it uses the dark-mode text and alarm colours in both themes. 83% is the lowest that keeps everything at AA over a white picture: labels 4.58:1, body text 6.80:1, Urgent red 3.15:1.
-- Privacy view is a setting, off by default: when on, every video is blurred so patients can't be identified, carers can still tap View camera (60 s, logged), and the face mesh (overlay dots) shows over the blur at 60%; over the real picture at 35%.
+- Privacy view is a setting, off by default: when on, every video is blurred so patients can't be identified, nurses can still tap View camera (60 s, logged), and the face mesh (overlay dots) shows over the blur at 60%; over the real picture at 35%.
 - No borders or divider lines, and no dotted or dashed lines anywhere: areas are separated by space and surface colour. Lines only where they carry meaning (the gaps between videos, alarm outlines, chart axes and thresholds as faint solid lines, the bottom edge of form fields).
 
 ## 11. Don'ts

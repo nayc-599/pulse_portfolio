@@ -2,7 +2,7 @@
 layout: layout.njk
 permalink: "project.html"
 title: "Project: Pulse"
-description: "How Pulse works: two branches for in bed and out of bed. As of the 7 October 2026 showcase, Pulse is a working prototype with a live carer dashboard, and the camera cube is in progress. The device, the dataset, its limits, and the roadmap."
+description: "How Pulse works: a contactless monitor with two branches, for in bed and out of bed, that detects pain and falls and alerts nurses on a live dashboard. As of the 7 October 2026 showcase it is a working prototype, and the camera cube is in progress. The device, the dataset, its limits, and the roadmap."
 ogTitle: "Project: Pulse"
 ogDescription: "Two branches, one threshold, and an honest account of what a five-person student project can and cannot do."
 # Top banner: crop of uploads/originals/dashboard_1.png (Bed 02 and Bed 01
@@ -13,7 +13,7 @@ banner:
   webp: /media/project-banner-ward.webp
   width: 2010
   height: 879
-  alt: "The Pulse carer dashboard's ward view: the Bed 01 live camera tile shows a person standing with arms out, amber face-tracking marks on the face and a skeleton across the shoulders, status Settled, pain 1.2, movement low. Beside it, the Bed 02 demo tile reads Pain rising."
+  alt: "The Pulse nurse dashboard's ward view: the Bed 01 live camera tile shows a person standing with arms out, amber face-tracking marks on the face and a skeleton across the shoulders, status Settled, pain 1.2, movement low. Beside it, the Bed 02 demo tile reads Pain rising."
   pos: "100% 0%"
   posSm: "86% 0%"
 extraScripts:
@@ -34,7 +34,7 @@ extraScripts:
       <h1 id="p-title" style="margin:0;max-width:22ch;font:500 clamp(38px,5.4vw,58px)/1.07 var(--font-sans);letter-spacing:-0.03em">One camera, three frozen models, and a number.</h1>
     </div>
     <div class="page-hero__intro">
-      <p class="page-hero__lede">This page explains everything: what Pulse watches for, how the pipeline works, how we decide when to wake someone up, and where the whole thing currently stops being true.</p>
+      <p class="page-hero__lede">Pulse is a contactless patient monitor that detects pain and falls and alerts nurses in real time. This page explains how: what it watches for, how the pipeline works, how we decide when to wake someone up, and where it currently stops being true.</p>
     </div>
   </div>
 </section>
@@ -60,9 +60,9 @@ extraScripts:
           <span class="pixel-mark" aria-hidden="true"></span>
           <span class="is-plain eyebrow__label">01 · The problem</span>
         </span>
-        <h2 data-reveal id="problem-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A carer cannot be in the room twenty-four hours a day.</h2>
+        <h2 data-reveal id="problem-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A nurse cannot be in the room twenty-four hours a day.</h2>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Bedridden patients in home and residential care are checked on a schedule. Between those checks, a patient who cannot reach a call button, whether from paralysis, sedation, dementia, or simple exhaustion, has no way to report pain. A patient in pain at 2am may wait until the morning round.</p>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Pulse does not replace a carer. It tells a carer when to come. That is the whole ambition, and it is deliberately small: the gap we are trying to close is measured in minutes, not in staffing budgets. Under a minute, not four hours.</p>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Pulse does not replace a nurse. It tells a nurse when to come. That is the whole ambition, and it is deliberately small: the gap we are trying to close is measured in minutes, not in staffing budgets. Under a minute, not four hours.</p>
       </section>
 
       <section id="building" aria-labelledby="building-h" style="display:flex;flex-direction:column;gap:18px">
@@ -70,19 +70,19 @@ extraScripts:
           <span class="pixel-mark" aria-hidden="true"></span>
           <span class="is-plain eyebrow__label">02 · What we're building</span>
         </span>
-        <h2 data-reveal id="building-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Video in, a phone notification out.</h2>
+        <h2 data-reveal id="building-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Cameras in, an alert on the nurse dashboard out.</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:36px;max-width:900px;margin-top:8px">
           <div class="stat-block" data-reveal>
             <span class="is-plain metadata">Input</span>
-            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">One wide-angle camera, pointed at a bed from a bedside table. No wearables, no contact sensors, no microphone in the demo.</p>
+            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A wide-angle camera at each bed, set on the bedside table. Nothing worn by the patient, no contact sensors, no microphone in the demo. Further contactless sensors, such as thermal, are in research.</p>
           </div>
           <div class="stat-block" data-reveal>
             <span class="is-plain metadata">Output</span>
-            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A push notification to one carer's phone: what was detected, how confident, and a still frame from the moment it fired.</p>
+            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">An alert on the nurse dashboard in real time: what was detected, how urgent it is, and which bed.</p>
           </div>
           <div class="stat-block" data-reveal>
             <span class="is-plain metadata">Who uses it</span>
-            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A family carer or a night nurse covering several rooms. They set it down, point it at the bed, and otherwise ignore it.</p>
+            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A nurse on a night shift, or a carer at home. They set it down, point it at the bed, and otherwise ignore it.</p>
           </div>
         </div>
       </section>
@@ -93,7 +93,7 @@ extraScripts:
           <span class="is-plain eyebrow__label">03 · How it works</span>
         </span>
         <h2 data-reveal id="how-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Two branches, because in bed and out of bed aren't the same problem.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">If the patient is in bed, the body is under a blanket. The face is the only signal there is, so that branch reads facial expression: a CNN with a ResNet18 backbone extracts features from each aligned face crop, and an LSTM reads 30-frame windows of those features to predict a PSPI pain score from 0 to 16. If the patient is out of bed, the body is visible instead, so that branch reads posture: a pose model that maps the body to 33 keypoints and tracks them frame to frame. The pipeline runs live, end to end: camera, face detection and alignment, the CNN and LSTM pain score, pose, posture and movement, the alert engine, and the carer dashboard. Fall detection is the one part that is still experimental: a prototype behind a Settings toggle that is off by default.</p>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">If the patient is in bed, the body is under a blanket. The face is the only signal there is, so that branch reads facial expression: a CNN with a ResNet18 backbone extracts features from each aligned face crop, and an LSTM reads 30-frame windows of those features to predict a PSPI pain score from 0 to 16. If the patient is out of bed, the body is visible instead, so that branch reads posture: a pose model that maps the body to 33 keypoints and tracks them frame to frame. The pipeline runs live, end to end: camera, face detection and alignment, the CNN and LSTM pain score, pose, posture and movement, the alert engine, and the nurse dashboard. Fall detection is the one part that is still experimental: a prototype behind a Settings toggle that is off by default.</p>
 
         <figure class="pipe-figure" data-reveal>
           <figcaption class="fig-cap metadata" style="margin-bottom:6px"><span class="fig-num">Figure 1</span> · Two branches · both run live, end to end</figcaption>
@@ -193,7 +193,7 @@ extraScripts:
               <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
             </button>
             <div id="stage-2" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A lightweight detector finds the face, aligns it and crops it out. If there is a face, the patient is in bed, which is the case the CNN and LSTM below are built for. If there is no face, that usually means the patient is out of bed, which is the pose model's case. We connected both detectors into one live pipeline that feeds the carer dashboard, including the handoff between them, and the alert engine downstream acts on what each one finds.</p>
+              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A lightweight detector finds the face, aligns it and crops it out. If there is a face, the patient is in bed, which is the case the CNN and LSTM below are built for. If there is no face, that usually means the patient is out of bed, which is the pose model's case. We connected both detectors into one live pipeline that feeds the nurse dashboard, including the handoff between them, and the alert engine downstream acts on what each one finds.</p>
               <span class="is-plain metadata">Frame → face crop</span>
             </div>
           </li>
@@ -248,7 +248,7 @@ extraScripts:
               <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
             </button>
             <div id="stage-7" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Done, and running live. The alert engine turns pain, movement, posture and camera status into OK, CHECK and URGENT patient alarms, plus technical alarms for when the camera is lost or the light is too low. An alert stays on screen until a carer acknowledges it, the audio pauses once they do, and the alert clears once readings stay back in range. The thresholds are demo defaults set through a calibration step, not clinical thresholds.</p>
+              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Done, and running live. The alert engine turns pain, movement, posture and camera status into OK, CHECK and URGENT patient alarms, plus technical alarms for when the camera is lost or the light is too low. An alert stays on screen until a nurse acknowledges it, the audio pauses once they do, and the alert clears once readings stay back in range. The thresholds are demo defaults set through a calibration step, not clinical thresholds.</p>
               <span class="is-plain metadata">Done · runs live</span>
             </div>
           </li>
@@ -261,7 +261,7 @@ extraScripts:
           <span class="is-plain eyebrow__label">04 · Deciding when to alert</span>
         </span>
         <h2 data-reveal id="thr-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Above threshold, and only above threshold, an alert goes out.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Below it, the room stays quiet. False alarms cost trust. A carer who is woken three times a night by a sneeze stops trusting the fourth alert, and the fourth alert is the one that matters. Everything about this decision is a trade.</p>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Below it, the room stays quiet. False alarms cost trust. A nurse who is woken three times a night by a sneeze stops trusting the fourth alert, and the fourth alert is the one that matters. Everything about this decision is a trade.</p>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Below are twenty illustrative confidence values, not measured ones. Seven are placed where a genuine-pain moment would sit. Move the threshold and watch what you gain and what you give up. In the working dashboard, the LSTM predicts a PSPI pain score from 0 to 16, and the thresholds are demo defaults set through a calibration step, not clinical thresholds.</p>
 
         <figure data-reveal style="margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:24px">
@@ -322,24 +322,24 @@ extraScripts:
           <span class="pixel-mark" aria-hidden="true"></span>
           <span class="is-plain eyebrow__label">05 · The dashboard</span>
         </span>
-        <h2 data-reveal id="dash-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">What the carer sees.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">These screenshots run on simulated data: four beds, three of them simulated and one with no camera assigned. Every alarm stays on screen until a carer acknowledges it.</p>
+        <h2 data-reveal id="dash-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">What the nurse sees.</h2>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">These screenshots run on simulated data: four beds, three of them simulated and one with no camera assigned. Every alarm stays on screen until a nurse acknowledges it.</p>
         <div class="dash-gallery" data-figure-group>
           <figure data-reveal class="dash-shot dash-shot--large">
-            <button type="button" class="dash-shot__open" data-figure-full="/media/gallery/ward-alarm-full" data-figure-caption="The ward view with three alarms: a possible fall at Bed 04 and high movement at Bed 03 wait for a carer, and Bed 02's high pain is acknowledged but still active." data-figure-meta="Simulated data" aria-label="Open full size: The ward view with three alarms: a possible fall at Bed 04 and high movement at Bed 03 wait for a carer, and Bed 02's high pain is acknowledged but still active.">
+            <button type="button" class="dash-shot__open" data-figure-full="/media/gallery/ward-alarm-full" data-figure-caption="The ward view with three alarms: a possible fall at Bed 04 and high movement at Bed 03 wait for a nurse, and Bed 02's high pain is acknowledged but still active." data-figure-meta="Simulated data" aria-label="Open full size: The ward view with three alarms: a possible fall at Bed 04 and high movement at Bed 03 wait for a nurse, and Bed 02's high pain is acknowledged but still active.">
             <picture>
               <source type="image/webp" srcset="/media/gallery/ward-alarm-800.webp 800w, /media/gallery/ward-alarm-full.webp 1440w" sizes="(min-width: 1024px) 760px, 100vw" />
-              <img class="dash-shot__img" src="/media/gallery/ward-alarm-800.jpg" srcset="/media/gallery/ward-alarm-800.jpg 800w, /media/gallery/ward-alarm-full.jpg 1440w" sizes="(min-width: 1024px) 760px, 100vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Pulse ward view with simulated data and three alarms. Bed 02 is outlined in red with high pain, acknowledged and still active; Bed 03 is outlined in yellow for high movement; Bed 04 is outlined in red for a possible fall. The side panel lists the alarms with Acknowledge buttons and a timeline of the last 8 hours. The name of the carer who acknowledged is blurred." />
+              <img class="dash-shot__img" src="/media/gallery/ward-alarm-800.jpg" srcset="/media/gallery/ward-alarm-800.jpg 800w, /media/gallery/ward-alarm-full.jpg 1440w" sizes="(min-width: 1024px) 760px, 100vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Pulse ward view with simulated data and three alarms. Bed 02 is outlined in red with high pain, acknowledged and still active; Bed 03 is outlined in yellow for high movement; Bed 04 is outlined in red for a possible fall. The side panel lists the alarms with Acknowledge buttons and a timeline of the last 8 hours. The name of the nurse who acknowledged is blurred." />
             </picture>
             </button>
-            <figcaption><span class="dash-shot__caption">The ward view with three alarms: a possible fall at Bed 04 and high movement at Bed 03 wait for a carer, and Bed 02's high pain is acknowledged but still active.</span><span class="dash-shot__meta">Simulated data</span></figcaption>
+            <figcaption><span class="dash-shot__caption">The ward view with three alarms: a possible fall at Bed 04 and high movement at Bed 03 wait for a nurse, and Bed 02's high pain is acknowledged but still active.</span><span class="dash-shot__meta">Simulated data</span></figcaption>
           </figure>
           <div class="dash-row">
           <figure data-reveal class="dash-shot">
             <button type="button" class="dash-shot__open" data-figure-full="/media/gallery/bed-view-full" data-figure-caption="One bed up close: the camera view (simulated here), pain score, movement and posture, with the last 30 minutes underneath." data-figure-meta="Simulated data" aria-label="Open full size: One bed up close: the camera view (simulated here), pain score, movement and posture, with the last 30 minutes underneath.">
             <picture>
               <source type="image/webp" srcset="/media/gallery/bed-view-800.webp 800w, /media/gallery/bed-view-full.webp 1440w" sizes="(min-width: 768px) 250px, 100vw" />
-              <img class="dash-shot__img" src="/media/gallery/bed-view-800.jpg" srcset="/media/gallery/bed-view-800.jpg 800w, /media/gallery/bed-view-full.jpg 1440w" sizes="(min-width: 768px) 250px, 100vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Pulse bed view for Bed 03 with simulated data: an empty video area with a high-movement check, a pain score of 0.5 out of 16, movement Low, posture Lying, and history charts of pain, movement and posture for the last 30 minutes. The name of the carer who acknowledged an alarm is blurred." />
+              <img class="dash-shot__img" src="/media/gallery/bed-view-800.jpg" srcset="/media/gallery/bed-view-800.jpg 800w, /media/gallery/bed-view-full.jpg 1440w" sizes="(min-width: 768px) 250px, 100vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Pulse bed view for Bed 03 with simulated data: an empty video area with a high-movement check, a pain score of 0.5 out of 16, movement Low, posture Lying, and history charts of pain, movement and posture for the last 30 minutes. The name of the nurse who acknowledged an alarm is blurred." />
             </picture>
             </button>
             <figcaption><span class="dash-shot__caption">One bed up close: the camera view (simulated here), pain score, movement and posture, with the last 30 minutes underneath.</span><span class="dash-shot__meta">Simulated data</span></figcaption>
@@ -357,7 +357,7 @@ extraScripts:
             <button type="button" class="dash-shot__open" data-figure-full="/media/gallery/trends-full" data-figure-caption="Pain, movement and posture for one bed over the last hour, with the alarm and response numbers underneath." data-figure-meta="Simulated data" aria-label="Open full size: Pain, movement and posture for one bed over the last hour, with the alarm and response numbers underneath.">
             <picture>
               <source type="image/webp" srcset="/media/gallery/trends-800.webp 800w, /media/gallery/trends-full.webp 1440w" sizes="(min-width: 768px) 250px, 100vw" />
-              <img class="dash-shot__img" src="/media/gallery/trends-800.jpg" srcset="/media/gallery/trends-800.jpg 800w, /media/gallery/trends-full.jpg 1440w" sizes="(min-width: 768px) 250px, 100vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Pulse trends page for Bed 02 over the last hour with simulated data: a pain chart crossing the check and urgent lines, movement and posture strips, and summary numbers including peak PSPI 7.3 and a median time to acknowledge of 29 seconds. The name of the carer who acknowledged is blurred." />
+              <img class="dash-shot__img" src="/media/gallery/trends-800.jpg" srcset="/media/gallery/trends-800.jpg 800w, /media/gallery/trends-full.jpg 1440w" sizes="(min-width: 768px) 250px, 100vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Pulse trends page for Bed 02 over the last hour with simulated data: a pain chart crossing the check and urgent lines, movement and posture strips, and summary numbers including peak PSPI 7.3 and a median time to acknowledge of 29 seconds. The name of the nurse who acknowledged is blurred." />
             </picture>
             </button>
             <figcaption><span class="dash-shot__caption">Pain, movement and posture for one bed over the last hour, with the alarm and response numbers underneath.</span><span class="dash-shot__meta">Simulated data</span></figcaption>
@@ -379,7 +379,7 @@ extraScripts:
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));column-gap:32px;row-gap:26px;margin-top:12px">
             <div class="stat-block" data-reveal style="padding-top:18px">
               <span class="is-plain metadata">Camera</span>
-              <p style="margin:0;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)">Camera Module 3 Wide, the only sensor the demo needs.</p>
+              <p style="margin:0;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)">Camera Module 3 Wide, the only sensor in the current prototype. Thermal is next.</p>
             </div>
             <div class="stat-block" data-reveal style="padding-top:18px">
               <span class="is-plain metadata">Display</span>
@@ -461,8 +461,8 @@ extraScripts:
         <ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:0;max-width:68ch">
           <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a certified medical device. It has no regulatory approval of any kind and is not intended for clinical use.</li>
           <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not clinically validated. Our numbers come from a research dataset, not from patients in a bedroom.</li>
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a diagnosis. Pulse says a face looks like pain, at a confidence. A carer decides what that means.</li>
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a replacement for a carer, and never a reason to check on someone less often.</li>
+          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a diagnosis. Pulse says a face looks like pain, at a confidence. A nurse decides what that means.</li>
+          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a replacement for a nurse, and never a reason to check on someone less often.</li>
           <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a reliable fall detector. Our fall detection is an unvalidated prototype, behind a Settings toggle that is off by default.</li>
           <li data-reveal class="rule-top" style="border-bottom:1px solid var(--rule-bone-16);padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not built yet. The camera cube is still in progress, so the working prototype doesn't run on it. We're not pretending otherwise.</li>
         </ul>
