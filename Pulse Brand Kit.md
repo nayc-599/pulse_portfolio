@@ -213,6 +213,8 @@ Write the way a student would explain the project to a friend.
 - Describe Pulse as a contactless patient monitor: cameras and computer vision, nothing worn by the patient. It detects pain and falls today and alerts nurses on a dashboard in real time.
 - Call the vitals work "contactless vital signs, starting with heart and breathing rate from video", and always mark it as in development, like thermal and other contactless sensors. The pattern: "Pulse detects pain and falls today. Contactless vital signs, starting with heart and breathing rate from video, are in development."
 - Never list vital signs next to pain and falls as if they already work (not "detects pain, falls and vital signs").
+- Approved talking points on why contactless: less invasive (nothing stuck to fragile skin, nothing to wear while sleeping, no wires to get tangled in); nothing to pull off (patients who are confused or restless, for example with dementia, often remove sensors); less work for nurses (no sensors to attach, charge, reattach or clean between patients); it watches the whole person (facial expression and body movement show signs of pain and falls that a single sensor wouldn't). Pair them with privacy where it fits: video is never stored, and the privacy view blurs the patient on the dashboard.
+- Don't claim clinical outcomes, such as "reduces falls" or "improves recovery", until Pulse has been tested with patients.
 - Don't say "video only" or "camera only": more contactless sensors are planned.
 - "Nurse" in the main positioning; "carer" only for home use.
 - No wordplay, aphorisms, setups and payoffs, "not X but Y" turns, rhetorical questions or lists of three for rhythm.

@@ -44,14 +44,15 @@ extraScripts:
     <nav aria-label="On this page" class="page-index">
       <span class="is-plain metadata page-index__label">On this page</span>
       <a href="#problem" class="is-plain link-ghost page-index__link">01 The problem</a>
-      <a href="#building" class="is-plain link-ghost page-index__link">02 What we're building</a>
-      <a href="#how" class="is-plain link-ghost page-index__link">03 How it works</a>
-      <a href="#threshold" class="is-plain link-ghost page-index__link">04 Deciding when to alert</a>
-      <a href="#dashboard" class="is-plain link-ghost page-index__link">05 The dashboard</a>
-      <a href="#device" class="is-plain link-ghost page-index__link">06 The device</a>
-      <a href="#data" class="is-plain link-ghost page-index__link">07 The data</a>
-      <a href="#limits" class="is-plain link-ghost page-index__link">08 What it isn't</a>
-      <a href="#roadmap" class="is-plain link-ghost page-index__link">09 Roadmap</a>
+      <a href="#contactless" class="is-plain link-ghost page-index__link">02 Why contactless</a>
+      <a href="#building" class="is-plain link-ghost page-index__link">03 What we're building</a>
+      <a href="#how" class="is-plain link-ghost page-index__link">04 How it works</a>
+      <a href="#threshold" class="is-plain link-ghost page-index__link">05 Deciding when to alert</a>
+      <a href="#dashboard" class="is-plain link-ghost page-index__link">06 The dashboard</a>
+      <a href="#device" class="is-plain link-ghost page-index__link">07 The device</a>
+      <a href="#data" class="is-plain link-ghost page-index__link">08 The data</a>
+      <a href="#limits" class="is-plain link-ghost page-index__link">09 What it isn't</a>
+      <a href="#roadmap" class="is-plain link-ghost page-index__link">10 Roadmap</a>
     </nav>
 
     <div style="display:flex;flex-direction:column;gap:80px;flex:1 1 560px;min-width:0">
@@ -65,10 +66,26 @@ extraScripts:
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Pulse does not replace a nurse. It tells a nurse when to come. That is the whole ambition, and it is deliberately small: the gap we are trying to close is measured in minutes, not in staffing budgets. Under a minute, not four hours.</p>
       </section>
 
+      <section id="contactless" aria-labelledby="contactless-h" style="display:flex;flex-direction:column;gap:18px">
+        <span class="eyebrow" data-reveal>
+          <span class="pixel-mark" aria-hidden="true"></span>
+          <span class="is-plain eyebrow__label">02 · Why contactless</span>
+        </span>
+        <h2 data-reveal id="contactless-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A camera on the bedside table instead of sensors on the patient.</h2>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Most bedside monitoring means something attached to the patient: sensors, clips, straps or wires. Pulse watches from the bedside table instead, so nothing touches the patient.</p>
+        <ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:0;max-width:68ch">
+          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Less invasive. Nothing stuck to fragile skin, nothing to wear while sleeping, and no wires to get tangled in.</li>
+          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Nothing to pull off. Patients who are confused or restless, for example with dementia, often remove sensors. A camera can't be taken off.</li>
+          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Less work for nurses. No sensors to attach, charge, reattach or clean between patients.</li>
+          <li data-reveal class="rule-top" style="border-bottom:1px solid var(--rule-bone-16);padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Watches the whole person. Facial expression and body movement show signs of pain and falls that a single sensor wouldn't.</li>
+        </ul>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Being contactless doesn't mean less private: video is never stored, and the privacy view blurs the patient on the dashboard.</p>
+      </section>
+
       <section id="building" aria-labelledby="building-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">02 · What we're building</span>
+          <span class="is-plain eyebrow__label">03 · What we're building</span>
         </span>
         <h2 data-reveal id="building-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Cameras in, an alert on the nurse dashboard out.</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:36px;max-width:900px;margin-top:8px">
@@ -90,7 +107,7 @@ extraScripts:
       <section id="how" aria-labelledby="how-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">03 · How it works</span>
+          <span class="is-plain eyebrow__label">04 · How it works</span>
         </span>
         <h2 data-reveal id="how-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Two branches, because in bed and out of bed aren't the same problem.</h2>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">If the patient is in bed, the body is under a blanket. The face is the only signal there is, so that branch reads facial expression: a CNN with a ResNet18 backbone extracts features from each aligned face crop, and an LSTM reads 30-frame windows of those features to predict a PSPI pain score from 0 to 16. If the patient is out of bed, the body is visible instead, so that branch reads posture: a pose model that maps the body to 33 keypoints and tracks them frame to frame. The pipeline runs live, end to end: camera, face detection and alignment, the CNN and LSTM pain score, pose, posture and movement, the alert engine, and the nurse dashboard. Fall detection is the one part that is still experimental: a prototype behind a Settings toggle that is off by default.</p>
@@ -258,7 +275,7 @@ extraScripts:
       <section id="threshold" aria-labelledby="thr-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">04 · Deciding when to alert</span>
+          <span class="is-plain eyebrow__label">05 · Deciding when to alert</span>
         </span>
         <h2 data-reveal id="thr-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Above threshold, and only above threshold, an alert goes out.</h2>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Below it, the room stays quiet. False alarms cost trust. A nurse who is woken three times a night by a sneeze stops trusting the fourth alert, and the fourth alert is the one that matters. Everything about this decision is a trade.</p>
@@ -320,7 +337,7 @@ extraScripts:
       <section id="dashboard" aria-labelledby="dash-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">05 · The dashboard</span>
+          <span class="is-plain eyebrow__label">06 · The dashboard</span>
         </span>
         <h2 data-reveal id="dash-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">What the nurse sees.</h2>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">These screenshots run on simulated data: four beds, three of them simulated and one with no camera assigned. Every alarm stays on screen until a nurse acknowledges it.</p>
@@ -371,7 +388,7 @@ extraScripts:
         <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px">
           <span class="eyebrow" data-reveal>
             <span class="pixel-mark" aria-hidden="true"></span>
-            <span class="is-plain eyebrow__label">06 · The device</span>
+            <span class="is-plain eyebrow__label">07 · The device</span>
           </span>
           <h2 data-reveal id="dev-h" style="margin:0;max-width:24ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A concept, not a product. We should say that plainly.</h2>
           <p data-reveal style="margin:0;max-width:60ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Right now Pulse is software running on a laptop with a webcam. The camera cube is in progress, and it is where we're heading: a Raspberry Pi 5, a wide camera, and a round display, in about 8 cm of warm plastic on a bedside table. Nothing clipped to the patient, no wires across the bed.</p>
@@ -431,7 +448,7 @@ extraScripts:
       <section id="data" aria-labelledby="data-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">07 · The data</span>
+          <span class="is-plain eyebrow__label">08 · The data</span>
         </span>
         <h2 data-reveal id="data-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">We train on a physiotherapy clinic and aim at a bedroom.</h2>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Our models are trained on a published clinical pain-expression dataset: video of adult patients in a clinical setting, with pain intensity coded frame by frame. It is licensed for non-commercial research and teaching only, and we use it under those terms.</p>
@@ -455,7 +472,7 @@ extraScripts:
       <section id="limits" aria-labelledby="lim-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">08 · What it isn't</span>
+          <span class="is-plain eyebrow__label">09 · What it isn't</span>
         </span>
         <h2 data-reveal id="lim-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A concept, not a product. We should say that plainly.</h2>
         <ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:0;max-width:68ch">
@@ -471,7 +488,7 @@ extraScripts:
       <section id="roadmap" aria-labelledby="road-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">09 · Roadmap</span>
+          <span class="is-plain eyebrow__label">10 · Roadmap</span>
         </span>
         <h2 data-reveal id="road-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Ten weeks, counted from when we actually started.</h2>
         <p data-reveal style="margin:0;max-width:62ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">The first ten-week phase ended with the showcase in Week 8. We're now working on the camera cube hardware and the next version of the dashboard.</p>
