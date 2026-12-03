@@ -8,35 +8,35 @@
     {
       "id": "naychi",
       "name": "Nay Chi",
-      "role": "Project lead · sequence modelling · web",
+      "role": "Project Lead · AI Engineer · Pain detection",
       "avatar": "/media/naychi-avatar.jpg",
-      "on_team": true
-    },
-    {
-      "id": "amelie",
-      "name": "Amelie",
-      "role": "Deep learning · feature extraction",
-      "avatar": "/media/amelie-avatar.jpg",
       "on_team": true
     },
     {
       "id": "aaron",
       "name": "Aaron",
-      "role": "Computer vision · pose & alerts",
+      "role": "AI Engineer · Pose and fall detection",
       "avatar": "/media/aaron-avatar.jpg",
+      "on_team": true
+    },
+    {
+      "id": "amelie",
+      "name": "Amelie",
+      "role": "Computer vision research · Contactless vital signs (rPPG)",
+      "avatar": "/media/amelie-avatar.jpg",
       "on_team": true
     },
     {
       "id": "christopher",
       "name": "Christopher",
-      "role": "Computer vision · face & data",
+      "role": "Computer vision · Face extraction and preprocessing",
       "avatar": "/media/chris-avatar.jpg",
       "on_team": true
     },
     {
       "id": "nageeb",
       "name": "Nageeb",
-      "role": "Electrical engineer",
+      "role": "Hardware · Device and electronics",
       "avatar": "/media/nageeb-avatar.jpg",
       "on_team": true
     },
