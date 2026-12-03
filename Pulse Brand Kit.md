@@ -1,6 +1,6 @@
 # Pulse brand kit
 
-The device direction. The site is dark-first and looks like the cube's own pixel screen. This file is the source of truth for `css/tokens.css` and `css/device.css`; if the two disagree, fix the code or update this file in the same change.
+The device direction. The site is dark only and looks like the cube's own pixel screen. This file is the source of truth for `css/tokens.css` and `css/device.css`; if the two disagree, fix the code or update this file in the same change.
 
 ---
 
@@ -8,7 +8,7 @@ The device direction. The site is dark-first and looks like the cube's own pixel
 
 **A calm night-light with a face.**
 
-Pulse is a contactless patient monitor: cameras and computer vision, with nothing worn by the patient. It detects pain and falls and alerts nurses on a dashboard in real time. Heart and breathing rate from video, and further contactless sensors such as thermal, are in development over summer.
+Pulse is a contactless patient monitor: cameras and computer vision, with nothing worn by the patient. It detects pain and falls today and alerts nurses on a dashboard in real time. Contactless vital signs, starting with heart and breathing rate from video, are in development, along with further contactless sensors such as thermal.
 
 The device sits on a bedside table in a dark room and watches so a nurse doesn't have to. It should feel like something you'd be fine leaving on all night: warm, quiet, a little alive. It is not a medical console, a security camera or a tech demo.
 
@@ -21,16 +21,11 @@ The device sits on a bedside table in a dark room and watches so a nurse doesn't
 
 ## 2. Colour
 
-The site has two modes with identical layouts; only colours change.
+The site has one theme: dark, the device palette below (`css/tokens.css`). There is no light mode and no theme switch.
 
-- **Light** is the original cream scheme (`css/tokens.css`): cream background `#F4F1EA`, headings and primary text in warm charcoal `#2B2925` (12.9:1, not black), body `#4A453D` (8.4:1), muted `#5C574D` (6.4:1), the original amber. The home hero stays a dark band so the face sits on charcoal, as on the original site.
-- **Dark** is the device palette below (`css/device.css`, on `html.theme-device`).
-- **Choosing:** the system setting by default; a choice made with the switch overrides it and is saved in localStorage. A small script in `<head>` applies it before CSS paints, so there is no flash of the wrong mode.
-- **The switch:** an iOS-style toggle in the nav, right of the links: a 46 × 28px pill with a 24px white knob that slides in 200ms (no animation with reduced motion). Grey track `#8f897d` (3.1:1 against the cream header) with the knob left = light; honey track with the knob right = dark. A muted "Dark" label beside it. It is a real `<button role="switch" aria-checked>` labelled "Dark mode", with a 44px tap area and a visible focus ring.
-- Banners, photos and dashboard screenshots look the same in both modes.
-- Charts and documents with a white background (in posts and on Media) sit in a 1px line-colour frame with 12px padding on the raised surface colour, in both modes, so they don't glare in dark mode. On Media, mark them with `"frame": true` in `_data/media.json`; in posts, use `<figure class="figure--framed">`.
+- Charts and documents with a white background (in posts and on Media) sit in a 1px line-colour frame with 12px padding on the raised surface colour, so they don't glare on the dark background. On Media, mark them with `"frame": true` in `_data/media.json`; in posts, use `<figure class="figure--framed">`.
 
-### Dark palette
+### Palette
 
 | Name | Hex | Role | Contrast |
 |---|---|---|---|
@@ -41,17 +36,17 @@ The site has two modes with identical layouts; only colours change.
 | Heading | `#e6e0d4` | Headings, a step brighter than body so they lead | 13.2:1 on background, 12.1:1 on surface |
 | Body text | `#d9d2c5` | Body text and links (underlined) | 11.6:1 on background, 10.6:1 on surface |
 | Muted | `#9a9387` | Labels, captions, status lines, role lines, figure step numbers | 5.7:1 on background, 5.2:1 on surface |
-| Honey (accent) | `#e9bb63` | Only: the pixel face and figure icons, the small square markers, links on hover, focus rings, the active nav underline, the switch track when on. | 9.7:1 on background |
+| Honey (accent) | `#e9bb63` | Only: the pixel face and figure icons, the small square markers, links on hover, focus rings, the active nav underline, the ECG line. | 9.7:1 on background |
 | Dim pixel | `#998256` | Unlit pixels (at 12% opacity), so the grid stays faint but visible | |
 | Status red | `#e07a5f` | "Not built yet" flags and false alarms in the threshold demo | 5.9:1 on background |
 | Alarm colours | dashboard palette | Only where the dashboard itself is shown (screenshots). Never in site chrome. | |
 
 Rules:
 
-- The accent (honey `#e9bb63` in dark mode, the original amber in light mode) is rare. It marks the device (the face, figure icons, the square markers) and interaction (hover, focus, the active page). Paragraphs, labels, status lines, step numbers and role lines are never in the accent; they are Text or Muted.
+- The accent (honey `#e9bb63`) is rare. It marks the device (the face, figure icons, the square markers) and interaction (hover, focus, the active page). Paragraphs, labels, status lines, step numbers and role lines are never in the accent; they are Text or Muted.
 - Links are body text with an underline and turn the accent colour on hover.
 - There is no purple anywhere on the site. Links to Monash DeepNeuron look like every other link.
-- The Monash DeepNeuron mark is used as supplied, never recoloured: the official white mark in dark mode and in the footer. Light mode still uses the purple file until an official dark (charcoal) mark is supplied.
+- The Monash DeepNeuron mark is used as supplied, never recoloured: the official white mark everywhere.
 - Text is Text or Muted. No alpha-muted text below the ratios above.
 - Lines and connectors in figures use Line 2, not the accent.
 - Banners fade to the background colour: page heroes behind their text, and the home closing banner fully over its bottom 35%, so it runs into the footer with no edge, border or gap. Text on the fade measures at least 5.1:1 (heading, large text) and 7.0:1 (links) at 375, 768 and 1440px.
@@ -140,8 +135,6 @@ The face is the brand. It lives on a 24 × 24 grid of square pixels (11 × 11 an
 . . . . . . . . . . .
 ```
 
-**Heartbeat** (motion, not a still): a lub-dub at 96 bpm. On each beat the lit pixels brighten by up to 16%, the face scales by up to 2% and the glow by up to 60%; the dub lands just after the lub at 55% strength. Used only in the home hero intro.
-
 Grid rules:
 
 - Grids sit on a Surface plate (`#24221e`, 2px radius), except the footer's small face, which sits straight on the background.
@@ -153,9 +146,9 @@ Grid rules:
 ## 5. Shape
 
 - **The pixel marker:** a single 8px square pixel in the accent colour (1px radius) in front of eyebrows and the hero kicker. It replaces the old sparkle everywhere.
-- **No buttons for links.** Anything that takes you somewhere is a plain text link: Text-colour text, 1px underline about 4px below, no background, border or padding box. On hover the text and underline turn amber. Only real form buttons (the contact form's submit) keep a box: a square 1px outline that turns amber on hover.
+- **No buttons for links.** Anything that takes you somewhere is a plain text link: Text-colour text, 1px underline about 4px below, no background, border or padding box. On hover the text turns amber and an amber underline grows over it from the left. Only real form buttons (the contact form's submit) keep a box: a square 1px outline that turns amber on hover.
 - **Square corners.** Frames and cards have no radius. Pixels keep their 1px radius.
-- **Layout is unchanged from the cream site.** The device direction is a colour and type change; every page keeps its original sections and order. The one layout change is the home hero: face on the left, text on the right (stacked under 768px).
+- **Fixed layouts.** Every page keeps its sections and order. The home hero has the face on the left and text on the right (stacked under 768px).
 
 ---
 
@@ -170,25 +163,44 @@ Grid rules:
 
 ## 7. Motion
 
-One easing curve: `cubic-bezier(0.37, 0, 0.63, 1)`.
+Two easing curves, both tokens in `css/tokens.css` with every timing below: `cubic-bezier(0.37, 0, 0.63, 1)` (`--ease`) for colour changes, and an ease-out, `cubic-bezier(0.25, 1, 0.5, 1)` (`--reveal-ease`), for anything that moves into place.
 
-**Home hero intro** (`js/hero-cube.js`, driven by `js/hero.js`): an eight-blade shutter opens at screen centre onto a dot cube, which glides from the centre to the face's place on the left, turns to face you and settles into the resting face; the hero text fades in as it arrives (2.4 s). About 4 s in all. The cube's heartbeat hold (a lub-dub at 96 bpm before the glide) is built but switched off with `ENABLE_HEARTBEAT = false`.
+**Home opening** (`js/hero.js`), once per browser session. The hero starts empty: no cube, no text.
 
-**Resting face:** eyes follow the pointer (up to 2 cells across, 1.5 down), a blink every 4 to 8 s, brightness and glow breathing on a 10 s cycle, eyes close after 30 s with no input. On later visits in a session the face starts asleep and wakes on the first input or after 4.5 s; the text is shown at once.
+1. A faint ECG line (the ECG line style at 40% opacity) draws across the full width of the hero, left to right, at the cube's vertical centre: 1.6 s ease-in-out, 1.2 s on phones. It has one beat, placed from the cube's measured position so it lines up at every width.
+2. As the line reaches the beat, the cube fades in and grows from 0.94 to 1 over 0.45 s.
+3. At the right edge the line fades out over 0.6 s.
+4. 0.2 s after the line ends, the hero text fades up on the scroll fade-up timing.
+
+About 2.3 s in all, with no looping. The line is its own layer at the back of the hero, behind the cube and text, takes no pointer events, and is cut where the cube is (the cut fades in with the cube). Later visits in the same session show everything at once. `?intro=1` replays it, ignoring the session and reduced motion (for checking and demos). Changing the window width during it skips to the end.
+
+**Resting face:** eyes follow the pointer (up to 2 cells across, 1.5 down). On touch screens, with no pointer to follow, they glance around slowly on their own. A blink every 4 to 8 s, brightness and glow breathing on a 10 s cycle, eyes close after 30 s with no input. On later visits in a session the face starts asleep and wakes on the first input or after 4.5 s. As the page scrolls past the hero, the face tips back up to 7° and drifts up to 18px.
+
+**Scroll fade-ups** (`js/reveal.js`): elements marked `data-reveal` fade in and rise 16px over 500ms the first time about 15% of them is in view, and only once. Items that arrive together follow each other by 70ms; from the fifth on they arrive together, so a grid never fills slowly. Anything already on screen at load is simply shown. Page-top banner photos fade in and settle from 1.03 to 1 over 800ms once loaded.
+
+**ECG line:** one style for every ECG trace, solid, in the accent colour (`--ecg-colour`) at 1.5px (`--ecg-stroke`), with round joins. The home opening uses it; ECG dividers use the same tokens.
+
+**Small interactions:** a 200ms cross-fade between pages (View Transitions; browsers without it load normally). Gallery and journal images scale to 1.02 over 300ms on hover and their captions rise 3px (mouse and trackpad only). Link underlines grow from the left over 300ms.
 
 | Duration | Use |
 |---|---|
+| 200ms | Page cross-fade |
 | 260ms | Lightbox fade-in |
+| 300ms | Image hover, caption lift, link underline |
 | 400ms | Nav colour and rule |
-| 900ms | Hover colour and underline changes |
-| 2400ms | Hero copy fade-in |
+| 450ms | Cube appearing in the home opening |
+| 500ms | Scroll fade-ups, hero text |
+| 600ms | Opening ECG line fading out |
+| 800ms | Banner photo settle |
+| 900ms | Hover colour changes |
+| 1.2 s / 1.6 s | Opening ECG line drawing (phones / wider) |
 | 10 s | Breath cycle (glow, brightness, scroll cue) |
 
-- The intro plays once per browser session; later visits start in the final state. Add `?intro=1` to the URL to replay it, ignoring the session and reduced motion (for checking and demos).
-- Any scroll, click, key press or resize during the intro skips to the end.
-- **Reduced motion:** the final state immediately: face awake and static, no tracking, blinks or glow animation.
-- **Allowed:** the face, hover changes, the threshold slider, the media viewer, the cube's scroll rotation.
-- **Not allowed:** parallax, scroll-driven reveals, autoplaying video with sound, looping background motion, animated gradients, spinners, count-ups.
+- **Reduced motion:** everything shows at once. No opening, fade-ups, banner settle, image zoom, cross-fade, tilt or glancing; underlines appear without growing. The face is awake and static, with no tracking, blinks or glow animation.
+- **Without JavaScript:** nothing is hidden, and a static lit face stands in for the hero grid.
+- Only opacity and transforms animate, so nothing shifts the layout.
+- **Allowed:** the above, the threshold slider, the media viewer, the cube's scroll rotation.
+- **Not allowed:** parallax, bouncing, rotating or blurring in, letter-by-letter text, autoplaying video with sound, looping background motion, animated gradients, spinners, count-ups.
 
 ---
 
@@ -198,8 +210,9 @@ Write the way a student would explain the project to a friend.
 
 - First person plural: "we". Short, normal sentences. Specific facts and numbers.
 - Say what it is plainly: a research prototype built by students, not a medical device, not tested with patients.
-- Describe Pulse as a contactless patient monitor: cameras and computer vision, nothing worn by the patient. It detects pain and falls and alerts nurses on a dashboard in real time.
-- Heart and breathing rate from video, and thermal and other contactless sensors, are in development. Never present them as working.
+- Describe Pulse as a contactless patient monitor: cameras and computer vision, nothing worn by the patient. It detects pain and falls today and alerts nurses on a dashboard in real time.
+- Call the vitals work "contactless vital signs, starting with heart and breathing rate from video", and always mark it as in development, like thermal and other contactless sensors. The pattern: "Pulse detects pain and falls today. Contactless vital signs, starting with heart and breathing rate from video, are in development."
+- Never list vital signs next to pain and falls as if they already work (not "detects pain, falls and vital signs").
 - Don't say "video only" or "camera only": more contactless sensors are planned.
 - "Nurse" in the main positioning; "carer" only for home use.
 - No wordplay, aphorisms, setups and payoffs, "not X but Y" turns, rhetorical questions or lists of three for rhythm.
@@ -278,8 +291,8 @@ The nurse dashboard (pulse-ai, `dashboard/frontend`, tokens in `src/app/ui/token
 - Don't round frames or cards.
 - Don't put white charts or screenshots straight on the background; frame them.
 - Don't use illustrations, stock photos or AI-generated images.
-- Don't animate on scroll, add parallax or add entrance animations outside the home hero.
-- Don't change page layouts for the theme; it is colours and type only.
+- Don't add parallax or new kinds of motion. Entrances on scroll use `data-reveal` and its shared timing only.
+- Don't add a light mode or a theme switch. The site is dark only.
 - Don't call Pulse a medical device, imply it has been tested with patients, or overstate what runs live.
 - Don't write em-dashes.
 
@@ -288,4 +301,4 @@ The nurse dashboard (pulse-ai, `dashboard/frontend`, tokens in `src/app/ui/token
 - Every tile is just the image, 4:3, filled edge to edge (`object-fit: cover`) with no frame, border or background. Each item's focal point is `focus` in `_data/media.json`. The full uncropped image shows in the viewer.
 - Under each tile: the caption in General Sans 15px body colour, up to two lines (cut at a whole word with an ellipsis if longer), then the meta line in 13px muted ("Video · 1:03 · Week 5", "Screenshot · simulated data · Week 10").
 - Video tiles carry a small round play button, bottom left, 12px in.
-- Screenshots of the dashboard (a dark UI) are used as they are in both modes, edge to edge, with no frame or shadow.
+- Screenshots of the dashboard (a dark UI) are used as they are, edge to edge, with no frame or shadow.

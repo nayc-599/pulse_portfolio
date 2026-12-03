@@ -2,7 +2,7 @@
 layout: layout.njk
 permalink: "project.html"
 title: "Project: Pulse"
-description: "How Pulse works: a contactless monitor with two branches, for in bed and out of bed, that detects pain and falls and alerts nurses on a live dashboard. As of the 7 October 2026 showcase it is a working prototype, and the camera cube is in progress. The device, the dataset, its limits, and the roadmap."
+description: "How Pulse works: a contactless monitor with two branches, for in bed and out of bed, that detects pain and falls today and alerts nurses on a live dashboard. Contactless vital signs, starting with heart and breathing rate from video, are in development. As of the 7 October 2026 showcase it is a working prototype, and the camera cube is in progress. The device, the dataset, its limits, and the roadmap."
 ogTitle: "Project: Pulse"
 ogDescription: "Two branches, one threshold, and an honest account of what a five-person student project can and cannot do."
 # Top banner: crop of uploads/originals/dashboard_1.png (Bed 02 and Bed 01
@@ -34,7 +34,7 @@ extraScripts:
       <h1 id="p-title" style="margin:0;max-width:22ch;font:500 clamp(38px,5.4vw,58px)/1.07 var(--font-sans);letter-spacing:-0.03em">One camera, three frozen models, and a number.</h1>
     </div>
     <div class="page-hero__intro">
-      <p class="page-hero__lede">Pulse is a contactless patient monitor that detects pain and falls and alerts nurses in real time. This page explains how: what it watches for, how the pipeline works, how we decide when to wake someone up, and where it currently stops being true.</p>
+      <p class="page-hero__lede">Pulse is a contactless patient monitor. It detects pain and falls today and alerts nurses in real time. Contactless vital signs are in development. This page explains how: what it watches for, how the pipeline works, how we decide when to wake someone up, and where it currently stops being true.</p>
     </div>
   </div>
 </section>
@@ -61,7 +61,7 @@ extraScripts:
           <span class="is-plain eyebrow__label">01 · The problem</span>
         </span>
         <h2 data-reveal id="problem-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A nurse cannot be in the room twenty-four hours a day.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Bedridden patients in home and residential care are checked on a schedule. Between those checks, a patient who cannot reach a call button, whether from paralysis, sedation, dementia, or simple exhaustion, has no way to report pain. A patient in pain at 2am may wait until the morning round.</p>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Bedridden patients in hospital wards and residential care are checked on a schedule. Between those checks, a patient who cannot reach a call button, whether from paralysis, sedation, dementia, or simple exhaustion, has no way to report pain. A patient in pain at 2am may wait until the morning round.</p>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Pulse does not replace a nurse. It tells a nurse when to come. That is the whole ambition, and it is deliberately small: the gap we are trying to close is measured in minutes, not in staffing budgets. Under a minute, not four hours.</p>
       </section>
 
@@ -82,7 +82,7 @@ extraScripts:
           </div>
           <div class="stat-block" data-reveal>
             <span class="is-plain metadata">Who uses it</span>
-            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A nurse on a night shift, or a carer at home. They set it down, point it at the bed, and otherwise ignore it.</p>
+            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A nurse on a night shift covering several rooms, or a carer at home. They set it down, point it at the bed, and otherwise ignore it.</p>
           </div>
         </div>
       </section>
