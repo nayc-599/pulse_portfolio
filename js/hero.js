@@ -72,7 +72,6 @@ if (root) {
   const gridEl = root.querySelector('.hero__grid');
   const innerEl = root.querySelector('.dhero__inner');
   const glowEl = root.querySelector('.hero__glow');
-  const cueEl = root.querySelector('.hero__cue');
   const faceEl = root.querySelector('.dhero__face');
 
   const rm = !FORCE_INTRO && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -103,17 +102,15 @@ if (root) {
     const hdr = document.querySelector('header');
     const hh = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
     const avail = Math.max(360, window.innerHeight - hh);
-    root.style.minHeight = avail + 'px';
-    root.style.paddingTop = (avail < 620 ? 30 : 48) + 'px';
-    root.style.paddingBottom = (avail < 620 ? 96 : 132) + 'px';
-
     const vw = window.innerWidth;
+    // Tablets: as tall as its content, with the same spacing as the sections
+    // below. Phones and desktop: fills the screen under the header.
+    const tablet = vw >= 768 && vw < 1024;
+    root.style.minHeight = tablet ? '' : avail + 'px';
+    root.style.paddingTop = (tablet ? 88 : avail < 620 ? 30 : 48) + 'px';
+    root.style.paddingBottom = (tablet ? 88 : avail < 620 ? 40 : 64) + 'px';
+
     const cell = vw < 768 ? 7 : vw < 1024 ? 9 : 13;
-    if (cueEl) {
-      const rule = cueEl.lastElementChild;
-      if (rule) rule.style.height = (avail < 620 ? 28 : 46) + 'px';
-      cueEl.style.bottom = (avail < 620 ? 26 : 36) + 'px';
-    }
     if (state.heroCell !== cell) {
       state.heroCell = cell;
       gridEl.style.gridTemplateColumns = 'repeat(24, ' + cell + 'px)';
@@ -264,7 +261,6 @@ if (root) {
     state.bright = lerp(state.bright, state.brightT, follow(0.05, dt));
 
     let glowOp = state.awake ? (idle ? 0.32 : 0.55 + breath * 0.45) : 0.22;
-    let cueOp = state.awake ? 0.45 + breath * 0.4 : 0.25;
 
     if (opening && rect) {
       if (opening.t0 === null) { opening.t0 = ts; opening.line = drawLine(rect, rootRect); }
@@ -280,10 +276,9 @@ if (root) {
       glowOp *= appear;
       // 3. At the right edge the line fades out.
       if (t >= L.lineMs && !L.faded) { L.faded = true; fadeLine(L); }
-      // 4. Just after, the text fades up, the scroll cue with it.
+      // 4. Just after, the text fades up.
       const textAt = L.lineMs + TEXT_GAP_MS;
       if (t >= textAt) showText();
-      cueOp *= opening.shown ? clamp((t - textAt) / TEXT_MS, 0, 1) : 0;
       if (opening.shown && t >= textAt + TEXT_MS && t >= L.lineMs + FADE_MS) { settleFace(); opening = null; }
     }
 
@@ -300,7 +295,6 @@ if (root) {
 
     if (rect) placeGlow(rect, rootRect);
     if (glowEl) glowEl.style.opacity = glowOp.toFixed(3);
-    if (cueEl) cueEl.style.opacity = cueOp.toFixed(3);
   }
 
   fitHero();
@@ -319,7 +313,6 @@ if (root) {
       paint(grid, grid.buf, 1);
     }
     if (glowEl) glowEl.style.opacity = '0.6';
-    if (cueEl) cueEl.style.opacity = '0.7';
     // No frame loop here, so place the glow now and again whenever the
     // layout can shift: on resize, and once web fonts have set the copy.
     const placeStatic = () => { if (gridEl) placeGlow(gridEl.getBoundingClientRect(), root.getBoundingClientRect()); };

@@ -2,13 +2,13 @@
 layout: post.njk
 permalink: "journal/posts/moving-off-streamlit.html"
 title: "Moving the dashboard off Streamlit"
-description: "Streamlit can't handle the latency and alert timing a hospital needs, so the carer dashboard is moving to a proper frontend and a backend API."
+description: "Streamlit can't handle the latency and alert timing a hospital needs, so the nurse dashboard is moving to a proper frontend and a backend API."
 ogDescription: "Pulse journal · Build log · 26 September 2026 · Nay Chi"
 category: "build-log"
 date: 2026-09-26
 author: "naychi"
 readTime: 2
-excerpt: "A decision, not a writeup: the carer dashboard is moving off Streamlit, because an alert that arrives late is worse than no alert."
+excerpt: "A decision, not a writeup: the nurse dashboard is moving off Streamlit, because an alert that arrives late is worse than no alert."
 motif: lattice
 listMotif: lattice
 chainOrder: -2

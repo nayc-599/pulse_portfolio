@@ -1,6 +1,6 @@
-<footer style="background:var(--charcoal);color:var(--ink-on-charcoal);padding:72px 24px 40px;position:relative;overflow:hidden">
+<footer style="background:var(--charcoal);color:var(--ink-on-charcoal);padding:72px 0 40px;position:relative;overflow:hidden">
   <img src="/assets/wireframes/wf-net2-white.png" alt="" aria-hidden="true" style="position:absolute;right:-120px;bottom:-140px;width:520px;opacity:0.06;pointer-events:none" />
-  <div class="wrap" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:48px;align-items:start">
+  <div class="wrap" style="position:relative;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:48px;align-items:start">
     <div style="display:flex;flex-direction:column;gap:16px">
       <span style="display:flex;align-items:center;gap:12px">
         <span class="pixel-grid" data-pixel-grid data-pattern="face" data-n="5" data-live="true" style="padding:5px">
@@ -8,8 +8,8 @@
         </span>
         <span style="font:600 20px/1 var(--font-wordmark);letter-spacing:normal">Pulse</span>
       </span>
-      <p style="margin:0;max-width:30ch;font:400 15px/1.7 var(--font-sans);color:var(--ink-on-charcoal-62)">A contactless patient monitor that detects pain and falls. A student research project, not a certified medical device.</p>
-      <span class="is-plain metadata metadata--on-charcoal">Prototype · showcased 7 Oct 2026</span>
+      <p style="margin:0;max-width:30ch;font:400 15px/1.7 var(--font-sans);color:var(--ink-on-charcoal-62)">A contactless patient monitor that detects pain. Fall detection is an experimental prototype. A student research project, not a certified medical device.</p>
+      <span class="is-plain metadata metadata--on-charcoal">{{ site.headerStatus }}</span>
     </div>
 
     <nav aria-label="Site" class="footer-nav" style="display:flex;flex-direction:column;gap:10px">
@@ -21,9 +21,9 @@
 
     <div style="display:flex;flex-direction:column;gap:10px">
       <span class="is-plain metadata metadata--on-charcoal">Get in touch</span>
-      <a href="https://github.com/MonashDeepNeuron" class="link-on-dark link-on-dark--underline">github.com/MonashDeepNeuron</a>
+      <span class="footer-contact">Club GitHub: <a href="https://github.com/MonashDeepNeuron" class="link-on-dark link-on-dark--underline">Monash DeepNeuron</a></span>
       {#- Written "user [at] domain" so the plain address isn't in the HTML; js/site.js turns it into a mailto: link. -#}
-      <span class="footer-contact">Contact: <span data-contact-email>naychi1301 [at] gmail.com</span></span>
+      <span class="footer-contact">Contact: <span data-contact-email>naychimh1221 [at] gmail.com</span></span>
       <span class="is-plain metadata metadata--on-charcoal" style="margin-top:8px">Clayton · Monash University</span>
     </div>
 
@@ -32,11 +32,11 @@
     </a>
   </div>
 
-  <div class="wrap" style="margin-top:56px;padding-top:20px;border-top:1px solid var(--rule-charcoal-14);display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap">
+  <div class="wrap" style="margin-top:56px;padding:0 24px"><div style="padding-top:20px;border-top:1px solid var(--rule-charcoal-14);display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap">
     <span class="is-plain metadata metadata--on-charcoal">Pulse · 2026 · Monash DeepNeuron</span>
     <div style="display:flex;flex-direction:column;gap:4px">
       <p class="footer-quiet">Research prototype built by students. Not a medical device and not tested with patients.</p>
       <p class="footer-quiet">Site and dashboard designed by Nay Chi Moe Htet.</p>
     </div>
-  </div>
+  </div></div>
 </footer>

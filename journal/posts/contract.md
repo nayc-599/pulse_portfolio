@@ -36,6 +36,7 @@ We sat down with both of our design notes open side by side. Within an hour we h
 So we wrote one page now, ahead of training either model. Not a design document: a contract, in the sense that either side can be tested against it independently once it exists. It will live in the repo next to the models, and the plan is for it to be the first thing either of us checks when something doesn't work.
 
 <figure>
+
 <pre><code><span style="color:var(--amber-dim)"># pulse/contract.py: the interface between stage 3 and stage 5</span>
 <span style="color:var(--amber)">FEATURE_DIM</span>   = 256          <span style="color:var(--amber-dim)"># fixed. never inferred at runtime</span>
 <span style="color:var(--amber)">WINDOW</span>        = 32           <span style="color:var(--amber-dim)"># frames &#8776; 1.1s at 30fps</span>

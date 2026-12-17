@@ -23,6 +23,7 @@ It felt like procrastination. It was the most useful ten days of the project so 
 ## The stubs
 
 <figure>
+
 <pre><code><span style="color:var(--amber-dim)"># pulse/stubs.py: stand-ins with the right shapes and nothing else</span>
 <span style="color:var(--amber)">def</span> detect_face(frame):
     <span style="color:var(--amber-dim)"># 1 in 8 frames has no face, like a real room</span>

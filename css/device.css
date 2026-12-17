@@ -79,8 +79,7 @@
 :root .eyebrow__label--on-charcoal { color: var(--heading); }
 
 /* Links that used to be buttons are plain text links: Paper text with a 1px
-   underline 4px below; text and underline turn amber on hover. Only real
-   form buttons (the contact form's submit) keep a box. */
+   underline 4px below; text and underline turn amber on hover. */
 .text-link {
   display: inline;
   background: none;
@@ -90,8 +89,6 @@
   color: var(--paper, inherit);
   transition: color var(--dur-hover) var(--ease);
 }
-:root .btn-form-submit { border-radius: 0; color: var(--paper); border-color: var(--btn-outline); }
-:root .btn-form-submit:hover { color: var(--amber); border-color: var(--amber); }
 
 /* ---------------------------------------------------------------- home hero
    Final layout: face left, text right, 96px apart, vertically centred;
@@ -136,14 +133,13 @@
 }
 /* Home opening (js/hero.js). On a first visit the head script in
    index.html adds .hero-opening before anything paints, so the hero starts
-   empty: no cube, glow, copy or scroll cue. hero.js brings the cube in as
+   empty: no cube, glow or copy. hero.js brings the cube in as
    the ECG line's beat is drawn, then removes the class so the copy fades
    up on the scroll-reveal timing. Without the class nothing is hidden. */
 .hero__copy { transition: opacity var(--reveal-dur) var(--reveal-ease), translate var(--reveal-dur) var(--reveal-ease); }
 .hero-opening .hero__copy { opacity: 0; translate: 0 var(--reveal-shift); }
 .hero-opening .dhero__face,
-.hero-opening .hero__glow,
-.hero-opening .hero__cue { opacity: 0; }
+.hero-opening .hero__glow { opacity: 0; }
 /* The ECG line, drawn by hero.js: its own layer at the very back of the
    hero (z-index 0, behind the face and text at 1), never taking pointer
    events. The hero is its own stacking context so none of this leaks out. */
@@ -154,32 +150,35 @@
 /* Without JavaScript the grid is never built: a static lit face stands in. */
 .dhero__face-static { display: block; width: 358px; max-width: 70vw; height: auto; }
 .dhero__text { display: flex; flex-direction: column; align-items: flex-start; }
-.dhero__kicker { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; font: 500 14px/1.4 var(--font-sans); color: var(--heading, var(--paper)); }
 .dhero__title { margin: 0 0 20px; font: 500 clamp(38px, 5.4vw, 58px)/1.07 var(--font-sans); letter-spacing: -0.03em; color: var(--paper); text-wrap: balance; }
 .dhero__lede { margin: 0 0 28px; max-width: 46ch; font: 400 18px/1.6 var(--font-sans); color: var(--paper); }
-.dhero__actions { display: flex; flex-wrap: wrap; gap: 14px 32px; }
-.dhero__quiet { margin: 28px 0 0; max-width: 46ch; font: 400 14px/1.5 var(--font-sans); color: var(--dust); }
-.dhero__lede-short { display: none; }
-.hero__cue {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  opacity: 0.3;
+.dhero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+.dhero__quiet { margin: 28px 0 0; max-width: 46ch; font: 400 16px/1.5 var(--font-sans); color: var(--paper); }
+.dhero__caption { margin: 18px 0 0; font: 400 14px/1.5 var(--font-sans); color: var(--ink-muted); text-align: center; }
+
+/* ---------------------------------------------------------------- home demo
+   "See it working": the still with a play button (js/demo.js), and beside it
+   the line on what is live and what is simulated. Stacked under 900px, with
+   that line above the video. */
+.demo { background: var(--bone-2); padding: 88px 0; }
+.demo__inner { padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.demo__title { margin: 0 0 16px; font: 500 clamp(30px, 4vw, 38px)/1.15 var(--font-sans); letter-spacing: -0.02em; }
+.demo__caption { margin: 0; max-width: 44ch; font: 400 17px/1.7 var(--font-sans); color: var(--ink-body); }
+.demo__stage { position: relative; border: 1px solid var(--rule-bone-16); background: var(--night); }
+.demo__stage video { display: block; width: 100%; height: auto; }
+.demo__play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+/* --play-x/y (inline on the stage) put the button on a quiet part of the still. */
+.demo__play-icon { position: absolute; left: var(--play-x, 50%); top: var(--play-y, 50%); translate: -50% -50%; display: grid; place-items: center; width: 72px; height: 72px; background: var(--amber); color: var(--night); transition: background var(--dur-nav) var(--ease); }
+.demo__play:hover .demo__play-icon { background: var(--heading); }
+@media (max-width: 640px) { .demo__play-icon { width: 56px; height: 56px; } }
+@media (min-width: 900px) {
+  .demo__inner { grid-template-columns: minmax(0, 1fr) 264px; gap: 40px; align-items: center; }
+  .demo__text { order: 1; }
 }
-.hero__cue-rule { display: block; width: 1px; height: 46px; background: linear-gradient(180deg, rgba(var(--bone-rgb), 0.55), rgba(var(--bone-rgb), 0)); }
 
 @media (max-width: 767px) {
   .dhero__inner { grid-template-columns: minmax(0, 1fr); row-gap: 36px; justify-items: center; }
   .dhero__text { align-items: center; text-align: center; }
-  .dhero__kicker { display: block; }
-  :root .dhero__kicker .pixel-mark { display: inline-block; vertical-align: 0; margin: 0 8px 0 0; }
-  .dhero__lede-long { display: none; }
-  .dhero__lede-short { display: block; }
   .dhero__actions { justify-content: center; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -199,7 +198,6 @@
     rgba(var(--night-rgb), 0.32) 70%,
     rgba(var(--night-rgb), 0.2) 100%);
 }
-:root .photo-banner__content { max-width: calc(var(--content-max) + 48px); }
 
 /* ---------------------------------------------------------------- figures
    One caption style everywhere: "Figure 1 · Two branches · ..." in the body

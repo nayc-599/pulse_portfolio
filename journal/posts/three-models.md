@@ -40,6 +40,7 @@ First, **the CNN will not be able to learn temporal cues.** It will see one fram
 Second, **two interfaces nobody will own yet.** A split pipeline has seams, and seams are where two reasonable people quietly disagree about normalisation if nobody catches it early. We do not have a fix for that beyond writing the interface down in advance and actually sticking to it, which is a weaker plan than I would like to admit.
 
 <figure>
+
 <pre><code><span style="color:var(--amber-dim)"># what "frozen at inference" is meant to mean, once trained</span>
 detector.eval();  <span style="color:var(--amber-dim)"># no gradients, no updates, ever</span>
 cnn.eval();

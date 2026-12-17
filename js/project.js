@@ -39,11 +39,11 @@ if (slider && bars.length) {
     if (verdictEl) {
       let verdict;
       if (thr <= 0.3) {
-        verdict = 'Almost everything fires. The carer is woken for sneezes, yawns and shifting in bed — and by week two they have muted the app.';
+        verdict = 'Almost everything fires. The nurse is woken for sneezes, yawns and shifting in bed, and by week two they have muted the app.';
       } else if (missed === 0) {
         verdict = 'Every labelled pain event is caught, but ' + falses + ' quiet moments are treated as emergencies. Trust is the cost.';
       } else if (falses === 0) {
-        verdict = 'No false alarms — and ' + missed + ' of ' + totalPain + ' real pain events pass in silence. That silence is the cost.';
+        verdict = 'No false alarms, and ' + missed + ' of ' + totalPain + ' real pain events pass in silence. That silence is the cost.';
       } else {
         verdict = falses + ' false alarms and ' + missed + ' missed pain events. There is no setting that gives you zero of both; 0.65 is where we currently think the trade is least bad.';
       }

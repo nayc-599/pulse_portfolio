@@ -1,52 +1,54 @@
 ---
 layout: layout.njk
 title: "Pulse: a contactless monitor that watches when nurses can't"
-description: "Pulse is a contactless patient monitor built by a student team at Monash DeepNeuron. With cameras and computer vision, and nothing worn by the patient, it detects pain and falls today and alerts nurses on a dashboard in real time. Contactless vital signs, starting with heart and breathing rate from video, are in development."
+description: "Pulse is a contactless patient monitor built by a student team at Monash DeepNeuron. With cameras and computer vision, and nothing worn by the patient, it detects pain and alerts nurses on a dashboard in real time. Fall detection is an experimental prototype. Contactless vital signs, starting with heart and breathing rate from video, are in development."
 ogTitle: "Pulse: a contactless monitor that watches when nurses can't"
-ogDescription: "A contactless patient monitor, with nothing worn by the patient, that detects pain and falls today and alerts nurses in real time, built in public by five students at Monash DeepNeuron. Contactless vital signs are in development."
+ogDescription: "A contactless patient monitor, with nothing worn by the patient, that detects pain and alerts nurses in real time, built in public by five students at Monash DeepNeuron. Fall detection is an experimental prototype. Contactless vital signs are in development."
 ogType: website
 extraScripts:
   - /js/hero.js
   - /js/device-cube.js
+  - /js/demo.js
 ---
 <main>
   <section class="hero dhero" aria-labelledby="hero-title">
     <script>/* Home opening (js/hero.js): on the first home visit of a session, start the hero empty (cube and copy hidden before they paint) so they can come in with the ECG line. Removed by hero.js; the timer is a fallback if that never runs. */try{if(/[?&]intro=1(&|$)/.test(location.search)||(!sessionStorage.getItem('pulse-hero-played')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))){document.documentElement.classList.add('hero-opening');setTimeout(function(){document.documentElement.classList.remove('hero-opening')},4000)}}catch(e){}</script>
     <span class="hero__glow" aria-hidden="true"></span>
     <div class="wrap dhero__inner">
-      <div class="dhero__face" aria-hidden="true">
-        <div class="hero__grid dhero__grid"></div>
+      <div class="dhero__face">
+        <div class="hero__grid dhero__grid" aria-hidden="true"></div>
         <noscript><svg aria-hidden="true" focusable="false" class="dhero__face-static" viewBox="0 0 358 358" width="358" height="358"><defs><pattern id="dhero-dot" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="13" height="13" rx="1" style="fill:var(--amber-dim)" opacity="0.12"/></pattern></defs><rect width="358" height="358" fill="url(#dhero-dot)"/><g style="fill:var(--amber);filter:drop-shadow(0 0 4px rgba(var(--amber-rgb),0.5))"><rect x="90" y="105" width="13" height="13" rx="1"/><rect x="105" y="105" width="13" height="13" rx="1"/><rect x="120" y="105" width="13" height="13" rx="1"/><rect x="225" y="105" width="13" height="13" rx="1"/><rect x="240" y="105" width="13" height="13" rx="1"/><rect x="255" y="105" width="13" height="13" rx="1"/><rect x="90" y="120" width="13" height="13" rx="1"/><rect x="105" y="120" width="13" height="13" rx="1"/><rect x="120" y="120" width="13" height="13" rx="1"/><rect x="225" y="120" width="13" height="13" rx="1"/><rect x="240" y="120" width="13" height="13" rx="1"/><rect x="255" y="120" width="13" height="13" rx="1"/><rect x="90" y="135" width="13" height="13" rx="1"/><rect x="105" y="135" width="13" height="13" rx="1"/><rect x="120" y="135" width="13" height="13" rx="1"/><rect x="225" y="135" width="13" height="13" rx="1"/><rect x="240" y="135" width="13" height="13" rx="1"/><rect x="255" y="135" width="13" height="13" rx="1"/><rect x="90" y="210" width="13" height="13" rx="1"/><rect x="105" y="210" width="13" height="13" rx="1" opacity="0.63"/><rect x="240" y="210" width="13" height="13" rx="1" opacity="0.63"/><rect x="255" y="210" width="13" height="13" rx="1"/><rect x="105" y="225" width="13" height="13" rx="1" opacity="0.68"/><rect x="120" y="225" width="13" height="13" rx="1" opacity="0.84"/><rect x="135" y="225" width="13" height="13" rx="1" opacity="0.55"/><rect x="210" y="225" width="13" height="13" rx="1" opacity="0.55"/><rect x="225" y="225" width="13" height="13" rx="1" opacity="0.84"/><rect x="240" y="225" width="13" height="13" rx="1" opacity="0.68"/><rect x="120" y="240" width="13" height="13" rx="1" opacity="0.30"/><rect x="135" y="240" width="13" height="13" rx="1" opacity="0.81"/><rect x="150" y="240" width="13" height="13" rx="1" opacity="0.90"/><rect x="165" y="240" width="13" height="13" rx="1" opacity="0.79"/><rect x="180" y="240" width="13" height="13" rx="1" opacity="0.79"/><rect x="195" y="240" width="13" height="13" rx="1" opacity="0.90"/><rect x="210" y="240" width="13" height="13" rx="1" opacity="0.81"/><rect x="225" y="240" width="13" height="13" rx="1" opacity="0.30"/><rect x="150" y="255" width="13" height="13" rx="1" opacity="0.18"/><rect x="165" y="255" width="13" height="13" rx="1" opacity="0.38"/><rect x="180" y="255" width="13" height="13" rx="1" opacity="0.38"/><rect x="195" y="255" width="13" height="13" rx="1" opacity="0.18"/></g></svg></noscript>
+        <p class="dhero__caption">The face on the Pulse device</p>
       </div>
       <div class="hero__copy dhero__text">
-        <span class="dhero__kicker"><span class="pixel-mark" aria-hidden="true"></span>Working prototype · shown live on 7 October 2026</span>
         <h1 id="hero-title" class="dhero__title">A contactless monitor that watches when nurses can't.</h1>
-        <p class="dhero__lede">
-          <span class="dhero__lede-long">Pulse uses cameras and computer vision to detect pain and falls today, with nothing worn by the patient, and alerts nurses on a dashboard in real time. Contactless vital signs, starting with heart and breathing rate from video, are in development.</span>
-          <span class="dhero__lede-short">Pulse detects pain and falls today with cameras, nothing worn by the patient, and alerts nurses in real time. Contactless vital signs are in development.</span>
-        </p>
+        <p class="dhero__lede">Pulse uses a camera to spot signs of pain and alerts nurses on a dashboard, with nothing worn by the patient. Fall detection is experimental, and vital signs are in development.</p>
         <div class="dhero__actions">
-          <a href="/project.html" class="text-link">See it working</a>
+          <a href="#demo" class="btn-primary">See it working</a>
           <a href="/journal/" class="text-link">Read the build log</a>
         </div>
         <p class="dhero__quiet">Research prototype built by students. Not a medical device and not tested with patients.</p>
       </div>
     </div>
-
-    <span class="is-plain hero__cue" aria-hidden="true">
-      <span class="is-plain" style="color:var(--ink-muted)">Scroll</span>
-      <span class="hero__cue-rule"></span>
-    </span>
   </section>
 
-  <section aria-label="Project status" style="background:var(--bone-2);border-bottom:1px solid var(--rule-bone-14)">
-    <div class="wrap" style="padding:18px 24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center">
-      <span class="is-plain" style="color:var(--ink-primary)">Prototype · showcased 7 Oct 2026</span>
+  <section id="demo" class="demo" aria-labelledby="demo-title">
+    <div class="wrap demo__inner">
+      <div class="demo__text" data-reveal>
+        <h2 id="demo-title" class="demo__title">See it working</h2>
+        <p class="demo__caption">Simulated beds: the dashboard and its alarms are real, the readings are scripted.</p>
+      </div>
+      <div class="demo__stage" data-demo data-reveal style="--play-x:57%;--play-y:71%">
+        <video data-demo-video controls preload="none" playsinline muted width="1440" height="900" poster="/assets/demo/ward-alarms-poster.jpg" aria-label="Recording of the Pulse nurse dashboard with four simulated beds: a high pain alarm on Bed 02, a check on Bed 03 because the patient is not detected, and a simulated camera drop on Bed 04.">
+          <source src="/assets/demo/ward-alarms.mp4" type="video/mp4" />
+        </video>
+        <button type="button" class="demo__play" data-demo-play aria-label="Play the dashboard demo, 8 seconds, no sound" hidden><span class="demo__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="where-title" style="padding:88px 24px;position:relative;overflow:hidden">
-    <div class="wrap" style="position:relative">
+  <section aria-labelledby="where-title" style="padding:88px 0;position:relative;overflow:hidden">
+    <div class="wrap" style="position:relative;padding:0 24px">
       <div class="where-intro">
         <div class="where-intro__text">
           <span class="eyebrow" data-reveal style="margin-bottom:18px">
@@ -54,7 +56,7 @@ extraScripts:
             <span class="is-plain eyebrow__label">Where things stand</span>
           </span>
           <h2 id="where-title" data-reveal style="margin:0 0 20px;max-width:24ch;font:500 clamp(30px,4vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Four things worth knowing before you read further.</h2>
-          <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Pulse is a contactless monitor for bedridden patients in the hours between nurse rounds. It detects pain and falls today: a CNN-LSTM pipeline reads facial pain expression over time and a separate pose model watches for falls. Nothing is worn or attached, so it's less invasive for patients and one less thing for nurses to manage. Contactless vital signs, starting with heart and breathing rate from video, are in development, along with further contactless sensors such as thermal. The aim is to catch problems continuously instead of at the next check.</p>
+          <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Pulse is a contactless monitor for bedridden patients in the hours between nurse rounds. It detects pain: a CNN-LSTM pipeline reads facial pain expression over time. A separate pose model reads posture and movement, and fall detection is an experimental prototype. Nothing is worn or attached, so it's less invasive for patients and one less thing for nurses to manage. Contactless vital signs, starting with heart and breathing rate from video, are in development, along with further contactless sensors such as thermal. The aim is to catch problems continuously instead of at the next check.</p>
         </div>
         <div class="where-intro__cube">
           {% include "device-cube.njk" %}
@@ -73,18 +75,18 @@ extraScripts:
         </div>
         <div class="stat-block" data-reveal>
           <span class="is-plain metadata">03 · Where it is now</span>
-          <h3 style="margin:0;font:500 22px/1.25 var(--font-sans);letter-spacing:-0.015em">A laptop, a webcam, and a CAD file.</h3>
+          <h3 style="margin:0;font:500 22px/1.25 var(--font-sans);letter-spacing:-0.015em">A laptop, a webcam, and a printed shell.</h3>
           <ul class="status-list">
             <li><span class="is-plain status-list__state status-list__state--done"><span aria-hidden="true">&#10003;</span> Done</span><span class="status-list__item">Face and pose detection</span></li>
             <li><span class="is-plain status-list__state status-list__state--done"><span aria-hidden="true">&#10003;</span> Done</span><span class="status-list__item">CNN trained on pain expressions</span></li>
             <li><span class="is-plain status-list__state status-list__state--done"><span aria-hidden="true">&#10003;</span> Done</span><span class="status-list__item">LSTM pain score</span></li>
             <li><span class="is-plain status-list__state status-list__state--done"><span aria-hidden="true">&#10003;</span> Done</span><span class="status-list__item">Working prototype with a live nurse dashboard</span></li>
-            <li><span class="is-plain status-list__state"><span aria-hidden="true">&#9680;</span> In progress</span><span class="status-list__item">The 8 cm cube, hardware arrived for assembly</span></li>
+            <li><span class="is-plain status-list__state"><span aria-hidden="true">&#9680;</span> In progress</span><span class="status-list__item">The 8 cm cube: shell printed, parts in hand, hardware integration in progress</span></li>
           </ul>
         </div>
         <div class="stat-block" data-reveal>
           <span class="is-plain metadata">04 · What's next</span>
-          <h3 style="margin:0;font:500 22px/1.25 var(--font-sans);letter-spacing:-0.015em">After the showcase.</h3>
+          <h3 style="margin:0;font:500 22px/1.25 var(--font-sans);letter-spacing:-0.015em">Summer research first, then building.</h3>
           <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">We showcased Pulse on 7 October 2026. Next: calibrating with more people, testing how a clinic dataset holds up in a dark bedroom, contactless vital signs starting with heart and breathing rate from video, more contactless sensors such as thermal, and a browser-only demo of the dashboard.</p>
         </div>
       </div>
@@ -96,8 +98,8 @@ extraScripts:
     </div>
   </section>
 
-  <section aria-labelledby="journal-title" style="background:var(--bone-2);padding:88px 24px">
-    <div class="wrap">
+  <section aria-labelledby="journal-title" style="background:var(--bone-2);padding:88px 0">
+    <div class="wrap" style="padding:0 24px">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px">
         <div data-reveal>
           <span class="eyebrow" style="margin-bottom:18px">

@@ -2,18 +2,18 @@
 layout: post.njk
 permalink: "journal/posts/showcase-day.html"
 title: "Showcase day"
-description: "This week we presented Pulse at the Monash DeepNeuron showcase. Where the project stands: a React and FastAPI carer dashboard, a real alert engine, a look borrowed from bedside monitors, and the pose team's work wired in."
+description: "This week we presented Pulse at the Monash DeepNeuron showcase. Where the project stands: a React and FastAPI nurse dashboard, a real alert engine, a look borrowed from bedside monitors, and the pose team's work wired in."
 ogDescription: "Pulse journal · Build log · 7 October 2026 · Nay Chi"
 category: "build-log"
 date: 2026-10-07
 author: "naychi"
 readTime: 5
-excerpt: "This week we presented Pulse at the Monash DeepNeuron showcase. Here is where it stands: a carer dashboard with an alert engine, redesigned to look less like a website and more like a bedside monitor."
+excerpt: "This week we presented Pulse at the Monash DeepNeuron showcase. Here is where it stands: a nurse dashboard with an alert engine, redesigned to look less like a website and more like a bedside monitor."
 motif: lattice
 listMotif: lattice
 chainOrder: -5
 thumb: /media/showcase-team-demo-square.jpg
-thumbAlt: "Pulse team members talking with a visitor at the showcase booth, the Pulse carer dashboard visible on a large monitor behind them."
+thumbAlt: "Pulse team members talking with a visitor at the showcase booth, the Pulse nurse dashboard visible on a large monitor behind them."
 ---
 This is the week we presented Pulse at the Monash DeepNeuron showcase, on 7 October 2026. This post covers where the project stands: the carer dashboard, its alerts, the redesign, the pose work, the hardware, and what comes next.
 
@@ -78,7 +78,3 @@ The showcase is the end of this stretch, not the end of the project. After it:
 - **Closing the domain gap.** Our data comes from a lab, not a bedroom at night. [We wrote about that gap](/journal/posts/domain-gap.html) early on, and it is still the biggest open question.
 - **Room sensors**, to add information the camera can't give us.
 - **A browser-only demo of the dashboard**, so anyone can try it without our camera, our backend or our laptop.
-
-## From the showcase floor
-
-<!-- add photos and reflections after the event -->

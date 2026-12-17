@@ -2,6 +2,8 @@ import fs from "node:fs";
 export default function (eleventyConfig) {
   // Draft posts waiting for the teammate they feature to read them.
   eleventyConfig.ignores.add("journal/drafts/**");
+  // Scratch pages: viewable with `--serve`, never in the published build.
+  if (process.env.ELEVENTY_RUN_MODE !== "serve") eleventyConfig.ignores.add("preview/**");
 
   // Curly quotes in visible text, at build time: ' -> ’ (or ‘ at the start
   // of a quote), " -> “ ”. Only text between tags is touched; tag
@@ -37,6 +39,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("js");
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("media");
+  // Browsers also ask for /favicon.ico directly.
+  eleventyConfig.addPassthroughCopy({ "assets/brand/favicon.ico": "favicon.ico" });
 
   // Markdown tables carry a min-width so their columns stay readable, which
   // is wider than a phone viewport. Wrapping each one in its own scroll

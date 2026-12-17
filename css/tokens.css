@@ -18,7 +18,6 @@
   --heading: #e6e0d4;                 /* headings: 13.2:1, a step brighter so they lead */
   --dust: #9a9387;                    /* muted: 5.7:1 on background, 5.2:1 on surface */
   --ember: #24221e;                   /* LED plates, a step above Night */
-  --btn-outline: #4a443a;
 
   /* The original component tokens, mapped onto the palette so every
      component follows it. */
@@ -109,6 +108,7 @@
   --hover-dur: 300ms;                              /* image zoom, caption lift, link underline */
   --hover-scale: 1.02;                             /* gallery and journal images on hover */
   --hover-lift: 3px;                               /* captions rise this far on hover */
+  --roadmap-slide: 350ms;                          /* roadmap period sliding in or out */
   --page-fade: 200ms;                              /* cross-fade between pages */
 
   /* Home opening (js/hero.js), once per visit: an ECG line draws across

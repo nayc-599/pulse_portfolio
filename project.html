@@ -2,7 +2,7 @@
 layout: layout.njk
 permalink: "project.html"
 title: "Project: Pulse"
-description: "How Pulse works: a contactless monitor with two branches, for in bed and out of bed, that detects pain and falls today and alerts nurses on a live dashboard. Contactless vital signs, starting with heart and breathing rate from video, are in development. As of the 7 October 2026 showcase it is a working prototype, and the camera cube is in progress. The device, the dataset, its limits, and the roadmap."
+description: "How Pulse works: a contactless monitor with two branches, for in bed and out of bed, that detects pain and alerts nurses on a live dashboard. Fall detection is an experimental prototype. Contactless vital signs, starting with heart and breathing rate from video, are in development. As of the 7 October 2026 showcase it is a working prototype, and the camera cube has its shell printed and hardware integration in progress. The device, the dataset, its limits, and the roadmap."
 ogTitle: "Project: Pulse"
 ogDescription: "Two branches, one threshold, and an honest account of what a five-person student project can and cannot do."
 # Top banner: crop of uploads/originals/dashboard_1.png (Bed 02 and Bed 01
@@ -34,7 +34,7 @@ extraScripts:
       <h1 id="p-title" style="margin:0;max-width:22ch;font:500 clamp(38px,5.4vw,58px)/1.07 var(--font-sans);letter-spacing:-0.03em">One camera, three frozen models, and a number.</h1>
     </div>
     <div class="page-hero__intro">
-      <p class="page-hero__lede">Pulse is a contactless patient monitor. It detects pain and falls today and alerts nurses in real time. Contactless vital signs are in development. This page explains how: what it watches for, how the pipeline works, how we decide when to wake someone up, and where it currently stops being true.</p>
+      <p class="page-hero__lede">Pulse is a contactless patient monitor. It detects pain and alerts nurses in real time. Fall detection is an experimental prototype. Contactless vital signs are in development. This page explains how: what it watches for, how the pipeline works, how we decide when to wake someone up, and where it currently stops being true.</p>
     </div>
   </div>
 </section>
@@ -110,7 +110,7 @@ extraScripts:
           <span class="is-plain eyebrow__label">04 · How it works</span>
         </span>
         <h2 data-reveal id="how-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Two branches, because in bed and out of bed aren't the same problem.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">If the patient is in bed, the body is under a blanket. The face is the only signal there is, so that branch reads facial expression: a CNN with a ResNet18 backbone extracts features from each aligned face crop, and an LSTM reads 30-frame windows of those features to predict a PSPI pain score from 0 to 16. If the patient is out of bed, the body is visible instead, so that branch reads posture: a pose model that maps the body to 33 keypoints and tracks them frame to frame. The pipeline runs live, end to end: camera, face detection and alignment, the CNN and LSTM pain score, pose, posture and movement, the alert engine, and the nurse dashboard. Fall detection is the one part that is still experimental: a prototype behind a Settings toggle that is off by default.</p>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">If the patient is in bed, the body is under a blanket. The face is the only signal there is, so that branch reads facial expression: a CNN with a ResNet18 backbone extracts features from each aligned face crop, and an LSTM reads 30-frame windows of those features to predict a PSPI pain score from 0 to 16. If the patient is out of bed, the body is visible instead, so that branch reads posture: a pose model that maps the body to 33 keypoints and tracks them frame to frame. The pipeline runs live, end to end: camera, face detection and alignment, the CNN and LSTM pain score, pose, posture and movement, the alert engine, and the nurse dashboard. Fall detection is the one part that is still experimental: a prototype you can switch on or off in Settings.</p>
 
         <figure class="pipe-figure" data-reveal>
           <figcaption class="fig-cap metadata" style="margin-bottom:6px"><span class="fig-num">Figure 1</span> · Two branches · both run live, end to end</figcaption>
@@ -167,7 +167,7 @@ extraScripts:
                   <span class="pixel-grid__cells" style="display:grid;grid-template-columns:repeat(7,3px);grid-auto-rows:3px;gap:2px"></span>
                 </span>
                 <span class="pipeline-stage__text">
-                  <span class="pipeline-stage__num">05</span>
+                  <span class="pipeline-stage__num">06</span>
                   <span class="pipeline-stage__name">Alert decision</span>
                   <span class="is-plain pipeline-stage__state pipeline-stage__state--live">Done · runs live</span>
                 </span>
@@ -179,14 +179,14 @@ extraScripts:
                   <span class="pixel-grid__cells" style="display:grid;grid-template-columns:repeat(7,3px);grid-auto-rows:3px;gap:2px"></span>
                 </span>
                 <span class="pipeline-stage__text">
-                  <span class="pipeline-stage__num">06</span>
+                  <span class="pipeline-stage__num">05</span>
                   <span class="pipeline-stage__name">Patient detection (pose)</span>
                   <span class="is-plain pipeline-stage__state pipeline-stage__state--live">33 keypoints · runs live</span>
                 </span>
               </span>
               <span class="pipe__link" style="grid-column:4 / 6;grid-row:3" aria-hidden="true"><span class="is-plain pipe__link-label">Movement, posture, fall (experimental)</span></span>
               <span class="pipe__link-end" style="grid-column:6;grid-row:3" aria-hidden="true"><span class="pipe__head"></span></span>
-              <p class="pipe__note"><span aria-hidden="true">&#8593;</span> Into 05, Alert decision: movement, posture, fall (experimental).</p>
+              <p class="pipe__note"><span aria-hidden="true">&#8593;</span> Into 06, Alert decision: movement, posture, fall (experimental).</p>
             </div>
           </div>
         </figure>
@@ -217,54 +217,44 @@ extraScripts:
           <li data-reveal class="rule-bottom--charcoal" style="border-bottom:1px solid var(--rule-bone-16)">
             <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-3" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
               <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">03</span>
-              <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">CNN</span>
+              <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">CNN and feature vector</span>
               <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
             </button>
             <div id="stage-3" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
               <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Trained, and running live in the dashboard. A convolutional network with a ResNet18 backbone turns each aligned face crop into 512 numbers describing the shape of the expression, not a picture of it: brow tension, eye closure, mouth shape, compressed into a vector. Training surfaced a class imbalance issue, which is resolved.</p>
+              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">The CNN generates these vectors, one per frame. We built the step that stores them frame by frame for the live pipeline, and each one goes into a rolling buffer, because a single frame is a bad witness: people grimace when they sneeze, and a still face can hide sustained pain.</p>
               <span class="is-plain metadata">Trained · runs live</span>
             </div>
           </li>
           <li data-reveal class="rule-bottom--charcoal" style="border-bottom:1px solid var(--rule-bone-16)">
             <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-4" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
               <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">04</span>
-              <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">Feature vector</span>
-              <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
-            </button>
-            <div id="stage-4" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">The CNN generates these vectors, one per frame. We built the step that stores them frame by frame for the live pipeline, and each one goes into a rolling buffer, because a single frame is a bad witness: people grimace when they sneeze, and a still face can hide sustained pain.</p>
-              <span class="is-plain metadata">Done · runs live</span>
-            </div>
-          </li>
-          <li data-reveal class="rule-bottom--charcoal" style="border-bottom:1px solid var(--rule-bone-16)">
-            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-5" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
-              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">05</span>
               <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">LSTM</span>
               <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
             </button>
-            <div id="stage-5" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
+            <div id="stage-4" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
               <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Trained, and running live in the dashboard. A recurrent model reads 30-frame windows of feature vectors, about one second of video, and predicts a PSPI pain score from 0 to 16: change over time, not a snapshot. While the window is still filling, the CNN's score is used on its own as a fallback.</p>
               <span class="is-plain metadata">Trained · runs live</span>
             </div>
           </li>
           <li data-reveal class="rule-bottom--charcoal" style="border-bottom:1px solid var(--rule-bone-16)">
-            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-6" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
-              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">06</span>
+            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-5" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
+              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">05</span>
               <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">Patient detection (pose)</span>
               <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
             </button>
-            <div id="stage-6" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">This one runs live in the dashboard, with a demo video on the media page. For the out-of-bed case the model finds a body and maps it to 33 keypoints, tracked frame to frame, and the dashboard shows posture and movement from them. The pose team has also built a prototype fall detector. It scores evidence such as downward motion, a change in orientation and a transition into lying. It is integrated behind a Settings toggle that is off by default, and it is not clinically validated.</p>
+            <div id="stage-5" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
+              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">This one runs live in the dashboard, with a demo video on the media page. For the out-of-bed case the model finds a body and maps it to 33 keypoints, tracked frame to frame, and the dashboard shows posture and movement from them. The pose team has also built a prototype fall detector. It scores evidence such as downward motion, a change in orientation and a transition into lying. It is experimental, can be switched on or off in Settings, and is not clinically validated.</p>
               <span class="is-plain metadata">33 keypoints · runs live</span>
             </div>
           </li>
           <li data-reveal>
-            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-7" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
-              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">07</span>
+            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-6" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
+              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">06</span>
               <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">Alert decision</span>
               <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
             </button>
-            <div id="stage-7" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
+            <div id="stage-6" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
               <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Done, and running live. The alert engine turns pain, movement, posture and camera status into OK, CHECK and URGENT patient alarms, plus technical alarms for when the camera is lost or the light is too low. An alert stays on screen until a nurse acknowledges it, the audio pauses once they do, and the alert clears once readings stay back in range. The thresholds are demo defaults set through a calibration step, not clinical thresholds.</p>
               <span class="is-plain metadata">Done · runs live</span>
             </div>
@@ -381,7 +371,7 @@ extraScripts:
           </figure>
           </div>
         </div>
-        <p class="dash-links"><a class="text-link" href="https://github.com/MonashDeepNeuron/pulse-ai">See the code on GitHub</a></p>
+        <p class="dash-links"><a class="text-link" href="/contact.html">Code available on request</a></p>
       </section>
 
       <section id="device" aria-labelledby="dev-h" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
@@ -392,7 +382,7 @@ extraScripts:
           </span>
           <h2 data-reveal id="dev-h" style="margin:0;max-width:24ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A concept, not a product. We should say that plainly.</h2>
           <p data-reveal style="margin:0;max-width:60ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Right now Pulse is software running on a laptop with a webcam. The camera cube is in progress, and it is where we're heading: a Raspberry Pi 5, a wide camera, and a round display, in about 8 cm of warm plastic on a bedside table. Nothing clipped to the patient, no wires across the bed.</p>
-          <span class="is-plain not-built-pill">CAD stage · not yet built</span>
+          <span class="is-plain not-built-pill">Shell printed, parts in hand, hardware integration in progress</span>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));column-gap:32px;row-gap:26px;margin-top:12px">
             <div class="stat-block" data-reveal style="padding-top:18px">
               <span class="is-plain metadata">Camera</span>
@@ -408,7 +398,7 @@ extraScripts:
             </div>
             <div class="stat-block" data-reveal style="padding-top:18px">
               <span class="is-plain metadata">Sensor array</span>
-              <p style="margin:0;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)">Room sensors for thermal, motion, distance and air quality. Planned, not built yet.</p>
+              <p style="margin:0;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)">Contactless sensors for thermal, motion, distance and air quality. Planned, not built yet.</p>
             </div>
           </div>
         </div>
@@ -417,22 +407,22 @@ extraScripts:
           {% include "device-cube.njk" %}
           <figure data-reveal style="margin:0;padding:26px 22px 20px;background:var(--bone-2);display:flex;flex-direction:column;gap:20px">
             <figcaption class="fig-cap metadata"><span class="fig-num">Figure 3</span> · Drawn to scale · 8.3 px/cm</figcaption>
-            <div style="display:flex;align-items:flex-end;gap:0;flex-wrap:wrap">
-              <span style="display:flex;flex-direction:column;align-items:center;gap:0;width:118px">
+            <div style="display:flex;align-items:flex-start;gap:0">
+              <span style="display:flex;flex-direction:column;align-items:center;gap:0;flex:1 1 0;min-width:0;max-width:118px">
                 <span style="display:flex;align-items:flex-end;height:122px">
                   <span style="display:block;width:66px;height:66px;border:1px solid var(--ink-primary);border-radius:6px;background:transparent"></span>
                 </span>
                 <span style="display:block;width:100%;height:1px;background:var(--rule-bone-30)"></span>
                 <span style="font-variant-numeric:tabular-nums;font: 400 12px/1.4 var(--font-sans);letter-spacing:0;color:var(--ink-primary);text-align:center;margin-top:10px">Pulse · 8 cm</span>
               </span>
-              <span style="display:flex;flex-direction:column;align-items:center;gap:0;width:118px">
+              <span style="display:flex;flex-direction:column;align-items:center;gap:0;flex:1 1 0;min-width:0;max-width:118px">
                 <span style="display:flex;align-items:flex-end;height:122px">
                   <span style="display:block;width:62px;height:79px;border:1px solid var(--ink-muted);border-radius:3px 3px 8px 8px;background:transparent"></span>
                 </span>
                 <span style="display:block;width:100%;height:1px;background:var(--rule-bone-30)"></span>
                 <span style="font-variant-numeric:tabular-nums;font: 400 12px/1.4 var(--font-sans);letter-spacing:0;color:var(--ink-muted);text-align:center;margin-top:10px">Mug · 9.5 cm</span>
               </span>
-              <span style="display:flex;flex-direction:column;align-items:center;gap:0;width:118px">
+              <span style="display:flex;flex-direction:column;align-items:center;gap:0;flex:1 1 0;min-width:0;max-width:118px">
                 <span style="display:flex;align-items:flex-end;height:122px">
                   <span style="display:block;width:58px;height:122px;border:1px solid var(--ink-muted);border-radius:8px;background:transparent"></span>
                 </span>
@@ -480,8 +470,8 @@ extraScripts:
           <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not clinically validated. Our numbers come from a research dataset, not from patients in a bedroom.</li>
           <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a diagnosis. Pulse says a face looks like pain, at a confidence. A nurse decides what that means.</li>
           <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a replacement for a nurse, and never a reason to check on someone less often.</li>
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a reliable fall detector. Our fall detection is an unvalidated prototype, behind a Settings toggle that is off by default.</li>
-          <li data-reveal class="rule-top" style="border-bottom:1px solid var(--rule-bone-16);padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not built yet. The camera cube is still in progress, so the working prototype doesn't run on it. We're not pretending otherwise.</li>
+          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a reliable fall detector. Our fall detection is an experimental prototype and has not been validated.</li>
+          <li data-reveal class="rule-top" style="border-bottom:1px solid var(--rule-bone-16);padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not finished hardware. The cube's shell is printed and the parts are in hand, but hardware integration is still in progress, so the working prototype runs on a laptop.</li>
         </ul>
       </section>
 
@@ -490,104 +480,41 @@ extraScripts:
           <span class="pixel-mark" aria-hidden="true"></span>
           <span class="is-plain eyebrow__label">10 · Roadmap</span>
         </span>
-        <h2 data-reveal id="road-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Ten weeks, counted from when we actually started.</h2>
-        <p data-reveal style="margin:0;max-width:62ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">The first ten-week phase ended with the showcase in Week 8. We're now working on the camera cube hardware and the next version of the dashboard.</p>
-        <div class="roadmap-timeline" data-reveal data-roadmap-timeline aria-label="Ten-week roadmap. The first phase ended with the showcase in Week 8; we are now past the end of the plan." style="margin-top:8px">
-          <svg class="roadmap-timeline__svg" data-roadmap-svg aria-hidden="true" focusable="false">
-            <path class="roadmap-timeline__path--upcoming" data-path-upcoming />
-            <path class="roadmap-timeline__path--done" data-path-done />
-          </svg>
-          <ol class="roadmap-timeline__list">
-            <li class="roadmap-timeline__row" data-status="done" data-side="left">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 1</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">Scope: falls, breathing, or pain</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Done</span>
+        <h2 data-reveal id="road-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">What we've done so far, and what we're working on now.</h2>
+        <p data-reveal style="margin:0;max-width:62ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">In Semester 2, 2026 we worked to a ten-week plan and showed Pulse live in Week&nbsp;8. This summer we're doing research before we build, so that part is grouped by topic instead of by week.</p>
+        {#- Periods come from _data/roadmap.json. js/roadmap-timeline.js shows one at a time; without it, all of them show in order. -#}
+        {% set nowPeriod = roadmap.periods | selectattr("now") | first or roadmap.periods | last %}
+        <div class="roadmap" data-roadmap data-reveal>
+          <div class="roadmap__nav" role="group" aria-label="Roadmap period">
+            <button type="button" class="roadmap__step" data-roadmap-step="-1" hidden><span aria-hidden="true">←</span><span data-roadmap-name></span></button>
+            <p class="roadmap__current" aria-live="polite"><span data-roadmap-current>{{ nowPeriod.name }}</span><span class="roadmap__now" data-roadmap-now><span class="pixel-mark" aria-hidden="true"></span>Now</span></p>
+            <button type="button" class="roadmap__step roadmap__step--next" data-roadmap-step="1" hidden><span data-roadmap-name></span><span aria-hidden="true">→</span></button>
+          </div>
+          <div class="roadmap__stage" data-roadmap-stage>
+            {% for period in roadmap.periods %}
+            <section class="roadmap__panel{% if period == nowPeriod %} is-open{% endif %}" id="roadmap-{{ period.id }}" data-roadmap-panel data-name="{{ period.name }}"{% if period == nowPeriod %} data-now{% endif %} aria-labelledby="roadmap-{{ period.id }}-h">
+              <h3 class="roadmap__title" id="roadmap-{{ period.id }}-h">{{ period.name }}{% if period == nowPeriod %} · Now{% endif %}</h3>
+              <div class="roadmap-timeline">
+                <svg class="roadmap-timeline__svg" data-roadmap-svg aria-hidden="true" focusable="false">
+                  <path class="roadmap-timeline__path--upcoming" data-path-upcoming />
+                  <path class="roadmap-timeline__path--done" data-path-done />
+                </svg>
+                <ol class="roadmap-timeline__list">
+                  {% for e in period.entries %}
+                  <li class="roadmap-timeline__row" data-status="{{ e.status }}" data-side="{{ 'left' if loop.index0 % 2 == 0 else 'right' }}">
+                    <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
+                    <div class="roadmap-timeline__content">
+                      <span class="is-plain metadata">{{ e.label }}</span>
+                      <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">{{ e.text }}</p>
+                      <span class="is-plain metadata" style="color:var(--ink-muted)">{{ e.statusText }}</span>
+                    </div>
+                  </li>
+                  {% endfor %}
+                </ol>
               </div>
-            </li>
-            <li class="roadmap-timeline__row" data-status="done" data-side="right">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 2</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">Face detection and patient detection (33 keypoints) both working</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Done</span>
-              </div>
-            </li>
-            <li class="roadmap-timeline__row" data-status="done" data-side="left">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 3</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">Dashboard prototype</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Done</span>
-              </div>
-            </li>
-            <li class="roadmap-timeline__row" data-status="done" data-side="right">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 4</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">Dataset access came through; indexed 48,398 frames and checked labels against the paper</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Done</span>
-              </div>
-            </li>
-            <li class="roadmap-timeline__row" data-status="done" data-side="left">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 5</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">CNN complete: 512-dimension feature vectors generated, class imbalance issue resolved</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Done</span>
-              </div>
-            </li>
-            <li class="roadmap-timeline__row" data-status="done" data-side="right">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 6</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">Wiring the pieces together: frame storage for the CNN pipeline, webcam integration, LSTM development, patient detection refinement</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Done</span>
-              </div>
-            </li>
-            <li class="roadmap-timeline__row" data-status="done" data-side="left">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 7</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">Integration: one live inference loop</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Done</span>
-              </div>
-            </li>
-            <li class="roadmap-timeline__row" data-status="done" data-side="right">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 8</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">Showcase: live video in, alerts out</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Reached · showcased 7 Oct 2026</span>
-              </div>
-            </li>
-            <li class="roadmap-timeline__row" data-status="planned" data-side="left">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 9</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">Threshold tuning, latency, failure cases</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Planned</span>
-              </div>
-            </li>
-            <li class="roadmap-timeline__row" data-status="planned" data-side="right">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span class="is-plain metadata">Week 10</span>
-                <p style="margin:0;font:400 16px/1.5 var(--font-sans);color:var(--ink-body)">Write-up, handover, CAD refinement</p>
-                <span class="is-plain metadata" style="color:var(--ink-muted)">Planned</span>
-              </div>
-            </li>
-            <li class="roadmap-timeline__row roadmap-timeline__row--now" data-status="current" data-side="left">
-              <span class="roadmap-timeline__node" data-node aria-hidden="true"></span>
-              <div class="roadmap-timeline__content">
-                <span style="display:inline-flex;align-items:center;gap:9px">
-                  <span class="pixel-mark" aria-hidden="true"></span>
-                  <span style="font:500 14px/1.3 var(--font-sans);color:var(--ink-primary)">Now · after the showcase</span>
-                </span>
-              </div>
-            </li>
-          </ol>
+            </section>
+            {% endfor %}
+          </div>
         </div>
       </section>
     </div>

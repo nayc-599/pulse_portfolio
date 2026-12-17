@@ -21,6 +21,7 @@ a:hover { color: var(--ink-primary); }
 }
 
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 input[type=range] { accent-color: var(--amber); }
 

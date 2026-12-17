@@ -1,7 +1,7 @@
 ---
 layout: layout.njk
 title: "Journal: Pulse"
-description: "We're building Pulse in public: the decisions, the arguments in Wednesday meetings, and the things we got wrong the first time. Written by the five of us, unedited."
+description: "We're building Pulse in public: the decisions, the arguments in Wednesday meetings, and the things we got wrong the first time. Written by the team."
 ogTitle: "Journal: Pulse"
 ogDescription: "Build log from a student team at Monash DeepNeuron: engineering, research, design and the things we got wrong the first time."
 # Top banner: the redacted makerspace photo (postage label and poster QR code
@@ -30,8 +30,8 @@ extraScripts:
       <h1 id="j-title" style="margin:0;max-width:22ch;font:500 clamp(38px,5.4vw,58px)/1.07 var(--font-sans);letter-spacing:-0.03em">What we tried, what broke, what stayed.</h1>
     </div>
     <div class="page-hero__intro">
-      <span class="metadata page-hero__subline is-plain">One post a week, since week one</span>
-      <p class="page-hero__lede">We're building Pulse in public: the decisions, the arguments in Wednesday meetings, and the things we got wrong the first time. Written by the five of us, unedited.</p>
+      <span class="metadata page-hero__subline is-plain">Build log and weekly updates since August 2026</span>
+      <p class="page-hero__lede">We're building Pulse in public: the decisions, the arguments in Wednesday meetings, and the things we got wrong the first time. Written by the team.</p>
     </div>
   </div>
 </section>
@@ -106,15 +106,5 @@ extraScripts:
     </section>
   </div>
 
-  <nav aria-label="Pagination" class="wrap" style="padding:12px 24px 88px;display:flex;gap:10px;align-items:center">
-    <span aria-current="page" style="display:inline-flex;align-items:center;gap:9px;font:400 14px/1.2 var(--font-sans);color:var(--ink-primary)">
-      <span aria-hidden="true" style="display:block;width:8px;height:8px;border-radius:1px;background:var(--amber);box-shadow:0 0 7px rgba(var(--amber-rgb),0.5)"></span>
-      <span>1</span>
-    </span>
-    <span style="display:inline-flex;align-items:center;gap:9px;margin-left:20px;font:400 14px/1.2 var(--font-sans);color:var(--ink-muted)">
-      <span aria-hidden="true" style="display:block;width:8px;height:8px;border-radius:1px;background:rgba(var(--amber-dim-rgb),0.55)"></span>
-      <span>2</span>
-    </span>
-    <span class="metadata is-plain" style="margin-left:24px">{{ collections.posts | length }} entries so far.</span>
-  </nav>
+  <p class="wrap metadata is-plain" style="padding:12px 24px 88px">{{ collections.posts | length }} entries so far.</p>
 </main>

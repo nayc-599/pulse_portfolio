@@ -1,0 +1,108 @@
+{
+  "_readme": "The roadmap on the Project page, oldest period first. To add a semester, add an entry to \"periods\" and move \"now\": true to it: the page opens on that one, and the arrows follow the order here. status sets the dot: done, current or planned; statusText is what the page says.",
+  "periods": [
+    {
+      "id": "semester-2-2026",
+      "name": "Semester 2, 2026",
+      "entries": [
+        {
+          "label": "Week 1",
+          "text": "Scope: falls, breathing, or pain",
+          "status": "done",
+          "statusText": "Done"
+        },
+        {
+          "label": "Week 2",
+          "text": "Face detection and patient detection (33 keypoints) both working",
+          "status": "done",
+          "statusText": "Done"
+        },
+        {
+          "label": "Week 3",
+          "text": "Dashboard prototype",
+          "status": "done",
+          "statusText": "Done"
+        },
+        {
+          "label": "Week 4",
+          "text": "Ethics session with a Monash DeepNeuron mentor; first movement detection demo",
+          "status": "done",
+          "statusText": "Done"
+        },
+        {
+          "label": "Week 5",
+          "text": "CNN set up and ready to train; first dashboard interface",
+          "status": "done",
+          "statusText": "Done"
+        },
+        {
+          "label": "Week 6",
+          "text": "Dataset arrived: 48,398 frames indexed and labels checked against the paper. CNN produced its first features. Webcam, LSTM and patient detection work continued.",
+          "status": "done",
+          "statusText": "Done"
+        },
+        {
+          "label": "Week 7",
+          "text": "CNN and LSTM trained, with class imbalance handled. Integration: one live inference loop",
+          "status": "done",
+          "statusText": "Done"
+        },
+        {
+          "label": "Week 8",
+          "text": "Showcase: live video in, alerts out",
+          "status": "done",
+          "statusText": "Reached · showcased 7 Oct 2026"
+        },
+        {
+          "label": "Week 9",
+          "text": "Threshold tuning, latency, failure cases",
+          "status": "planned",
+          "statusText": "Continuing over summer"
+        },
+        {
+          "label": "Week 10",
+          "text": "Write-up, handover, CAD refinement",
+          "status": "planned",
+          "statusText": "Continuing over summer"
+        }
+      ]
+    },
+    {
+      "id": "summer-2026-27",
+      "name": "Summer 2026/27",
+      "now": true,
+      "entries": [
+        {
+          "label": "Research",
+          "text": "Reading the literature on pain detection and contactless heart rate.",
+          "status": "current",
+          "statusText": "In progress"
+        },
+        {
+          "label": "Pain models",
+          "text": "Re-evaluating our models on people they haven't seen.",
+          "status": "current",
+          "statusText": "In progress"
+        },
+        {
+          "label": "Fall detection",
+          "text": "Researching more reliable ways to detect falls.",
+          "status": "current",
+          "statusText": "In progress"
+        },
+        {
+          "label": "Hardware",
+          "text": "Connecting the Raspberry Pi to the software, the face display, and the cube's CAD and 3D printing.",
+          "status": "current",
+          "statusText": "In progress"
+        },
+        {
+          "label": "New models",
+          "text": "Comparing a 3D CNN with our current approach.",
+          "status": "planned",
+          "statusText": "Planned"
+        }
+      ]
+    }
+  ]
+}
