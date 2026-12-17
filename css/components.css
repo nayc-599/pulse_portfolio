@@ -130,9 +130,9 @@ blockquote.pull-quote {
   header nav { column-gap: clamp(6px, calc((100vw - 327px) / 5), 14px) !important; }
   .nav-link { padding: 9px 0; }
 }
-@media (min-width: 641px) and (max-width: 899px) {
-  /* Tighter links, so the larger lockup and six items share one row. */
-  .nav-link { padding: 9px 3px; }
+@media (min-width: 768px) and (max-width: 859px) {
+  /* Six items beside the lockup on one row. */
+  .nav-link { padding: 9px 4px; }
 }
 
 /* Filter chip: state is an 8px LED marker + ink weight, no border/fill */
@@ -356,9 +356,9 @@ blockquote.pull-quote {
 /* Anchor targets. The header is sticky, so a jump to #roadmap otherwise
    lands the section's eyebrow and heading behind it - 58px of it on
    desktop and 113px on a phone, where the header wraps onto two rows. */
-main section[id] { scroll-margin-top: 82px; }
+main section[id] { scroll-margin-top: 74px; }
 @media (max-width: 899px) {
-  main section[id] { scroll-margin-top: 140px; }
+  main section[id] { scroll-margin-top: 126px; }
 }
 
 /* Page index ("on this page", project page). Desktop: a sticky sidebar
@@ -701,18 +701,14 @@ main section[id] { scroll-margin-top: 82px; }
   border-radius: 2px;
 }
 
-/* Header lockup: the Pulse face and wordmark lead, the MDN mark follows. */
+/* MDN header lockup */
 .lockup {
-  flex: 0 1 auto;
-  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 14px;
   text-decoration: none;
   color: var(--ink-primary);
 }
-.lockup .pixel-grid, .lockup__divider, .lockup__mdn { flex: 0 0 auto; }
-.lockup__mdn { display: block; height: 22px; width: auto; }
 .lockup__divider {
   width: 1px;
   height: 28px;
@@ -722,8 +718,13 @@ main section[id] { scroll-margin-top: 82px; }
 .lockup__text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+  gap: 2px;
+  /* The lockup is centered on the header row as a bounding box, but its
+     visual weight sits higher: "Pulse" reads as the anchor, with the
+     lighter sub-line hanging below it. Nudge the stack up so the nav's
+     single-line optical center lines up with "Pulse" itself rather than
+     the two-line block's geometric middle. */
+  transform: translateY(-2px);
 }
 
 .header-status-wrap {
@@ -736,13 +737,14 @@ main section[id] { scroll-margin-top: 82px; }
   text-transform: uppercase;
   white-space: nowrap;
 }
-@media (max-width: 1139px) {
+/* Hidden until it fits on one row with the six nav links. */
+@media (max-width: 1099px) {
   /* !important: an inline display on this element would otherwise always
      win over this media query, regardless of viewport width. */
   .header-status-wrap { display: none !important; }
 }
 .lockup__title {
-  font: 600 30px/0.9 var(--font-wordmark);
+  font: 600 19px/1 var(--font-wordmark);
   letter-spacing: normal;
 }
 .lockup__sub {
@@ -751,11 +753,13 @@ main section[id] { scroll-margin-top: 82px; }
   color: var(--ink-muted);
  font-variant-numeric: tabular-nums; }
 
-@media (max-width: 640px) {
-  .lockup { gap: 10px; }
-  .lockup__mdn { height: 17px; }
+/* The header keeps its own small sizes. */
+:root .lockup__sub, :root .header-status { font-size: 13px !important; }
+/* Below 360px the lockup is wider than the screen, so its sub-line wraps. */
+@media (max-width: 359px) {
+  .lockup { max-width: 100%; }
+  .lockup__text { min-width: 0; }
 }
-@media (max-width: 374px) { .lockup__sub { font-size: 13px; } .lockup { gap: 7px; } }
 
 /* Image placeholder texture (Brand Kit §6) */
 .placeholder-tile--dark {
