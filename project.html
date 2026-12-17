@@ -43,27 +43,46 @@ extraScripts:
   <div style="display:flex;flex-wrap:wrap;gap:56px;padding-top:56px;align-items:flex-start">
     <nav aria-label="On this page" class="page-index">
       <span class="is-plain metadata page-index__label">On this page</span>
+      <a href="#glance" class="is-plain link-ghost page-index__link">At a glance</a>
       <a href="#problem" class="is-plain link-ghost page-index__link">01 The problem</a>
       <a href="#contactless" class="is-plain link-ghost page-index__link">02 Why contactless</a>
-      <a href="#building" class="is-plain link-ghost page-index__link">03 What we're building</a>
-      <a href="#how" class="is-plain link-ghost page-index__link">04 How it works</a>
-      <a href="#threshold" class="is-plain link-ghost page-index__link">05 Deciding when to alert</a>
-      <a href="#dashboard" class="is-plain link-ghost page-index__link">06 The dashboard</a>
-      <a href="#device" class="is-plain link-ghost page-index__link">07 The device</a>
-      <a href="#data" class="is-plain link-ghost page-index__link">08 The data</a>
-      <a href="#limits" class="is-plain link-ghost page-index__link">09 What it isn't</a>
-      <a href="#roadmap" class="is-plain link-ghost page-index__link">10 Roadmap</a>
+      <a href="#how" class="is-plain link-ghost page-index__link">03 How it works</a>
+      <a href="#threshold" class="is-plain link-ghost page-index__link">04 Deciding when to alert</a>
+      <a href="#dashboard" class="is-plain link-ghost page-index__link">05 The dashboard</a>
+      <a href="#device" class="is-plain link-ghost page-index__link">06 The device</a>
+      <a href="#data" class="is-plain link-ghost page-index__link">07 The data</a>
+      <a href="#limits" class="is-plain link-ghost page-index__link">08 What it isn't</a>
+      <a href="#roadmap" class="is-plain link-ghost page-index__link">09 Roadmap</a>
     </nav>
 
-    <div style="display:flex;flex-direction:column;gap:80px;flex:1 1 560px;min-width:0">
+    <div style="display:flex;flex-direction:column;gap:60px;flex:1 1 560px;min-width:0">
+      <section id="glance" aria-labelledby="glance-h" class="glance">
+        <h2 data-reveal id="glance-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">At a glance</h2>
+        <table class="glance__table" data-reveal>
+          <tbody>
+            <tr><th scope="row">What it does</th><td>Detects signs of pain through a camera by the bed and alerts a nurse on a dashboard. Nothing is worn by the patient.</td></tr>
+            <tr><th scope="row">What works today</th><td>Pain score, posture, movement and nurse alerts, live on a laptop with a webcam.</td></tr>
+            <tr><th scope="row">What's experimental</th><td>Fall detection is an experimental prototype. Contactless vital signs are still in development.</td></tr>
+            <tr><th scope="row">Models</th><td>A CNN (ResNet18) and an LSTM for pain. MediaPipe's pose model for the body.</td></tr>
+            <tr><th scope="row">Dataset</th><td>A published clinical pain-expression dataset: 25 people and 48,398 scored frames.</td></tr>
+            <tr><th scope="row">Software</th><td>Python, PyTorch and MediaPipe for detection. FastAPI and React for the dashboard.</td></tr>
+            <tr><th scope="row">Hardware</th><td>Raspberry Pi 5 camera cube. Shell printed, parts in hand, hardware integration in progress. No microphone in the demo.</td></tr>
+            <tr><th scope="row">Results</th><td>Being re-evaluated on people the models haven't seen.</td></tr>
+            <tr><th scope="row">Clinical input</th><td>Not yet. Talking to nurses is a next step.</td></tr>
+            <tr><th scope="row">Code</th><td><a class="text-link" href="/contact.html">Available on request</a></td></tr>
+          </tbody>
+        </table>
+        <p class="glance__note" data-reveal>Pulse is not a medical device and has not been tested with patients.</p>
+      </section>
+
       <section id="problem" aria-labelledby="problem-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
           <span class="is-plain eyebrow__label">01 · The problem</span>
         </span>
-        <h2 data-reveal id="problem-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A nurse cannot be in the room twenty-four hours a day.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Bedridden patients in hospital wards and residential care are checked on a schedule. Between those checks, a patient who cannot reach a call button, whether from paralysis, sedation, dementia, or simple exhaustion, has no way to report pain. A patient in pain at 2am may wait until the morning round.</p>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Pulse does not replace a nurse. It tells a nurse when to come. That is the whole ambition, and it is deliberately small: the gap we are trying to close is measured in minutes, not in staffing budgets. Under a minute, not four hours.</p>
+        <h2 data-reveal id="problem-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A nurse cannot be in the room twenty-four hours a day.</h2>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Bedridden patients are checked on a schedule. Between checks, a patient who can't reach a call button, because of paralysis, sedation, dementia or exhaustion, has no way to report pain. Someone in pain at 2am may wait until the morning round.</p>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Pulse does not replace a nurse. It tells a nurse when to come. We're aiming for under a minute, instead of up to four hours. It's for nurses covering several rooms at night, and for carers at home.</p>
       </section>
 
       <section id="contactless" aria-labelledby="contactless-h" style="display:flex;flex-direction:column;gap:18px">
@@ -71,46 +90,23 @@ extraScripts:
           <span class="pixel-mark" aria-hidden="true"></span>
           <span class="is-plain eyebrow__label">02 · Why contactless</span>
         </span>
-        <h2 data-reveal id="contactless-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A camera on the bedside table instead of sensors on the patient.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Most bedside monitoring means something attached to the patient: sensors, clips, straps or wires. Pulse watches from the bedside table instead, so nothing touches the patient.</p>
-        <ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:0;max-width:68ch">
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Less invasive. Nothing stuck to fragile skin, nothing to wear while sleeping, and no wires to get tangled in.</li>
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Nothing to pull off. Patients who are confused or restless, for example with dementia, often remove sensors. A camera can't be taken off.</li>
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Less work for nurses. No sensors to attach, charge, reattach or clean between patients.</li>
-          <li data-reveal class="rule-top" style="border-bottom:1px solid var(--rule-bone-16);padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Watches the whole person. Facial expression and body movement show signs of pain and falls that a single sensor wouldn't.</li>
+        <h2 data-reveal id="contactless-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A camera on the bedside table instead of sensors on the patient.</h2>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Most bedside monitoring means sensors, clips, straps or wires on the patient. Pulse watches from the bedside table instead. The dashboard never stores video, and a privacy view can blur the patient on screen. If a bed's camera is on another laptop, that laptop sends its video over the local network to the main one. The dashboard doesn't save it on either laptop.</p>
+        <ul class="rule-list rule-list--two">
+          <li data-reveal>Less invasive. Nothing stuck to fragile skin, and no wires to get tangled in.</li>
+          <li data-reveal>Nothing to pull off. Patients who are confused or restless often remove sensors.</li>
+          <li data-reveal>Less work for nurses. No sensors to attach, charge or clean between patients.</li>
+          <li data-reveal>Watches the whole person, through facial expression and body movement.</li>
         </ul>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Being contactless doesn't mean less private: video is never stored, and the privacy view blurs the patient on the dashboard.</p>
-      </section>
-
-      <section id="building" aria-labelledby="building-h" style="display:flex;flex-direction:column;gap:18px">
-        <span class="eyebrow" data-reveal>
-          <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">03 · What we're building</span>
-        </span>
-        <h2 data-reveal id="building-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Cameras in, an alert on the nurse dashboard out.</h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:36px;max-width:900px;margin-top:8px">
-          <div class="stat-block" data-reveal>
-            <span class="is-plain metadata">Input</span>
-            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A wide-angle camera at each bed, set on the bedside table. Nothing worn by the patient, no contact sensors, no microphone in the demo. Further contactless sensors, such as thermal, are in research.</p>
-          </div>
-          <div class="stat-block" data-reveal>
-            <span class="is-plain metadata">Output</span>
-            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">An alert on the nurse dashboard in real time: what was detected, how urgent it is, and which bed.</p>
-          </div>
-          <div class="stat-block" data-reveal>
-            <span class="is-plain metadata">Who uses it</span>
-            <p style="margin:0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A nurse on a night shift covering several rooms, or a carer at home. They set it down, point it at the bed, and otherwise ignore it.</p>
-          </div>
-        </div>
       </section>
 
       <section id="how" aria-labelledby="how-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">04 · How it works</span>
+          <span class="is-plain eyebrow__label">03 · How it works</span>
         </span>
-        <h2 data-reveal id="how-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Two branches, because in bed and out of bed aren't the same problem.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">If the patient is in bed, the body is under a blanket. The face is the only signal there is, so that branch reads facial expression: a CNN with a ResNet18 backbone extracts features from each aligned face crop, and an LSTM reads 30-frame windows of those features to predict a PSPI pain score from 0 to 16. If the patient is out of bed, the body is visible instead, so that branch reads posture: a pose model that maps the body to 33 keypoints and tracks them frame to frame. The pipeline runs live, end to end: camera, face detection and alignment, the CNN and LSTM pain score, pose, posture and movement, the alert engine, and the nurse dashboard. Fall detection is the one part that is still experimental: a prototype you can switch on or off in Settings.</p>
+        <h2 data-reveal id="how-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Two branches, because in bed and out of bed aren't the same problem.</h2>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">In bed, a blanket hides the body, so Pulse reads the face: a CNN and an LSTM turn facial expression into a pain score from 0 to 16. Out of bed, the body is visible, so a pose model tracks 33 points on it to read posture and movement. Both run live and feed the same alert engine. Fall detection is the one part that is still experimental.</p>
 
         <figure class="pipe-figure" data-reveal>
           <figcaption class="fig-cap metadata" style="margin-bottom:6px"><span class="fig-num">Figure 1</span> · Two branches · both run live, end to end</figcaption>
@@ -191,85 +187,27 @@ extraScripts:
           </div>
         </figure>
 
-        <ul style="list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule-bone-16)">
-          <li data-reveal class="rule-bottom--charcoal" style="border-bottom:1px solid var(--rule-bone-16)">
-            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-1" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
-              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">01</span>
-              <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">Camera frame</span>
-              <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
-            </button>
-            <div id="stage-1" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A wide-angle frame every 33 milliseconds. Nothing leaves the device: frames are processed and discarded, and no video is stored or streamed.</p>
-              <span class="is-plain metadata">RGB frame · 30 fps</span>
-            </div>
-          </li>
-          <li data-reveal class="rule-bottom--charcoal" style="border-bottom:1px solid var(--rule-bone-16)">
-            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-2" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
-              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">02</span>
-              <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">Face detection</span>
-              <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
-            </button>
-            <div id="stage-2" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">A lightweight detector finds the face, aligns it and crops it out. If there is a face, the patient is in bed, which is the case the CNN and LSTM below are built for. If there is no face, that usually means the patient is out of bed, which is the pose model's case. We connected both detectors into one live pipeline that feeds the nurse dashboard, including the handoff between them, and the alert engine downstream acts on what each one finds.</p>
-              <span class="is-plain metadata">Frame → face crop</span>
-            </div>
-          </li>
-          <li data-reveal class="rule-bottom--charcoal" style="border-bottom:1px solid var(--rule-bone-16)">
-            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-3" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
-              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">03</span>
-              <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">CNN and feature vector</span>
-              <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
-            </button>
-            <div id="stage-3" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Trained, and running live in the dashboard. A convolutional network with a ResNet18 backbone turns each aligned face crop into 512 numbers describing the shape of the expression, not a picture of it: brow tension, eye closure, mouth shape, compressed into a vector. Training surfaced a class imbalance issue, which is resolved.</p>
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">The CNN generates these vectors, one per frame. We built the step that stores them frame by frame for the live pipeline, and each one goes into a rolling buffer, because a single frame is a bad witness: people grimace when they sneeze, and a still face can hide sustained pain.</p>
-              <span class="is-plain metadata">Trained · runs live</span>
-            </div>
-          </li>
-          <li data-reveal class="rule-bottom--charcoal" style="border-bottom:1px solid var(--rule-bone-16)">
-            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-4" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
-              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">04</span>
-              <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">LSTM</span>
-              <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
-            </button>
-            <div id="stage-4" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Trained, and running live in the dashboard. A recurrent model reads 30-frame windows of feature vectors, about one second of video, and predicts a PSPI pain score from 0 to 16: change over time, not a snapshot. While the window is still filling, the CNN's score is used on its own as a fallback.</p>
-              <span class="is-plain metadata">Trained · runs live</span>
-            </div>
-          </li>
-          <li data-reveal class="rule-bottom--charcoal" style="border-bottom:1px solid var(--rule-bone-16)">
-            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-5" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
-              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">05</span>
-              <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">Patient detection (pose)</span>
-              <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
-            </button>
-            <div id="stage-5" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">This one runs live in the dashboard, with a demo video on the media page. For the out-of-bed case the model finds a body and maps it to 33 keypoints, tracked frame to frame, and the dashboard shows posture and movement from them. The pose team has also built a prototype fall detector. It scores evidence such as downward motion, a change in orientation and a transition into lying. It is experimental, can be switched on or off in Settings, and is not clinically validated.</p>
-              <span class="is-plain metadata">33 keypoints · runs live</span>
-            </div>
-          </li>
-          <li data-reveal>
-            <button type="button" class="pipeline-toggle" aria-expanded="false" aria-controls="stage-6" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:none;border:0;padding:20px 4px;cursor:pointer;text-align:left;font:inherit;color:var(--ink-primary)">
-              <span style="font-variant-numeric:tabular-nums;font: 400 12px/1 var(--font-sans);letter-spacing:0;color:var(--ink-eyebrow)">06</span>
-              <span style="font:500 19px/1.3 var(--font-sans);letter-spacing:-0.015em">Alert decision</span>
-              <span class="pipeline-toggle__sign" style="font-variant-numeric:tabular-nums;font:400 16px/1 var(--font-sans);color:var(--ink-muted)">+</span>
-            </button>
-            <div id="stage-6" class="pipeline-panel" hidden style="padding:0 4px 24px 44px">
-              <p style="margin:0;max-width:64ch;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Done, and running live. The alert engine turns pain, movement, posture and camera status into OK, CHECK and URGENT patient alarms, plus technical alarms for when the camera is lost or the light is too low. An alert stays on screen until a nurse acknowledges it, the audio pauses once they do, and the alert clears once readings stay back in range. The thresholds are demo defaults set through a calibration step, not clinical thresholds.</p>
-              <span class="is-plain metadata">Done · runs live</span>
-            </div>
-          </li>
-        </ul>
+        <details class="more" data-reveal>
+          <summary class="more__summary"><span>How each step works</span><span class="more__sign" aria-hidden="true"></span></summary>
+          <ol class="more__steps">
+            <li class="more__step"><h3 class="more__name"><span class="more__num">01</span>Camera frame</h3><p class="more__text">A wide-angle RGB frame every 33 milliseconds (30 fps). The dashboard processes each frame and doesn't save it.</p></li>
+            <li class="more__step"><h3 class="more__name"><span class="more__num">02</span>Face detection</h3><p class="more__text">A lightweight detector finds the face, aligns it and crops it out. If there is a face, the patient is in bed, and the CNN and LSTM take over. If there isn't, the patient is usually out of bed, and the pose model takes over.</p></li>
+            <li class="more__step"><h3 class="more__name"><span class="more__num">03</span>CNN and feature vector</h3><p class="more__text">A convolutional network with a ResNet18 backbone turns each face crop into 512 numbers that describe the expression, such as brow tension, eye closure and mouth shape. One set per frame goes into a rolling buffer, because a single frame can mislead: people grimace when they sneeze, and a still face can hide pain.</p></li>
+            <li class="more__step"><h3 class="more__name"><span class="more__num">04</span>LSTM</h3><p class="more__text">A recurrent model reads the last 30 frames, about one second of video, and predicts a PSPI pain score from 0 to 16. While the buffer is still filling, the CNN's own score is used.</p></li>
+            <li class="more__step"><h3 class="more__name"><span class="more__num">05</span>Patient detection (pose)</h3><p class="more__text">The model finds a body and maps it to 33 keypoints, tracked frame to frame. The prototype fall detector scores evidence from them, such as downward motion, a change in orientation and a move into lying. It can be switched on or off in Settings.</p></li>
+            <li class="more__step"><h3 class="more__name"><span class="more__num">06</span>Alert decision</h3><p class="more__text">The alert engine turns pain, movement, posture and camera status into OK, CHECK and URGENT patient alarms, plus technical alarms when the camera is lost or the light is too low. An alert stays on screen until a nurse acknowledges it, the sound pauses once they do, and it clears once readings stay back in range.</p></li>
+          </ol>
+        </details>
       </section>
 
       <section id="threshold" aria-labelledby="thr-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">05 · Deciding when to alert</span>
+          <span class="is-plain eyebrow__label">04 · Deciding when to alert</span>
         </span>
-        <h2 data-reveal id="thr-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Above threshold, and only above threshold, an alert goes out.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Below it, the room stays quiet. False alarms cost trust. A nurse who is woken three times a night by a sneeze stops trusting the fourth alert, and the fourth alert is the one that matters. Everything about this decision is a trade.</p>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Below are twenty illustrative confidence values, not measured ones. Seven are placed where a genuine-pain moment would sit. Move the threshold and watch what you gain and what you give up. In the working dashboard, the LSTM predicts a PSPI pain score from 0 to 16, and the thresholds are demo defaults set through a calibration step, not clinical thresholds.</p>
+        <h2 data-reveal id="thr-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Above threshold, and only above threshold, an alert goes out.</h2>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Below it, the room stays quiet. False alarms cost trust: a nurse who is woken three times a night by a sneeze stops trusting the fourth alert, and the fourth alert is the one that matters.</p>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Move the slider to see the trade. The twenty values are illustrative, not measured. The working dashboard uses demo defaults, not clinical thresholds.</p>
 
         <figure data-reveal style="margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:24px">
           <figcaption class="fig-cap metadata"><span class="fig-num">Figure 2</span> · Threshold demo · 20 illustrative confidence values</figcaption>
@@ -298,26 +236,30 @@ extraScripts:
             </div>
             <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule-charcoal-18);padding-top:14px">
               <span class="is-plain metadata metadata--on-charcoal">Lit bars fire an alert · outlined bars are labelled pain events</span>
-              <span data-threshold-label style="font-variant-numeric:tabular-nums;font: 400 12px/1.6 var(--font-sans);letter-spacing:0;color:var(--ink-on-charcoal-62)">Threshold 0.65</span>
+              <span data-threshold-label style="font-variant-numeric:tabular-nums;font: 400 14px/1.6 var(--font-sans);letter-spacing:0;color:var(--ink-on-charcoal-62)">Threshold 0.65</span>
             </div>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="thr-controls">
+            <div class="thr-controls__slider">
             <label for="thr" class="is-plain metadata">Alert threshold</label>
             <input id="thr" type="range" min="0" max="1" step="0.01" value="0.65" style="width:100%;max-width:520px;height:28px" />
-            <div style="display:flex;gap:36px;flex-wrap:wrap;margin-top:6px">
+            </div>
+            <div class="thr-controls__counts">
               <span style="display:flex;flex-direction:column;gap:6px">
                 <span class="is-plain metadata">Alerts fired</span>
                 <span style="font:500 30px/1 var(--font-sans)" data-fired>0</span>
               </span>
               <span style="display:flex;flex-direction:column;gap:6px">
                 <span class="is-plain metadata">Pain events missed</span>
-                <span style="font:500 30px/1 var(--font-sans)"><span data-missed>0</span> <span style="font-variant-numeric:tabular-nums;font:400 13px/1 var(--font-sans);color:var(--ink-muted)">/ 7</span></span>
+                <span style="font:500 30px/1 var(--font-sans)"><span data-missed>0</span> <span style="font-variant-numeric:tabular-nums;font:400 14px/1 var(--font-sans);color:var(--ink-muted)">/ 7</span></span>
               </span>
               <span style="display:flex;flex-direction:column;gap:6px">
                 <span class="is-plain metadata" style="color:var(--ink-signal)">False alarms</span>
                 <span style="font:500 30px/1 var(--font-sans)" data-falses>0</span>
               </span>
+            </div>
             </div>
             <p style="margin:8px 0 0;max-width:60ch;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)" data-verdict></p>
           </div>
@@ -327,9 +269,9 @@ extraScripts:
       <section id="dashboard" aria-labelledby="dash-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">06 · The dashboard</span>
+          <span class="is-plain eyebrow__label">05 · The dashboard</span>
         </span>
-        <h2 data-reveal id="dash-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">What the nurse sees.</h2>
+        <h2 data-reveal id="dash-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">What the nurse sees.</h2>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">These screenshots run on simulated data: four beds, three of them simulated and one with no camera assigned. Every alarm stays on screen until a nurse acknowledges it.</p>
         <div class="dash-gallery" data-figure-group>
           <figure data-reveal class="dash-shot dash-shot--large">
@@ -371,26 +313,25 @@ extraScripts:
           </figure>
           </div>
         </div>
-        <p class="dash-links"><a class="text-link" href="/contact.html">Code available on request</a></p>
       </section>
 
       <section id="device" aria-labelledby="dev-h" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
         <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px">
           <span class="eyebrow" data-reveal>
             <span class="pixel-mark" aria-hidden="true"></span>
-            <span class="is-plain eyebrow__label">07 · The device</span>
+            <span class="is-plain eyebrow__label">06 · The device</span>
           </span>
-          <h2 data-reveal id="dev-h" style="margin:0;max-width:24ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A concept, not a product. We should say that plainly.</h2>
-          <p data-reveal style="margin:0;max-width:60ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Right now Pulse is software running on a laptop with a webcam. The camera cube is in progress, and it is where we're heading: a Raspberry Pi 5, a wide camera, and a round display, in about 8 cm of warm plastic on a bedside table. Nothing clipped to the patient, no wires across the bed.</p>
+          <h2 data-reveal id="dev-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">An 8 cm cube for the bedside table. It isn't finished yet.</h2>
+          <p data-reveal style="margin:0;max-width:60ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">For now, the working prototype runs on a laptop with a webcam. The plan is to move it into the cube, which has a Raspberry Pi 5, a wide camera and a round display.</p>
           <span class="is-plain not-built-pill">Shell printed, parts in hand, hardware integration in progress</span>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));column-gap:32px;row-gap:26px;margin-top:12px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));column-gap:24px;row-gap:22px;margin-top:8px">
             <div class="stat-block" data-reveal style="padding-top:18px">
               <span class="is-plain metadata">Camera</span>
               <p style="margin:0;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)">Camera Module 3 Wide, the only sensor in the current prototype. Thermal is next.</p>
             </div>
             <div class="stat-block" data-reveal style="padding-top:18px">
               <span class="is-plain metadata">Display</span>
-              <p style="margin:0;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)">240 × 240 round LCD. It exists to hold the face.</p>
+              <p style="margin:0;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)">240 × 240 round LCD. It shows the face.</p>
             </div>
             <div class="stat-block" data-reveal style="padding-top:18px">
               <span class="is-plain metadata">Microphone</span>
@@ -398,7 +339,7 @@ extraScripts:
             </div>
             <div class="stat-block" data-reveal style="padding-top:18px">
               <span class="is-plain metadata">Sensor array</span>
-              <p style="margin:0;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)">Contactless sensors for thermal, motion, distance and air quality. Planned, not built yet.</p>
+              <p style="margin:0;font:400 15px/1.7 var(--font-sans);color:var(--ink-body)">Thermal, motion, distance and air quality. Planned, not built yet.</p>
             </div>
           </div>
         </div>
@@ -413,24 +354,24 @@ extraScripts:
                   <span style="display:block;width:66px;height:66px;border:1px solid var(--ink-primary);border-radius:6px;background:transparent"></span>
                 </span>
                 <span style="display:block;width:100%;height:1px;background:var(--rule-bone-30)"></span>
-                <span style="font-variant-numeric:tabular-nums;font: 400 12px/1.4 var(--font-sans);letter-spacing:0;color:var(--ink-primary);text-align:center;margin-top:10px">Pulse · 8 cm</span>
+                <span style="font-variant-numeric:tabular-nums;font: 400 14px/1.4 var(--font-sans);letter-spacing:0;color:var(--ink-primary);text-align:center;margin-top:10px">Pulse · 8 cm</span>
               </span>
               <span style="display:flex;flex-direction:column;align-items:center;gap:0;flex:1 1 0;min-width:0;max-width:118px">
                 <span style="display:flex;align-items:flex-end;height:122px">
                   <span style="display:block;width:62px;height:79px;border:1px solid var(--ink-muted);border-radius:3px 3px 8px 8px;background:transparent"></span>
                 </span>
                 <span style="display:block;width:100%;height:1px;background:var(--rule-bone-30)"></span>
-                <span style="font-variant-numeric:tabular-nums;font: 400 12px/1.4 var(--font-sans);letter-spacing:0;color:var(--ink-muted);text-align:center;margin-top:10px">Mug · 9.5 cm</span>
+                <span style="font-variant-numeric:tabular-nums;font: 400 14px/1.4 var(--font-sans);letter-spacing:0;color:var(--ink-muted);text-align:center;margin-top:10px">Mug · 9.5 cm</span>
               </span>
               <span style="display:flex;flex-direction:column;align-items:center;gap:0;flex:1 1 0;min-width:0;max-width:118px">
                 <span style="display:flex;align-items:flex-end;height:122px">
                   <span style="display:block;width:58px;height:122px;border:1px solid var(--ink-muted);border-radius:8px;background:transparent"></span>
                 </span>
                 <span style="display:block;width:100%;height:1px;background:var(--rule-bone-30)"></span>
-                <span style="font-variant-numeric:tabular-nums;font: 400 12px/1.4 var(--font-sans);letter-spacing:0;color:var(--ink-muted);text-align:center;margin-top:10px">Phone · 14.7 cm</span>
+                <span style="font-variant-numeric:tabular-nums;font: 400 14px/1.4 var(--font-sans);letter-spacing:0;color:var(--ink-muted);text-align:center;margin-top:10px">Phone · 14.7 cm</span>
               </span>
             </div>
-            <span style="font:400 13px/1.5 var(--font-sans);color:var(--ink-muted)">Shared baseline: the cube is shorter than a coffee mug.</span>
+            <span style="font:400 14px/1.5 var(--font-sans);color:var(--ink-muted)">Shared baseline: the cube is shorter than a coffee mug.</span>
           </figure>
         </div>
       </section>
@@ -438,47 +379,39 @@ extraScripts:
       <section id="data" aria-labelledby="data-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">08 · The data</span>
+          <span class="is-plain eyebrow__label">07 · The data</span>
         </span>
-        <h2 data-reveal id="data-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">We train on a physiotherapy clinic and aim at a bedroom.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Our models are trained on a published clinical pain-expression dataset: video of adult patients in a clinical setting, with pain intensity coded frame by frame. It is licensed for non-commercial research and teaching only, and we use it under those terms.</p>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">The domain gap is real and we are not going to talk around it. That footage is seated adults, lit clinically, facing the camera, in acute pain provoked on purpose. Our target is a person lying down, in a dark room, at an oblique angle, possibly in chronic pain. We align faces before the CNN and augment with rotation and angle jitter. That narrows the gap. It does not close it, and no result from our demo should be read as if it did.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px;margin-top:8px;max-width:820px">
-          <div class="stat-block" data-reveal style="padding-top:16px">
-            <span class="is-plain metadata">Source</span>
-            <span style="font:400 15px/1.6 var(--font-sans);color:var(--ink-body)">A published clinical pain-expression dataset</span>
+        <h2 data-reveal id="data-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">We train on a physiotherapy clinic and aim at a bedroom.</h2>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Our models are trained on a published clinical dataset: video of adult patients in a clinical setting, with pain scored frame by frame.</p>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">That isn't the situation we're building for. The footage shows adults sitting up, well lit and facing the camera, in acute pain provoked on purpose. Our target is a person lying down, in a dark room, seen from an angle, possibly in chronic pain. Nothing in our demo shows that Pulse works there yet.</p>
+        <details class="more" data-reveal>
+          <summary class="more__summary"><span>What we do about the gap, and the licence</span><span class="more__sign" aria-hidden="true"></span></summary>
+          <div class="more__body">
+            <p class="more__text">We align faces before the CNN, and train on copies that are rotated and seen from slightly different angles. That narrows the gap. It does not close it.</p>
+            <p class="more__text">The dataset is licensed for non-commercial research and teaching only, and we use it under those terms.</p>
           </div>
-          <div class="stat-block" data-reveal style="padding-top:16px">
-            <span class="is-plain metadata">Licence</span>
-            <span style="font:400 15px/1.6 var(--font-sans);color:var(--ink-body)">Non-commercial · research and teaching</span>
-          </div>
-          <div class="stat-block" data-reveal style="padding-top:16px">
-            <span class="is-plain metadata">Mitigations</span>
-            <span style="font:400 15px/1.6 var(--font-sans);color:var(--ink-body)">Face alignment, angle augmentation: partial, not sufficient</span>
-          </div>
-        </div>
+        </details>
       </section>
 
       <section id="limits" aria-labelledby="lim-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">09 · What it isn't</span>
+          <span class="is-plain eyebrow__label">08 · What it isn't</span>
         </span>
-        <h2 data-reveal id="lim-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A concept, not a product. We should say that plainly.</h2>
-        <ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:0;max-width:68ch">
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a certified medical device. It has no regulatory approval of any kind and is not intended for clinical use.</li>
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not clinically validated. Our numbers come from a research dataset, not from patients in a bedroom.</li>
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a diagnosis. Pulse says a face looks like pain, at a confidence. A nurse decides what that means.</li>
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a replacement for a nurse, and never a reason to check on someone less often.</li>
-          <li data-reveal class="rule-top" style="padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not a reliable fall detector. Our fall detection is an experimental prototype and has not been validated.</li>
-          <li data-reveal class="rule-top" style="border-bottom:1px solid var(--rule-bone-16);padding:16px 0;font:400 16px/1.7 var(--font-sans);color:var(--ink-body)">Not finished hardware. The cube's shell is printed and the parts are in hand, but hardware integration is still in progress, so the working prototype runs on a laptop.</li>
+        <h2 data-reveal id="lim-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">A student prototype, not a medical device.</h2>
+        <ul class="rule-list">
+          <li data-reveal>Not a certified medical device. It has no regulatory approval and is not for clinical use.</li>
+          <li data-reveal>Not clinically validated, and not tested with patients. Our numbers come from a research dataset.</li>
+          <li data-reveal>Not a diagnosis. Pulse says a face looks like pain. A nurse decides what that means.</li>
+          <li data-reveal>Not a replacement for a nurse, and never a reason to check on someone less often.</li>
+          <li data-reveal>Not a reliable fall detector. Fall detection is an experimental prototype and has not been validated.</li>
         </ul>
       </section>
 
       <section id="roadmap" aria-labelledby="road-h" style="display:flex;flex-direction:column;gap:18px">
         <span class="eyebrow" data-reveal>
           <span class="pixel-mark" aria-hidden="true"></span>
-          <span class="is-plain eyebrow__label">10 · Roadmap</span>
+          <span class="is-plain eyebrow__label">09 · Roadmap</span>
         </span>
         <h2 data-reveal id="road-h" style="margin:0;max-width:26ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">What we've done so far, and what we're working on now.</h2>
         <p data-reveal style="margin:0;max-width:62ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">In Semester 2, 2026 we worked to a ten-week plan and showed Pulse live in Week&nbsp;8. This summer we're doing research before we build, so that part is grouped by topic instead of by week.</p>

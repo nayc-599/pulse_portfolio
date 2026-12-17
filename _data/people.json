@@ -2,7 +2,7 @@
   "_readme": [
     "Journal authors. Posts set `author` (and optionally `featuring`) to an id below.",
     "role: the Team page wording; for people no longer on the team, the role they had at the time.",
-    "avatar: a stripped 216px copy in media/ (no metadata). Ai Lin's was restored from git history and re-encoded; Kate's was cropped from uploads/originals/kate_lin.png."
+    "avatar: a stripped 216px copy in media/ (no metadata), or null to show just the name. Ai Lin and Kate are null until they agree to their photos being used."
   ],
   "people": [
     {
@@ -44,14 +44,14 @@
       "id": "ailin",
       "name": "Ai Lin",
       "role": "Product design · dashboard",
-      "avatar": "/media/ailin-avatar.jpg",
+      "avatar": null,
       "on_team": false
     },
     {
       "id": "kate",
       "name": "Kate",
       "role": "Hardware designer",
-      "avatar": "/media/kate-avatar.jpg",
+      "avatar": null,
       "on_team": false
     }
   ]

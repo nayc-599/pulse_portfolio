@@ -37,6 +37,7 @@ Scheduled rounds can run up to four hours apart. What we want to build should be
 
 - The output is one notification to one carer, with a still frame and a confidence.
 - No video leaves the device, and nothing is stored.
+  <span class="metadata post-note">Update, December 2026: this was our plan at the time. The current dashboard doesn't store video, but it can receive video from another laptop over the local network.</span>
 - The dataset would be UNBC-McMaster, with the domain gap stated up front rather than buried.
 - We would write the journal as we went, including the parts we got wrong.
 

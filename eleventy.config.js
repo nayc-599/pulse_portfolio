@@ -61,6 +61,9 @@ export default function (eleventyConfig) {
   };
   eleventyConfig.addFilter("dateDisplay", compactDate);
 
+  // Bylines: only the people whose photo is set and really in the project.
+  eleventyConfig.addFilter("withPhoto", (people) => people.filter((p) => p.avatar && fs.existsSync("." + p.avatar)));
+
   // Display order (journal index, home page preview): newest date first.
   eleventyConfig.addCollection("posts", (collectionApi) =>
     collectionApi.getFilteredByGlob("journal/posts/*.md").sort((a, b) => b.date - a.date)

@@ -1,4 +1,4 @@
-// Project page: pipeline accordion + threshold slider demo.
+// Project page: threshold slider demo.
 // The samples themselves live as data attributes on the static markup
 // (project.html) so there is one copy of the demo dataset, not two.
 
@@ -54,14 +54,3 @@ if (slider && bars.length) {
   slider.addEventListener('input', render);
   render();
 }
-
-document.querySelectorAll('.pipeline-toggle').forEach((btn) => {
-  const panel = document.getElementById(btn.getAttribute('aria-controls'));
-  const sign = btn.querySelector('.pipeline-toggle__sign');
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    if (panel) panel.hidden = open;
-    if (sign) sign.textContent = open ? '+' : '−';
-  });
-});
