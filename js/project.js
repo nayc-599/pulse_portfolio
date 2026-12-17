@@ -37,15 +37,17 @@ if (slider && bars.length) {
     if (missedEl) missedEl.textContent = String(missed);
     if (falsesEl) falsesEl.textContent = String(falses);
     if (verdictEl) {
+      const count = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+      const alarms = count(falses, 'false alarm', 'false alarms');
       let verdict;
       if (thr <= 0.3) {
-        verdict = 'Almost everything fires. The nurse is woken for sneezes, yawns and shifting in bed, and by week two they have muted the app.';
+        verdict = 'Almost everything sets off an alert, even sneezes, yawns and moving in bed. Nurses may end up muting the alerts.';
       } else if (missed === 0) {
-        verdict = 'Every labelled pain event is caught, but ' + falses + ' quiet moments are treated as emergencies. Trust is the cost.';
+        verdict = 'Every labelled pain event is caught, but there are ' + alarms + '. Nurses may stop trusting the alerts.';
       } else if (falses === 0) {
-        verdict = 'No false alarms, and ' + missed + ' of ' + totalPain + ' real pain events pass in silence. That silence is the cost.';
+        verdict = 'There are no false alarms, but ' + (missed === totalPain ? 'all ' + totalPain : missed + ' of ' + totalPain) + ' pain events are missed, so no alert goes out for them.';
       } else {
-        verdict = falses + ' false alarms and ' + missed + ' missed pain events. There is no setting that gives you zero of both; 0.65 is where we currently think the trade is least bad.';
+        verdict = 'There ' + (falses === 1 ? 'is ' : 'are ') + alarms + ' and ' + count(missed, 'missed pain event', 'missed pain events') + '. No setting gives zero of both. For now, we think 0.65 is the best balance.';
       }
       verdictEl.textContent = verdict;
     }
