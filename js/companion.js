@@ -5,12 +5,16 @@
 // The rules it keeps:
 // - It only ever sits on empty page. If text, a link, a button or a video is
 //   in its corner it drops out of sight, and comes back when there is room.
+// - It sits in a still circle; only the cube inside moves.
+// - Its face is Happy most of the time. Other faces come with a moment (a
+//   click, a hop, a spin, a line, a hover, sleep) and go back to Happy.
 // - While anything about pain, alerts, falls, the threshold or the dashboard
-//   is on screen it is still, silent and neutral.
+//   is on screen it is still, silent and Calm.
 // - It is hidden while a full-size viewer is open, and for the rest of the
 //   visit once closed (the footer has a link to bring it back).
 // - On phones it doesn't float: it sits on the top edge of the footer, on every
-//   page, and only speaks when tapped. With reduced motion it never moves.
+//   page, and only speaks when tapped. With reduced motion it never moves:
+//   its face still changes.
 // - Nothing about the visitor is read or stored: only which lines have been
 //   said and whether it was closed, in this tab, until the tab closes.
 
@@ -21,11 +25,13 @@ const data = JSON.parse(document.getElementById('companion-lines').textContent);
 const curly = (s) => s.replace(/'/g, '’');
 
 const REST = { turn: -28, tilt: -14 };
-const UNIT = 72 / 271.5;                        // CSS pixels per cube unit when it is 72px wide
+const UNIT = 72 / 271.5;                        // CSS pixels per cube unit when the cube is 72px wide
 const ARRIVE_MS = 2000;
 const SPEAK_MS = 5000;
-const SLEEP_MS = 60000;
+const SLEEP_MS = 120000;                        // idle this long: sleepy, then asleep
+const SLEEPY_MS = 4000;
 const GRAVITY = 1500;                           // px per second squared
+const POP = () => (phone.matches ? 16 : 19);     // a click hop's height, in px
 const VIEW = { w: 400, h: 470, foot: 340 };     // the canvas, in cube units
 const QUIET = /\b(pain(ful)?|alert(s|ed|ing)?|alarm(s|ed)?|fall(s|en|ing)?|fell|threshold|dashboard)\b/i;
 
@@ -52,6 +58,7 @@ const el = (tag, cls, attrs = {}) => {
 };
 const box = el('div', 'companion', { role: 'group', 'aria-label': 'Pulse, a small cube' });
 const cube = el('button', 'companion__cube', { type: 'button', 'aria-label': 'Say hello to Pulse' });
+const ring = el('span', 'companion__ring', { 'aria-hidden': 'true' });
 const canvas = el('canvas', 'companion__canvas', { 'aria-hidden': 'true' });
 const closeBtn = el('button', 'companion__close', { type: 'button', 'aria-label': 'Hide Pulse' });
 closeBtn.textContent = '×';
@@ -61,7 +68,7 @@ const back = document.querySelector('[data-companion-back]');
 bubble.hidden = true;
 box.hidden = true;
 cube.append(canvas);
-box.append(cube, closeBtn, bubble);
+box.append(ring, cube, closeBtn, bubble);
 document.body.append(box, said);
 
 // -------------------------------------------------------------------- state
@@ -87,19 +94,25 @@ const goal = { turn: REST.turn, lean: 0, squash: 0, x: 0 };
 const SPRING = { turn: [170, 15], lean: [190, 12], squash: [620, 24], x: [230, 17] };
 let airborne = false, leaving = false, spin = null, blinkAt = null, then = null;
 
-const size = () => (phone.matches ? 52 : 72);
+// The cube, and the circle it sits in. The box is the circle.
+const size = () => (phone.matches ? 48 : 62);
+const round = () => (phone.matches ? 68 : 88);
 let drawn = '';
 function draw() {
+  if (document.hidden) return;                  // drawn again when the tab is back
   const unit = UNIT * size() / 72;
   const dpr = Math.min(4, devicePixelRatio || 1);
   const w = Math.round(VIEW.w * unit * dpr), h = Math.round(VIEW.h * unit * dpr);
   // The cube rises inside its canvas, so its shadow stays on the ground.
   // Below the ground (arriving and leaving) the whole canvas moves.
   const up = Math.max(0, pose.hop), down = Math.min(0, pose.hop);
-  box.style.transform = 'translate(' + pose.x.toFixed(2) + 'px,' + (-lift - down).toFixed(2) + 'px)';
+  // The circle only moves when the whole companion does (to keep clear of the page).
+  box.style.transform = 'translateY(' + (-lift).toFixed(2) + 'px)';
+  canvas.style.transform = 'translate(' + pose.x.toFixed(2) + 'px,' + (-down).toFixed(2) + 'px)';
+  const f = faceNow();
   const p = {
     turn: pose.turn, tilt: REST.tilt, lean: pose.lean, squash: pose.squash, lift: up / unit,
-    eyes: pose.eyes, blink: asleep && !quiet() ? 1 : pose.blink, neutral: quiet(),
+    face: f.face, mirror: f.mirror, eyes: f.face === 'happy' ? pose.eyes : { x: 0, y: 0 }, blink: f.face === 'happy' ? pose.blink : 0,
   };
   const key = w + JSON.stringify(p);
   if (key === drawn) return;
@@ -107,6 +120,31 @@ function draw() {
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   drawCompanion(canvas, p, unit * dpr, VIEW.foot * unit * dpr);
 }
+
+// ------------------------------------------------------------------ faces
+// One face at a time, for a moment, then back to Happy. Calm while the page
+// is about pain, alerts, falls or the dashboard; sleepy, then asleep, when idle.
+let mood = null;                                // { face, mirror }
+let sleepyUntil = 0;
+function faceNow() {
+  if (quiet()) return { face: 'calm' };
+  if (asleep) return { face: Date.now() < sleepyUntil ? 'sleepy' : 'asleep' };
+  return mood || { face: 'happy' };
+}
+// A list of [face, ms] steps, shown in turn.
+function show(steps, ms, mirror = false) {
+  clearTimeout(show.timer);
+  if (typeof steps === 'string') steps = [[steps, ms]];
+  const next = (i) => {
+    if (i >= steps.length) { mood = null; draw(); return; }
+    mood = { face: steps[i][0], mirror };
+    draw();
+    show.timer = wait(steps[i][1], () => next(i + 1));
+  };
+  next(0);
+}
+const calmFace = () => { clearTimeout(show.timer); mood = null; };
+const LINE_FACE = { "I'm a keychain too.": 'wink', 'Boop.': 'surprised', 'These are my people.': 'hearts' };
 
 // The loop only runs while something is moving.
 let raf = 0, last = 0;
@@ -126,7 +164,7 @@ function step(ts) {
     const t = spin.t, e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     pose.turn = REST.turn - 360 * e;
     moving = true;
-    if (t === 1) { spin = null; pose.turn = REST.turn; speed.turn = 0; hop(150); }
+    if (t === 1) { spin = null; pose.turn = REST.turn; speed.turn = 0; show([['dizzy', 330], ['dizzy2', 330], ['dizzy', 330]]); hop(150); }
   }
   for (const k in SPRING) {
     if (k === 'turn' && spin) continue;
@@ -140,7 +178,7 @@ function step(ts) {
     speed.hop -= GRAVITY * dt;
     pose.hop += speed.hop * dt;
     if (leaving) {
-      if (pose.hop < -size() * 1.9) { airborne = leaving = false; box.hidden = true; }
+      if (pose.hop < -round() * 1.9) { airborne = leaving = false; box.hidden = true; }
     } else if (pose.hop <= 0 && speed.hop < 0) {
       // Landing: the harder it lands, the more it squashes.
       airborne = false;
@@ -162,6 +200,7 @@ function step(ts) {
 // ------------------------------------------------------------------- moves
 function hop(v) {
   if (still || airborne) return;
+  if (!mood && !quiet() && !asleep) show('joyful', 2 * v / GRAVITY * 1000 + 300);
   airborne = true;
   speed.hop = v;
   speed.squash -= 1.2;                          // stretches a little as it jumps
@@ -185,21 +224,30 @@ function settle() {                             // back to rest, with nothing pe
 }
 const later = (ms, changes) => { settle.timer = wait(ms, () => { Object.assign(goal, changes); run(); }); };
 
+// What it does when nothing is happening, and the face each one shows. Never
+// the same face twice in a row; Happy is still on screen most of the time.
+// `moves` (it moves the cube) and `phone` (fine when sitting on the footer).
 const IDLE = [
-  blink,
-  () => look(Math.random() < 0.6 ? -1 : 1, Math.random() < 0.3 ? -1 : 0, between(700, 1300)),
-  () => { goal.lean = Math.random() < 0.5 ? -7 : 7; run(); later(850, { lean: 0 }); },
-  () => hop(between(150, 190)),
-  () => { const d = Math.random() < 0.5 ? -5 : 4; goal.x = d; hop(90); later(900, { x: 0 }); wait(900, () => free() && !quiet() && hop(90)); },
+  { face: 'happy', moves: true, phone: true, go: blink },
+  { face: 'happy', moves: true, go: () => look(Math.random() < 0.6 ? -1 : 1, Math.random() < 0.3 ? -1 : 0, between(700, 1300)) },
+  { face: 'happy', moves: true, go: () => { goal.lean = Math.random() < 0.5 ? -7 : 7; run(); later(850, { lean: 0 }); } },
+  { face: 'joyful', moves: true, phone: true, go: () => hop(between(150, 190)) },
+  { face: 'joyful', moves: true, go: () => { const d = Math.random() < 0.5 ? -5 : 4; goal.x = d; hop(90); later(900, { x: 0 }); wait(900, () => free() && !quiet() && hop(90)); } },
+  { face: 'joyful', phone: true, go: () => show('joyful', 900) },
+  { face: 'wink', phone: true, go: () => show('wink', 700) },
+  { face: 'curious', phone: true, go: () => show('curious', 1300, Math.random() < 0.5) },
 ];
-let idleTimer = 0;
+let idleTimer = 0, lastIdle = null;
 function idle() {
   clearTimeout(idleTimer);
-  if (still || document.hidden || closed) return;
+  if (document.hidden || closed) return;
   idleTimer = wait(between(6000, 12000), () => {
-    if (free() && !quiet() && !asleep && !spoken && !spin && !airborne) {
-      const moves = docked ? [blink, () => hop(between(150, 190))] : IDLE;
-      moves[Math.floor(Math.random() * moves.length)]();
+    if (free() && !quiet() && !asleep && !spoken && !spin && !airborne && !mood) {
+      // With reduced motion: only the faces change. A hop shows Joyful anyway,
+      // so the joyful face on its own is only for then.
+      const moves = IDLE.filter((m) => m.face !== lastIdle && (still ? !m.moves : m.moves || m.face !== 'joyful') && (!docked || m.phone));
+      const m = moves[Math.floor(Math.random() * moves.length)];
+      if (m) { lastIdle = m.face; m.go(); }
     }
     idle();
   });
@@ -208,17 +256,18 @@ function idle() {
 function wake() {
   lastActive = Date.now();
   if (asleep && data.page === '404' && !store.get()['said-404'] && !wake.ready) return;   // the 404 page opens its eyes in its own time
-  if (asleep) { asleep = false; if (here) { draw(); blink(); } }
+  if (asleep) { asleep = false; sleepyUntil = 0; if (here && !quiet()) show('surprised', 900); else draw(); }
 }
 for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart']) addEventListener(type, wake, { passive: true });
-if (!still) {
-  setInterval(() => {
-    if (document.hidden || asleep || Date.now() - lastActive < SLEEP_MS) return;
-    asleep = true;
-    settle();
-    draw();
-  }, 1000);
-}
+setInterval(() => {
+  if (document.hidden || asleep || Date.now() - lastActive < SLEEP_MS) return;
+  asleep = true;
+  sleepyUntil = Date.now() + SLEEPY_MS;
+  calmFace();
+  settle();
+  draw();
+  wait(SLEEPY_MS + 50, draw);
+}, 1000);
 
 // ---------------------------------------------------------- finding room
 // Everything it must not cover, in page coordinates.
@@ -260,9 +309,10 @@ const footer = document.querySelector('body > footer');
 const ceiling = () => (header ? header.getBoundingClientRect().bottom : 0) + 8;
 const width = () => document.documentElement.clientWidth;
 // Where the cube's box would be if it sat `up` pixels above its usual place.
+const DIP = 7;                                  // on phones the circle dips this far over the footer's top line
 const spot = (up) => {
-  const s = size();
-  if (docked) { const d = dock.getBoundingClientRect(); return [d.right - s, d.top - s, s, s]; }
+  const s = round();
+  if (docked) { const d = dock.getBoundingClientRect(); return [d.right - s, d.top - s + DIP, s, s]; }
   return [width() - GAP() - s, innerHeight - GAP() - s - up, s, s];
 };
 const over = () => Math.max(0, footer ? innerHeight - footer.getBoundingClientRect().top : 0);   // clear of the footer
@@ -300,7 +350,8 @@ function enter(up) {
     greet();
     return;
   }
-  const depth = size() * 1.5;
+  const depth = round() * 1.5;
+  if (!still) ring.animate([{ opacity: 0 }, { opacity: 1 }], 300);
   pose.hop = -depth;
   airborne = true;
   speed.hop = Math.sqrt(2 * GRAVITY * (depth + 22));
@@ -317,6 +368,7 @@ function leave() {
   if (still || docked || quiet() || lift > 0 || viewing || closed || document.hidden) { airborne = leaving = false; box.hidden = true; return; }
   leaving = airborne = true;
   speed.hop = -420;
+  ring.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).onfinish = (e) => e.target.cancel();
   run();
 }
 
@@ -390,7 +442,7 @@ function greet() {
   greet.waiting = true;
   wait(500, () => {
     greet.waiting = false;
-    if (!greeted() && data.line && say(data.line, true)) { store.set({ ['said-' + data.page]: true }); hop(150); }
+    if (!greeted() && data.line && say(data.line, true)) { store.set({ ['said-' + data.page]: true }); if (LINE_FACE[data.line]) show(LINE_FACE[data.line], 1600); hop(150); }
   });
 }
 
@@ -408,13 +460,21 @@ cube.addEventListener('click', () => {
   } else store.set({ ['said-' + data.page]: true });
   store.set({ clicks });
   say(text, false);
+  show(LINE_FACE[text] || 'grin', 1600);
   if (still) return;
-  if (clicks % 4 === 0 && !spin) { settle(); spin = { t: 0 }; hop(230); } else hop(210);
+  // A hop that lifts the top of the cube about 8px above the circle.
+  const v = Math.sqrt(2 * GRAVITY * POP());
+  if (clicks % 4 === 0 && !spin) { settle(); spin = { t: 0 }; hop(v); } else hop(v);
 });
 cube.addEventListener('pointerenter', (e) => {
   if (e.pointerType !== 'mouse' || quiet() || !free() || spin) return;
-  const r = cube.getBoundingClientRect();
-  look(clamp(Math.round((e.clientX - r.left - r.width / 2) / (r.width / 4)), -1, 1), clamp(Math.round((e.clientY - r.top - r.height / 2) / (r.height / 4)), -1, 1));
+  if (asleep || (mood && mood.face !== 'curious')) return;
+  const r = cube.getBoundingClientRect(), left = e.clientX < r.left + r.width / 2;
+  show('curious', 1100, left);
+  goal.turn = REST.turn + (left ? -7 : 7);
+  run();
+  clearTimeout(look.timer);
+  look.timer = wait(1100, () => { goal.turn = REST.turn; run(); });
 });
 box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && spoken) hush(); });
 
@@ -450,7 +510,7 @@ if ('IntersectionObserver' in window) {
     for (const e of entries) e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
     if (quiet() === before) return;
     cube.setAttribute('aria-disabled', String(quiet()));
-    if (quiet()) { hush(); settle(); } else if (here) greet();
+    if (quiet()) { hush(); settle(); calmFace(); } else if (here) greet();
     draw();
   }, { rootMargin: '-64px 0px -8px 0px' });
   about.forEach((e) => io.observe(e));
@@ -483,7 +543,7 @@ new MutationObserver(() => {
   if (viewing) place(false); else settled();
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { cancelAnimationFrame(raf); raf = 0; clearTimeout(idleTimer); clearTimeout(settle.timer); } else { lastActive = Date.now(); settle(); idle(); }
+  if (document.hidden) { cancelAnimationFrame(raf); raf = 0; clearTimeout(idleTimer); clearTimeout(settle.timer); } else { lastActive = Date.now(); drawn = ''; draw(); settle(); idle(); }
 });
 // Coming back with the browser's Back button: closed or not may have changed.
 addEventListener('pageshow', (e) => {

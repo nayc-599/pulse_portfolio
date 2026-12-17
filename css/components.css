@@ -969,33 +969,47 @@ main section[id] { scroll-margin-top: 74px; }
   pointer-events: none;
 }
 
-/* The corner companion (js/companion.js): a small Pulse cube, 72px wide, 52px
-   on phones. Under the header (50) and the full-size viewers (80). */
+/* The corner companion (js/companion.js): a small Pulse cube in a still
+   circle. The cube is 62px wide in an 88px circle, 48px in 68px on phones.
+   Under the header (50) and the full-size viewers (80). */
 .companion {
-  --companion: 72px;
+  --companion: 62px;
+  --ring: 88px;
   position: fixed;
   right: 16px;
   bottom: 16px;
   z-index: 40;
-  width: var(--companion);
-  height: var(--companion);
+  width: var(--ring);
+  height: var(--ring);
 }
 .companion[hidden], .companion__bubble[hidden] { display: none; }
+/* A raised dark circle with a thin amber ring. It never moves with the cube. */
+.companion__ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  background: #2f2c27;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
 .companion__cube {
   position: absolute;
   inset: 0;
   padding: 0;
   border: 0;
+  border-radius: 50%;
   background: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .companion__cube[aria-disabled="true"] { cursor: default; }
-/* 400 x 470 cube units, with the ground 340 down: see VIEW in the script. */
+/* 400 x 470 cube units, with the ground 340 down: see VIEW in the script.
+   Placed so the cube sits in the middle of the circle, free to hop above it. */
 .companion__canvas {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--companion) * -0.315);
+  top: calc(var(--ring) / 2 - var(--companion) * 0.8545);
   width: calc(var(--companion) * 1.4733);
   height: calc(var(--companion) * 1.7311);
   margin-left: calc(var(--companion) * -0.7366);
@@ -1003,8 +1017,8 @@ main section[id] { scroll-margin-top: 74px; }
 }
 .companion__close {
   position: absolute;
-  right: -10px;
-  top: -20px;
+  right: -8px;
+  top: -8px;
   width: 24px;
   height: 24px;
   padding: 0;
@@ -1036,8 +1050,7 @@ main section[id] { scroll-margin-top: 74px; }
 /* Phones: no floating. It sits on the footer's top edge, in the page. */
 .companion-dock { position: relative; z-index: 1; height: 0; margin: 0 24px; }
 @media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
-  .companion { --companion: 52px; position: absolute; right: 0; bottom: 0; }
-  .companion__close { right: -12px; }
+  .companion { --companion: 48px; --ring: 68px; position: absolute; right: 0; bottom: -7px; }
 }
 @media print { .companion { display: none; } }
 

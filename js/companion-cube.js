@@ -6,11 +6,27 @@
 import { AMBER_RGB } from './pixel-grid.js';
 import { H, SCREEN, SUNK, shade, disc, stage, drawShadow, drawBody } from './cube-canvas.js';
 
-// The face, on a 10 x 8 grid: two 3x3 eyes, four squares along the bottom of
-// the smile and one raised at each end.
+// The faces, on a 10 x 8 grid of squares. Each row below is 12 squares wide:
+// one spare column each side, for the hearts and the curious eye. Happy is the
+// usual face; companion.js decides when each of the others shows.
 const PITCH = 10.4;
 const LEFT = -5 * PITCH, TOP = -4.2 * PITCH;
-const EYES = [0, 7];
+export const FACES = {
+  happy:     ['.###....###.', '.###....###.', '.###....###.', '............', '............', '............', '...#....#...', '....####....'],
+  grin:      ['.###....###.', '.###....###.', '.###....###.', '............', '............', '..########..', '...######...', '....####....'],
+  joyful:    ['............', '.###....###.', '#...#..#...#', '............', '............', '............', '...#....#...', '....####....'],
+  wink:      ['.###........', '.###........', '.###....###.', '............', '............', '............', '...#....#...', '....####....'],
+  surprised: ['.###....###.', '.###....###.', '.###....###.', '.###....###.', '............', '....####....', '....#..#....', '....####....'],
+  curious:   ['............', '..###...####', '..###...####', '..###...####', '........####', '............', '............', '......###...'],
+  hearts:    ['............', '.#.#....#.#.', '#####..#####', '.###....###.', '..#......#..', '............', '...#....#...', '....####....'],
+  dizzy:     ['.###........', '.###....###.', '.###....###.', '........###.', '............', '............', '...#.#.#....', '....#.#.#...'],
+  dizzy2:    ['........###.', '.###....###.', '.###....###.', '.###........', '............', '............', '...#.#.#....', '....#.#.#...'],
+  sleepy:    ['............', '.###....###.', '.###....###.', '............', '............', '............', '............', '.....##.....'],
+  asleep:    ['............', '............', '.###....###.', '............', '............', '............', '............', '.....##.....'],
+  calm:      ['.###....###.', '.###....###.', '.###....###.', '............', '............', '............', '............', '....####....'],
+};
+// Faces with the usual open eyes: these blink and glance.
+const OPEN = new Set(['happy', 'grin', 'calm']);
 const DARK = '#1c1a17';
 
 // "pulse" in pixel letters, and how far down each row of them starts.
@@ -34,7 +50,8 @@ const LOGO = [
 
 // pose: turn and tilt in degrees; lean (a tilt to one side, degrees); lift
 // (height off the ground, in cube units); squash (0 = none, 0.1 = a tenth
-// shorter); eyes {x, y} in face squares; blink 0..1; neutral (a flat mouth).
+// shorter); face (a name in FACES) and mirror (flipped left to right); eyes
+// {x, y} in face squares, for glances; blink 0..1.
 // scale: canvas pixels per cube unit; foot: where the ground is on the canvas.
 export function drawCompanion(canvas, pose, scale, foot) {
   const g = canvas.getContext('2d');
@@ -71,18 +88,17 @@ export function drawCompanion(canvas, pose, scale, foot) {
       const x = LEFT + col * PITCH, y = TOP + row * PITCH;
       fill([[x, y, z], [x + w * PITCH - gap, y, z], [x + w * PITCH - gap, y + h * PITCH - gap, z], [x, y + h * PITCH - gap, z]], 'rgb(' + AMBER_RGB + ')');
     };
-    const ex = pose.eyes.x, ey = pose.eyes.y;
-    for (const e of EYES) {
-      for (let c = 0; c < 3; c++) {
-        for (let r = 0; r < 3; r++) {
-          if (pose.blink > 0.6 && r !== 1) continue;         // closed: one flat row
-          if (pose.blink > 0.25 && r === 0) continue;        // closing: the top row goes first
-          square(e + c + ex, r + ey);
-        }
+    const name = FACES[pose.face] ? pose.face : 'happy', open = OPEN.has(name);
+    FACES[name].forEach((row, r) => {
+      if (open && r === 0 && pose.blink > 0.25) return;     // closing: the top row goes first
+      if (open && r === 2 && pose.blink > 0.6) return;      // closed: one flat row
+      const eye = open && r < 4;
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== '#') continue;
+        const col = pose.mirror ? 10 - i : i - 1;
+        square(col + (eye ? pose.eyes.x : 0), r + (eye ? pose.eyes.y : 0));
       }
-    }
-    for (let c = 3; c < 7; c++) square(c, 7);
-    for (const c of [2, 7]) square(c, pose.neutral ? 7 : 6);
+    });
     g.restore();
     fill(disc(74, -76, H, 9, 24), shade(0.82));
     fill(disc(74, -76, H, 7, 24), '#171512');

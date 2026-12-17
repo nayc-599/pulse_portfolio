@@ -120,16 +120,17 @@ Use the Home smile only in the Home hero. Anything new uses the flat smile.
 
 ### How it moves
 
-- Only the eyes move. The mouth never shifts, stretches or bends.
+- Only the eyes move. The mouth never shifts, stretches or bends. (The companion's faces in section 5 are the one exception.)
 - **Blink:** the eyes close to one row, every 4 to 8 s.
 - **Glance:** the eyes move up to 2 squares across and 1.5 down.
 - **Asleep:** eyes closed, the same smile.
-- **Neutral** (companion only): a straight mouth. The face never looks pained, alarmed or sad.
+- **Neutral:** a straight mouth. The face never looks pained, alarmed or sad.
+- The companion has its own set of faces: see section 5.
 
 Grid rules:
 
 - Grids sit on a Surface plate (`#24221e`, 2px radius), except the Home hero face and the footer's small face, which sit straight on the background.
-- Lit pixels are the accent with a soft glow in the same colour. Unlit pixels are the dim pixel colour at 12%. The companion has no glow or unlit pixels, so its face stays crisp at 72px.
+- Lit pixels are the accent with a soft glow in the same colour. Unlit pixels are the dim pixel colour at 12%. The companion has no glow or unlit pixels, so its face stays crisp at 48px.
 - Pixels are square, with a 1px radius on the flat grids. No circles, no gradients inside a pixel.
 
 ---
@@ -152,20 +153,40 @@ Both are drawn on a 2D canvas, with no 3D library, from the same parts in `js/cu
 A small Pulse cube that keeps visitors company, like our keychain without the loop. `js/companion-cube.js` draws it and `js/companion.js` decides what it does.
 
 - **Look:** "pulse" in dark pixel letters on its right side and the Monash DeepNeuron logo on its back, traced from the official file. No arms, legs or outfits.
-- **Where:** 72px wide in the bottom right corner on larger screens. On phones it is 52px wide and sits on the footer's top edge, on the right. It never floats there.
+- **Circle:** it sits in a circle, so it reads as a companion: a raised dark background (#2f2c27), a 2px amber ring and a soft shadow. The circle is 88px on larger screens and 68px on phones, and the cube (62px, 48px on phones) fills most of it. The circle never moves with the cube: when the cube hops or spins it can pop above the ring. No chat icon, label or badge.
+- **Where:** in the bottom right corner on larger screens, 16px from the edges. On phones it sits on the footer's top edge, on the right, dipping 7px over the line. It never floats there.
 - **Arrival:** on larger screens it hops in about 2 s after the first page loads, and is already there on later pages.
-- **Moves:** every 6 to 12 s it does one small thing: a blink, glance, tilt, little hop or shuffle. On phones it only blinks or hops. A click makes it hop and speak, and every fourth click is a full spin. It sleeps after 60 s with no activity.
+- **Moves:** every 6 to 12 s it does one small thing: a blink, glance, tilt, little hop or shuffle, or a quick Wink or Curious look. On phones it only blinks, hops, winks or looks curious. Never the same face twice in a row. A click makes it hop, so the top of the cube pops about 8px above the ring and lands with a slight squash, and speak. Every fourth click is a full spin. After 2 minutes with no activity it gets sleepy, then falls asleep.
 - **Lines:** they are all in `_data/companion.json`. Don't add lines without asking the project lead. One line per page per visit appears by itself on larger screens. On phones it only speaks when tapped.
 - **Bubble:** Surface background, 1px amber border, square corners, General Sans 14px, one short line. It goes after 5 s. A clicked line also goes on a scroll or a click elsewhere. No chat icon, text box, typing dots, badge or sound.
 
+### The companion's faces
+
+All on the same chunky grid of squares (`FACES` in `js/companion-cube.js`), readable at real size. Happy is on screen most of the time, and every other face goes back to Happy after its moment.
+
+| Face | Looks like | When |
+|---|---|---|
+| Happy | 3x3 eyes, the flat smile with raised ends | Most of the time. Only Happy blinks and glances. |
+| Big grin | A wide, filled smile | A click |
+| Joyful | Eyes curved like ^ ^ | A hop |
+| Wink | One eye closed to a line | Now and then, and with "I'm a keychain too." |
+| Surprised | Taller eyes and a small square "o" mouth | "Boop." and waking up |
+| Curious | Eyes to one side, one slightly bigger | Hovering over it (it looks towards the pointer), and now and then |
+| Heart eyes | Two pixel hearts | Rare: with "These are my people." on the Team page |
+| Dizzy | Eyes at different heights, a small wavy mouth | For about a second after a spin: the eyes swap heights twice |
+| Sleepy, then Asleep | Half-closed eyes, then closed | After 2 minutes idle: sleepy for 4 s, then asleep until there is activity |
+| Calm | Open eyes, a short flat mouth | Whenever pain, alert, fall, threshold or dashboard content is on screen |
+
+No sad, angry, crying or pained faces. With reduced motion the faces still change, without any movement.
+
 Rules it always keeps:
 
-- It stays still, silent and neutral while pain, alert, fall, threshold or dashboard content is on screen. Mark those parts of a page with `data-companion-quiet`. Dashboard pictures and journal posts are picked up by their words. Page banners, the Home hero and short mentions elsewhere don't count.
+- It stays still, silent and Calm while pain, alert, fall, threshold or dashboard content is on screen. Mark those parts of a page with `data-companion-quiet`. Dashboard pictures and journal posts are picked up by their words. Page banners, the Home hero and short mentions elsewhere don't count.
 - The cube never covers text, links or buttons. On larger screens it drops out of sight when there is no room. Lines that appear by themselves only show where there is space; a clicked line always shows, where it covers least.
 - It is hidden while the media viewer is open.
 - It can be closed for the rest of the visit, and the footer then shows "Bring Pulse back".
 - It never says it is watching the visitor, and never uses their camera, microphone or data.
-- It works by keyboard. Screen readers hear clicked lines, not the automatic ones. With reduced motion it stays still but can still speak.
+- It works by keyboard. Screen readers hear clicked lines, not the automatic ones. With reduced motion it stays still but can still speak, and its face still changes.
 
 ---
 
