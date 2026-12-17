@@ -36,5 +36,9 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 <script type="module" src="{{ src }}"></script>
 {% endfor %}
 <script type="module" src="/js/reveal.js"></script>
+{#- The corner companion. Its lines live in _data/companion.json. -#}
+{% set companionPage = page.url | companionPage %}
+<script type="application/json" id="companion-lines">{{ { page: companionPage, line: companion.pages[companionPage], clicks: companion.clicks } | dump | safe }}</script>
+<script type="module" src="/js/companion.js"></script>
 </body>
 </html>

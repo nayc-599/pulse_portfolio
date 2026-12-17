@@ -61,6 +61,11 @@ export default function (eleventyConfig) {
   };
   eleventyConfig.addFilter("dateDisplay", compactDate);
 
+  // Which of the companion's page lines (_data/companion.json) a page uses.
+  // Journal posts share the Journal line.
+  eleventyConfig.addFilter("companionPage", (url) =>
+    url === "/" ? "home" : url.startsWith("/journal/") ? "journal" : url.replace(/^\/|\.html$/g, ""));
+
   // Bylines: only the people whose photo is set and really in the project.
   eleventyConfig.addFilter("withPhoto", (people) => people.filter((p) => p.avatar && fs.existsSync("." + p.avatar)));
 

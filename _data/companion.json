@@ -1,0 +1,19 @@
+{
+  "pages": {
+    "home": "Hi, I'm Pulse!",
+    "project": "I'm small, but there's a lot going on in here.",
+    "journal": "This is how I got made.",
+    "media": "That's me in the parts box!",
+    "team": "These are my people.",
+    "contact": "Say hi! The email's right there.",
+    "404": "Huh? There's nothing here."
+  },
+  "clicks": [
+    "I can't chat, sorry. I mostly blink.",
+    "I'm a keychain too.",
+    "You don't have to wear me. That's the point.",
+    "I'm a prototype, not a medical device.",
+    "Please don't put me in the wash.",
+    "Boop."
+  ]
+}

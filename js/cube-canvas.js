@@ -4,17 +4,18 @@
 //
 // Units are the cube's own: it is 200 wide, centred on 0,0,0, with x to the
 // right, y down and z towards the viewer. The canvas shows 360 units.
+// The corner companion (companion-cube.js) is built from the same parts.
 
 import { face, AMBER_RGB } from './pixel-grid.js';
 
 const VIEW = 360;
-const H = 100;                                  // half the cube's width
+export const H = 100;                                  // half the cube's width
 const R = 10;                                   // corner radius: 5% of the width
 const STEPS = 12;                               // facets per rounded edge
 const EYE = 900;                                // viewing distance
 const HORIZON = -13;                            // eye height, from the cube's centre
-const SCREEN = 70;                              // screen radius: 70% of the front
-const SUNK = 3;                                 // how far back the screen sits
+export const SCREEN = 70;                              // screen radius: 70% of the front
+export const SUNK = 3;                                 // how far back the screen sits
 const N = 18;                                   // the face's grid
 
 const unit = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
@@ -61,28 +62,27 @@ const BODY = (() => {
 })();
 
 const FRONT = tone([0, 0, 1]);
-const shade = (k) => rgba(FRONT.map((x) => Math.min(255, Math.round(x * k))));
+export const shade = (k) => rgba(FRONT.map((x) => Math.min(255, Math.round(x * k))));
 
 const lit = { n: N, buf: new Float32Array(N * N) };
 face(lit, {});
 
-const disc = (cx, cy, z, r, n = 72) => Array.from({ length: n }, (_, i) => {
+export const disc = (cx, cy, z, r, n = 72) => Array.from({ length: n }, (_, i) => {
   const t = i / n * 2 * Math.PI;
   return [cx + r * Math.cos(t), cy + r * Math.sin(t), z];
 });
 
-// turn: degrees about the upright axis (0 = facing front, negative = turned
-// to its right). tilt: degrees, negative shows the top.
-export function drawCube(canvas, turn, tilt = -14) {
-  const g = canvas.getContext('2d');
-  if (!g) return;
-  const S = canvas.width / VIEW;
+// A canvas with the cube at an angle. turn: degrees about the upright axis
+// (0 = facing front, negative = turned to its right). tilt: degrees, negative
+// shows the top. scale: canvas pixels per unit; x, y: where the cube's centre
+// goes, in canvas pixels.
+export function stage(g, turn, tilt, scale, x, y) {
   const a = turn * Math.PI / 180, b = tilt * Math.PI / 180;
   const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
-  const project = ([x, y, z]) => {
-    const X = x * ca + z * sa, Z = z * ca - x * sa;
-    const k = EYE / (EYE - (y * sb + Z * cb));
-    return [X * k, HORIZON + (y * cb - Z * sb - HORIZON) * k];
+  const project = ([px, py, pz]) => {
+    const X = px * ca + pz * sa, Z = pz * ca - px * sa;
+    const k = EYE / (EYE - (py * sb + Z * cb));
+    return [X * k, HORIZON + (py * cb - Z * sb - HORIZON) * k];
   };
   const path = (pts) => {
     g.beginPath();
@@ -99,26 +99,28 @@ export function drawCube(canvas, turn, tilt = -14) {
   const ey = HORIZON * cb + EYE * sb, ez = EYE * cb - HORIZON * sb;
   const eye = [-ez * sa, ey, ez * ca];
   const faces = (mid, n) => (eye[0] - mid[0]) * n[0] + (eye[1] - mid[1]) * n[1] + (eye[2] - mid[2]) * n[2] > 0;
+  g.setTransform(scale, 0, 0, scale, x, y);
+  return { g, project, path, fill, blend, faces };
+}
 
-  g.setTransform(S, 0, 0, S, canvas.width / 2, canvas.height / 2);
-  g.clearRect(-VIEW, -VIEW, VIEW * 2, VIEW * 2);
-
-  // 1. Shadow on the surface it stands on, fading out smoothly.
+// The soft shadow on the surface the cube stands on.
+export function drawShadow({ g, project }, strength = 0.62, spread = 172) {
   const foot = project([0, H, 0]);
-  const spread = 172, squash = 0.36;
   g.save();
   g.translate(foot[0], foot[1] + 6);
-  g.scale(1, squash);
+  g.scale(1, 0.36);
   const soft = g.createRadialGradient(0, 0, spread * 0.5, 0, 0, spread);
-  for (let i = 0; i <= 8; i++) { const t = i / 8; soft.addColorStop(t, 'rgba(0,0,0,' + (0.62 * (1 - t * t * (3 - 2 * t))).toFixed(3) + ')'); }
+  for (let i = 0; i <= 8; i++) { const t = i / 8; soft.addColorStop(t, 'rgba(0,0,0,' + (strength * (1 - t * t * (3 - 2 * t))).toFixed(3) + ')'); }
   g.fillStyle = soft;
   g.beginPath();
   g.arc(0, 0, spread, 0, 2 * Math.PI);
   g.fill();
   g.restore();
+}
 
-  // 2. Body. It bulges outwards everywhere, so the facets facing us never
-  // overlap. A hairline of each one's own colour closes the joins.
+// The body bulges outwards everywhere, so the facets facing us never overlap.
+// A hairline of each one's own colour closes the joins.
+export function drawBody({ g, fill, faces }) {
   g.lineJoin = 'round';
   g.lineWidth = 0.7;
   for (const q of BODY) {
@@ -127,6 +129,21 @@ export function drawCube(canvas, turn, tilt = -14) {
     g.strokeStyle = q.fill;
     g.stroke();
   }
+}
+
+// The large cube on the Home and Project pages.
+export function drawCube(canvas, turn, tilt = -14) {
+  const g = canvas.getContext('2d');
+  if (!g) return;
+  const S = canvas.width / VIEW;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  const view = stage(g, turn, tilt, S, canvas.width / 2, canvas.height / 2);
+  const { path, fill, blend, faces } = view;
+
+  // 1. Shadow. 2. Body.
+  drawShadow(view);
+  drawBody(view);
   if (!faces([0, 0, H], [0, 0, 1])) return;
 
   // 3. The ring and the screen set back inside it.

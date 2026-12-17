@@ -969,6 +969,78 @@ main section[id] { scroll-margin-top: 74px; }
   pointer-events: none;
 }
 
+/* The corner companion (js/companion.js): a small Pulse cube, 72px wide, 52px
+   on phones. Under the header (50) and the full-size viewers (80). */
+.companion {
+  --companion: 72px;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  width: var(--companion);
+  height: var(--companion);
+}
+.companion[hidden], .companion__bubble[hidden] { display: none; }
+.companion__cube {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.companion__cube[aria-disabled="true"] { cursor: default; }
+/* 400 x 470 cube units, with the ground 340 down: see VIEW in the script. */
+.companion__canvas {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--companion) * -0.315);
+  width: calc(var(--companion) * 1.4733);
+  height: calc(var(--companion) * 1.7311);
+  margin-left: calc(var(--companion) * -0.7366);
+  pointer-events: none;
+}
+.companion__close {
+  position: absolute;
+  right: -10px;
+  top: -20px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  background: var(--shelf);
+  color: var(--paper);
+  font: 400 16px/1 var(--font-sans);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+.companion__close:hover { color: var(--amber); border-color: var(--amber); }
+.companion:hover .companion__close,
+.companion:focus-within .companion__close,
+.companion.is-talking .companion__close { opacity: 1; pointer-events: auto; }
+.companion__bubble {
+  position: absolute;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--amber);
+  background: var(--shelf);
+  color: var(--paper);
+  font: 400 14px/1.4 var(--font-sans);
+  pointer-events: none;
+}
+.companion__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.companion-back { align-self: flex-start; padding: 0; border-width: 0 0 1px; background: none; cursor: pointer; }
+.companion-back[hidden] { display: none; }
+/* Phones: no floating. It sits on the footer's top edge, in the page. */
+.companion-dock { position: relative; z-index: 1; height: 0; margin: 0 24px; }
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  .companion { --companion: 52px; position: absolute; right: 0; bottom: 0; }
+  .companion__close { right: -12px; }
+}
+@media print { .companion { display: none; } }
+
 /* Page top banner: Team, Project, Journal, Media. One height rule for every
    page: clamp(440px, 68vh, 660px) from 768px up, a fixed 360px on phones.
    Row 1 is the photo (or solid charcoal); text sits bottom-left on it,
