@@ -8,14 +8,14 @@ The device direction. The site is dark only and looks like the cube's own pixel 
 
 **A calm night-light with a face.**
 
-Pulse is a contactless patient monitor: cameras and computer vision, with nothing worn by the patient. It detects pain and falls today and alerts nurses on a dashboard in real time. Contactless vital signs, starting with heart and breathing rate from video, are in development, along with further contactless sensors such as thermal.
+Pulse is a contactless patient monitor: cameras and computer vision, with nothing worn by the patient. It detects pain and alerts nurses on a dashboard in real time. Fall detection is an experimental prototype. Contactless vital signs, starting with heart and breathing rate from video, are in development, along with further contactless sensors such as thermal.
 
 The device sits on a bedside table in a dark room and watches so a nurse doesn't have to. It should feel like something you'd be fine leaving on all night: warm, quiet, a little alive. It is not a medical console, a security camera or a tech demo.
 
 - Calm before clever. Nothing flashes, nothing competes for attention.
 - One warm light in a dark room. Amber is the only colour that glows.
 - Honest about what it is. A student research prototype, said plainly and often.
-- Alive, not busy. The face blinks and glances. Nothing else moves for the sake of moving.
+- Alive, not busy. The face blinks and glances, the cube turns as you scroll, and the small companion moves now and then. Nothing else moves for the sake of moving.
 
 ---
 
@@ -36,14 +36,14 @@ The site has one theme: dark, the device palette below (`css/tokens.css`). There
 | Heading | `#e6e0d4` | Headings, a step brighter than body so they lead | 13.2:1 on background, 12.1:1 on surface |
 | Body text | `#d9d2c5` | Body text and links (underlined) | 11.6:1 on background, 10.6:1 on surface |
 | Muted | `#9a9387` | Labels, captions, status lines, role lines, figure step numbers | 5.7:1 on background, 5.2:1 on surface |
-| Honey (accent) | `#e9bb63` | Only: the pixel face and figure icons, the small square markers, links on hover, focus rings, the active nav underline, the ECG line. | 9.7:1 on background |
+| Honey (accent) | `#e9bb63` | Only: the pixel face and figure icons, the small square markers, links on hover, focus rings, the active nav underline, the ECG line, the Home "See it working" button, the demo's play button and the companion's bubble border. | 9.7:1 on background |
 | Dim pixel | `#998256` | Unlit pixels (at 12% opacity), so the grid stays faint but visible | |
 | Status red | `#e07a5f` | "Not built yet" flags and false alarms in the threshold demo | 5.9:1 on background |
 | Alarm colours | dashboard palette | Only where the dashboard itself is shown (screenshots). Never in site chrome. | |
 
 Rules:
 
-- The accent (honey `#e9bb63`) is rare. It marks the device (the face, figure icons, the square markers) and interaction (hover, focus, the active page). Paragraphs, labels, status lines, step numbers and role lines are never in the accent; they are Text or Muted.
+- The accent (honey `#e9bb63`) is rare. It marks the device (the face, figure icons, the square markers) and interaction (hover, focus, the active page, the one main button on Home). Paragraphs, labels, status lines, step numbers and role lines are never in the accent; they are Text or Muted.
 - Links are body text with an underline and turn the accent colour on hover.
 - There is no purple anywhere on the site. Links to Monash DeepNeuron look like every other link.
 - The Monash DeepNeuron mark is used as supplied, never recoloured: the official white mark everywhere.
@@ -51,6 +51,16 @@ Rules:
 - Lines and connectors in figures use Line 2, not the accent.
 - Banners fade to the background colour: page heroes behind their text, and the home closing banner fully over its bottom 35%, so it runs into the footer with no edge, border or gap. Text on the fade measures at least 5.1:1 (heading, large text) and 7.0:1 (links) at 375, 768 and 1440px.
 - The footer is the background colour, and the footer's pixel face sits straight on it with no plate.
+
+### The cube's colours
+
+The drawn cubes (section 5) are the only place these shades appear. They live in `js/cube-canvas.js`, because the shading is worked out for each angle.
+
+| Part | Colour |
+|---|---|
+| Top, front, left and right side | about `rgb(223,216,202)`, `rgb(202,195,181)`, `rgb(160,153,141)`, `rgb(136,129,118)` |
+| Screen, camera and lettering | `#1c1a17` and close to it |
+| Face | Honey, as everywhere else |
 
 ---
 
@@ -70,98 +80,116 @@ Rules:
 - Weeks: "Week 8" everywhere, including Media meta lines ("Video · 1:03 · Week 5").
 - Units: a space before the unit, lower case: "8 cm", "30 fps", "400 ms".
 - Quotes: curly ’ “ ” in visible text. The build converts them (`eleventy.config.js`, smartQuotes), leaving code, scripts and attributes alone.
-- Names: "Monash DeepNeuron" in full in visible text (never "MDN" or "Deep Neuron"); "Pulse"; page names Home, Project, Journal, Media, Team everywhere.
+- Names: "Monash DeepNeuron" in full in visible text (never "MDN" or "Deep Neuron"); "Pulse"; page names Home, Project, Journal, Media, Team, Contact everywhere.
 - Long reading on dark: body at 18px or more, line-height about 1.6, about 70 characters per line.
-- Headline scale: `clamp(36px, 4.6vw, 54px)` for the home hero, `-0.03em` tracking, `text-wrap: balance`.
+- Headline scale: `clamp(38px, 5.4vw, 58px)` for the home hero and page titles, `-0.03em` tracking.
+- Smallest text: 14px. The one exception is the header's two small lines, which stay at 13px.
 
 ---
 
 ## 4. The face
 
-The face is the brand. It lives on a 24 × 24 grid of square pixels (11 × 11 and 5 × 5 for small uses), drawn by `face()` in `js/pixel-grid.js`. The examples below were rendered from that function at 11 × 11 (`#` lit, `+` half-lit, `.` unlit).
+The face is the brand: two square eyes and a smile made of square pixels. `face()` in `js/pixel-grid.js` draws it on a 24 x 24 grid, 18 x 18 on the cubes and 11 x 11 on the 404 page. The eyes are always two 3 x 3 blocks.
 
-**Happy** (resting)
-```
-. . . . . . . . . . .
-. . # # # . # # # . .
-. . # # # . # # # . .
-. . # # # . # # # . .
-. . . # . . . . # . .
-. . . + # # # # + . .
-. . . . . + + . . . .
-```
+### Two smiles
 
-**Blink** (every 3.5 to 8 s)
+**The Home smile** is a soft curve with dimmer pixels where it falls between two rows (`#` full, `+` dimmer, `-` faint):
 ```
-. . . . . . . . . . .
-. . . . . . . . . . .
-. . # # # . # # # . .
-. . . . . . . . . . .
-. . . # . . . . # . .
-. . . + # # # # + . .
-. . . . . + + . . . .
+. # + . . . . . . . . + # .
+. . + # + . . . . + # + . .
+. . . - # # # # # # - . . .
+. . . . . - - - - . . . . .
 ```
 
-**Glance** (eyes move up to 2 cells; occasional, under a second)
+**The flat smile** is a flat row with one pixel raised at each end. Every pixel is the same full amber, with no point or dip in the middle:
 ```
-. . . . . . . . . . .
-. # # # . # # # . . .
-. # # # . # # # . . .
-. # # # . # # # . . .
-. . . # . . . . # . .
-. . . + # # # # + . .
-. . . . . + + . . . .
+. . # . . . . . . . . # . .
+. . . # # # # # # # # . . .
 ```
 
-**Sleepy** (eyes mostly closed and low, mouth flattening)
-```
-. . . . . . . . . . .
-. . . . . . . . . . .
-. . # # # . # # # . .
-. . . . . . . . . . .
-. . . + . . . . + . .
-. . . # # # # # # . .
-. . . . . + + . . . .
-```
+| Where | Smile |
+|---|---|
+| The large face in the Home hero, with or without JavaScript | Home smile |
+| The cubes on Home and Project | Flat, 6 pixels along the bottom |
+| 32px and 48px favicons, Apple icon, social preview | Flat, 8 pixels along the bottom |
+| 404 page (eyes closed) | Flat, 3 pixels along the bottom |
+| The companion | Flat, 4 larger pixels along the bottom |
+| 16px favicon, and the small header, footer and Team faces | Their own 5 x 5 face, with a straight mouth |
 
-**Concerned** (eyes open, mouth flat)
-```
-. . . . . . . . . . .
-. . # # # . # # # . .
-. . # # # . # # # . .
-. . # # # . # # # . .
-. . . + + + + + + . .
-. . . # # # # # # . .
-. . . . . . . . . . .
-```
+Use the Home smile only in the Home hero. Anything new uses the flat smile.
+
+### How it moves
+
+- Only the eyes move. The mouth never shifts, stretches or bends.
+- **Blink:** the eyes close to one row, every 4 to 8 s.
+- **Glance:** the eyes move up to 2 squares across and 1.5 down.
+- **Asleep:** eyes closed, the same smile.
+- **Neutral** (companion only): a straight mouth. The face never looks pained, alarmed or sad.
 
 Grid rules:
 
-- Grids sit on a Surface plate (`#24221e`, 2px radius), except the footer's small face, which sits straight on the background.
-- Lit pixels are the accent with a soft glow in the same colour; unlit pixels are the dim pixel colour at 12%.
-- Pixels are square with a 1px radius. No circles, no gradients inside a pixel.
+- Grids sit on a Surface plate (`#24221e`, 2px radius), except the Home hero face and the footer's small face, which sit straight on the background.
+- Lit pixels are the accent with a soft glow in the same colour. Unlit pixels are the dim pixel colour at 12%. The companion has no glow or unlit pixels, so its face stays crisp at 72px.
+- Pixels are square, with a 1px radius on the flat grids. No circles, no gradients inside a pixel.
 
 ---
 
-## 5. Shape
+## 5. The cube and the companion
+
+Both are drawn on a 2D canvas, with no 3D library, from the same parts in `js/cube-canvas.js`.
+
+### The cube (Home and Project)
+
+- An off-white cube with softly rounded edges (5% of its width). The edges are continuous, with no gaps or dark lines at any angle.
+- Matte, with light from the top left: the top is lightest, the front is in the middle and the sides are darker. No shiny highlights and no black outlines.
+- The round screen is 70% of the front and sits slightly back inside a thin ring. The camera is a small dark hole at the top right.
+- A soft shadow underneath, just visible.
+- It turns with the scroll, from -60 to 50 degrees, and is only drawn while it is on screen. With reduced motion it stays still. Without JavaScript it is a still picture (`assets/brand/device-cube.webp`).
+- Screen readers hear a one-sentence description.
+
+### The companion
+
+A small Pulse cube that keeps visitors company, like our keychain without the loop. `js/companion-cube.js` draws it and `js/companion.js` decides what it does.
+
+- **Look:** "pulse" in dark pixel letters on its right side and the Monash DeepNeuron logo on its back, traced from the official file. No arms, legs or outfits.
+- **Where:** 72px wide in the bottom right corner on larger screens. On phones it is 52px wide and sits on the footer's top edge, on the right. It never floats there.
+- **Arrival:** on larger screens it hops in about 2 s after the first page loads, and is already there on later pages.
+- **Moves:** every 6 to 12 s it does one small thing: a blink, glance, tilt, little hop or shuffle. On phones it only blinks or hops. A click makes it hop and speak, and every fourth click is a full spin. It sleeps after 60 s with no activity.
+- **Lines:** they are all in `_data/companion.json`. Don't add lines without asking the project lead. One line per page per visit appears by itself on larger screens. On phones it only speaks when tapped.
+- **Bubble:** Surface background, 1px amber border, square corners, General Sans 14px, one short line. It goes after 5 s. A clicked line also goes on a scroll or a click elsewhere. No chat icon, text box, typing dots, badge or sound.
+
+Rules it always keeps:
+
+- It stays still, silent and neutral while pain, alert, fall, threshold or dashboard content is on screen. Mark those parts of a page with `data-companion-quiet`. Dashboard pictures and journal posts are picked up by their words. Page banners, the Home hero and short mentions elsewhere don't count.
+- The cube never covers text, links or buttons. On larger screens it drops out of sight when there is no room. Lines that appear by themselves only show where there is space; a clicked line always shows, where it covers least.
+- It is hidden while the media viewer is open.
+- It can be closed for the rest of the visit, and the footer then shows "Bring Pulse back".
+- It never says it is watching the visitor, and never uses their camera, microphone or data.
+- It works by keyboard. Screen readers hear clicked lines, not the automatic ones. With reduced motion it stays still but can still speak.
+
+---
+
+## 6. Shape
 
 - **The pixel marker:** a single 8px square pixel in the accent colour (1px radius) in front of eyebrows and the hero kicker. It replaces the old sparkle everywhere.
-- **No buttons for links.** Anything that takes you somewhere is a plain text link: Text-colour text, 1px underline about 4px below, no background, border or padding box. On hover the text turns amber and an amber underline grows over it from the left. Only real form buttons (the contact form's submit) keep a box: a square 1px outline that turns amber on hover.
-- **Square corners.** Frames and cards have no radius. Pixels keep their 1px radius.
+- **Links look like links.** Almost everything that takes you somewhere is a plain text link: Text-colour text, 1px underline about 4px below, no background, border or padding box. On hover the text turns amber and an amber underline grows over it from the left. The one exception is "See it working" on Home, a solid amber button with square corners, because it is the main thing to do on that page.
+- **Square corners.** Frames, cards, the bubble and buttons have no radius. Pixels keep their 1px radius, and only the drawn cubes have rounded edges.
+- **Long technical detail** goes in a ruled row that opens ("How each step works"), so the main text stays short. It works without JavaScript.
+- **Key facts first.** The Project page starts with the "At a glance" table.
 - **Fixed layouts.** Every page keeps its sections and order. The home hero has the face on the left and text on the right (stacked under 768px).
 
 ---
 
-## 6. Photography
+## 7. Photography
 
 - Real photos and real footage only, never illustrations or stock. Our own hardware, our own dashboard, us.
 - **Grade: neutral-warm.** Slightly desaturated (about 94%), a touch warm (red up about 3%, blue down about 7%), no crush. It replaces the earlier cool, dark grade so photos sit with the amber instead of fighting it.
-- Banners keep a the background gradient at the text edge so Text-colour text stays at AA or better.
+- Every page keeps its photo banner. Banners keep the background gradient at the text edge so Text-colour text stays at AA or better.
 - Privacy before everything: no UNBC-McMaster frames, faces or data; nobody outside the team without their say; blur IDs, labels, addresses, other people's QR codes and screens; strip EXIF and XMP; originals stay in `uploads/originals/`, which is never published.
 
 ---
 
-## 7. Motion
+## 8. Motion
 
 Two easing curves, both tokens in `css/tokens.css` with every timing below: `cubic-bezier(0.37, 0, 0.63, 1)` (`--ease`) for colour changes, and an ease-out, `cubic-bezier(0.25, 1, 0.5, 1)` (`--reveal-ease`), for anything that moves into place.
 
@@ -196,24 +224,45 @@ About 2.3 s in all, with no looping. The line is its own layer at the back of th
 | 1.2 s / 1.6 s | Opening ECG line drawing (phones / wider) |
 | 10 s | Breath cycle (glow, brightness, scroll cue) |
 
-- **Reduced motion:** everything shows at once. No opening, fade-ups, banner settle, image zoom, cross-fade, tilt or glancing; underlines appear without growing. The face is awake and static, with no tracking, blinks or glow animation.
-- **Without JavaScript:** nothing is hidden, and a static lit face stands in for the hero grid.
+- **Reduced motion:** everything shows at once. No opening, fade-ups, banner settle, image zoom, cross-fade, tilt or glancing, and the cubes and companion stay still; underlines appear without growing. The face is awake and static, with no tracking, blinks or glow animation.
+- **Without JavaScript:** nothing is hidden, a static lit face stands in for the hero grid, and the cubes are still pictures. There is no companion.
 - Only opacity and transforms animate, so nothing shifts the layout.
-- **Allowed:** the above, the threshold slider, the media viewer, the cube's scroll rotation.
-- **Not allowed:** parallax, bouncing, rotating or blurring in, letter-by-letter text, autoplaying video with sound, looping background motion, animated gradients, spinners, count-ups.
+- **Allowed:** the above, the threshold slider, the media viewer, the cube's scroll rotation, and the companion's small hops, tilts and spin (section 5).
+- **Not allowed** (apart from the companion): parallax, bouncing, rotating or blurring in, letter-by-letter text, autoplaying video with sound, looping background motion, animated gradients, spinners, count-ups.
 
 ---
 
-## 8. Voice
+## 9. Voice
 
 Write the way a student would explain the project to a friend.
 
+### Headings and intros
+
+- A heading says what the section is about, in everyday words. If a friend would ask "what do you mean?", rewrite it.
+- Prefer a short label or a plain sentence over a clever line.
+
+| Instead of | Write |
+|---|---|
+| One camera, three frozen models, and a number. | How Pulse works |
+| Above threshold, and only above threshold, an alert goes out. | Pulse sends an alert when the pain score passes a set level, called the threshold. |
+| We train on a physiotherapy clinic and aim at a bedroom. | Our training data doesn't match a real bedroom yet. |
+| Proof it's not just slides. | Photos and demos |
+
+- Explain a technical word the first time it appears, or leave it for the "How each step works" row.
+- Keep the body text of dated journal posts as it was written. If something changes later, add a short dated note instead.
+
+### Facts and wording
+
 - First person plural: "we". Short, normal sentences. Specific facts and numbers.
 - Say what it is plainly: a research prototype built by students, not a medical device, not tested with patients.
-- Describe Pulse as a contactless patient monitor: cameras and computer vision, nothing worn by the patient. It detects pain and falls today and alerts nurses on a dashboard in real time.
-- Call the vitals work "contactless vital signs, starting with heart and breathing rate from video", and always mark it as in development, like thermal and other contactless sensors. The pattern: "Pulse detects pain and falls today. Contactless vital signs, starting with heart and breathing rate from video, are in development."
+- Describe Pulse as a contactless patient monitor: cameras and computer vision, nothing worn by the patient. It detects pain and alerts nurses on a dashboard in real time.
+- Falls: "Pulse detects pain. Fall detection is an experimental prototype." Never list falls next to pain as if both work equally well.
+- Device status: "Shell printed, parts in hand, hardware integration in progress." Don't say assembly has started.
+- Clinical input: "Not yet. Talking to nurses is a next step." Code: "Available on request."
+- Video: "The dashboard never stores video." Don't say that Pulse never stores video, because separate research tools can. If a bed's camera is on another laptop, that laptop sends its video over the local network to the main one, and the dashboard doesn't save it on either laptop.
+- Call the vitals work "contactless vital signs, starting with heart and breathing rate from video", and always mark it as in development, like thermal and other contactless sensors. The pattern: "Pulse detects pain. Fall detection is an experimental prototype. Contactless vital signs, starting with heart and breathing rate from video, are in development."
 - Never list vital signs next to pain and falls as if they already work (not "detects pain, falls and vital signs").
-- Approved talking points on why contactless: less invasive (nothing stuck to fragile skin, nothing to wear while sleeping, no wires to get tangled in); nothing to pull off (patients who are confused or restless, for example with dementia, often remove sensors); less work for nurses (no sensors to attach, charge, reattach or clean between patients); it watches the whole person (facial expression and body movement show signs of pain and falls that a single sensor wouldn't). Pair them with privacy where it fits: video is never stored, and the privacy view blurs the patient on the dashboard.
+- Approved talking points on why contactless: less invasive (nothing stuck to fragile skin, nothing to wear while sleeping, no wires to get tangled in); nothing to pull off (patients who are confused or restless, for example with dementia, often remove sensors); less work for nurses (no sensors to attach, charge, reattach or clean between patients); it watches the whole person (facial expression and body movement can show signs of pain that a single sensor wouldn't). Pair them with privacy where it fits: the dashboard never stores video, and the privacy view can blur the patient on screen.
 - Don't claim clinical outcomes, such as "reduces falls" or "improves recovery", until Pulse has been tested with patients.
 - Don't say "video only" or "camera only": more contactless sensors are planned.
 - "Nurse" in the main positioning; "carer" only for home use.
@@ -224,16 +273,16 @@ Write the way a student would explain the project to a friend.
 
 ---
 
-## 9. Accessibility
+## 10. Accessibility
 
-- Text at 4.5:1 or better everywhere; non-text boundaries at 3:1 where they carry meaning. The lowest text ratio on any page is 5.8:1 (Muted on Surface).
+- Text at 4.5:1 or better everywhere; non-text boundaries at 3:1 where they carry meaning. The lowest text ratio on plain backgrounds is 4.7:1.
 - Focus ring: 2px outline in the accent colour, 3px offset, with a gap in the background colour, so it shows on the background, the surface and photos.
 - One `h1` per page, no skipped heading levels, every section labelled.
-- No sideways scroll at 375px.
+- No sideways scroll at 320px or wider.
 
 ---
 
-## 10. Dashboard
+## 11. Dashboard
 
 The nurse dashboard (pulse-ai, `dashboard/frontend`, tokens in `src/app/ui/tokens.css`) uses this kit's two palettes and General Sans, with its own rule for colour: **calm stays quiet, problems are unmissable.** Semantic colour is used sparingly, and colour is never the only signal: every coloured state also has a word, an icon shape or a position.
 
@@ -281,19 +330,21 @@ The nurse dashboard (pulse-ai, `dashboard/frontend`, tokens in `src/app/ui/token
 - Privacy view is a setting, off by default: when on, every video is blurred so patients can't be identified, nurses can still tap View camera (60 s, logged), and the face mesh (overlay dots) shows over the blur at 60%; over the real picture at 35%.
 - No borders or divider lines, and no dotted or dashed lines anywhere: areas are separated by space and surface colour. Lines only where they carry meaning (the gaps between videos, alarm outlines, chart axes and thresholds as faint solid lines, the bottom edge of form fields).
 
-## 11. Don'ts
+## 12. Don'ts
 
 - Don't use purple. Don't recolour the Monash DeepNeuron mark.
 - Don't add a second accent colour. Amber is the only one.
 - Don't use alarm colours (red, orange, green status colours) outside the dashboard.
 - Don't use Pixelify Sans for anything but the "Pulse" wordmark.
 - Don't use monospace, or uppercase letter-spaced labels, anywhere.
-- Don't put a pixel grid straight on the background (except the footer face); use the Surface plate.
-- Don't style links as buttons. Only real form buttons get a box.
+- Don't put a pixel grid straight on the background (except the Home hero and footer faces); use the Surface plate.
+- Don't style links as buttons, apart from "See it working" on Home.
 - Don't round frames or cards.
+- Don't use the Home smile anywhere else, and don't make the face look pained, alarmed or sad.
+- Don't add a chat box or sound to the companion.
 - Don't put white charts or screenshots straight on the background; frame them.
 - Don't use illustrations, stock photos or AI-generated images.
-- Don't add parallax or new kinds of motion. Entrances on scroll use `data-reveal` and its shared timing only.
+- Don't add parallax or new kinds of motion beyond the companion's. Entrances on scroll use `data-reveal` and its shared timing only.
 - Don't add a light mode or a theme switch. The site is dark only.
 - Don't call Pulse a medical device, imply it has been tested with patients, or overstate what runs live.
 - Don't write em-dashes.
@@ -301,6 +352,6 @@ The nurse dashboard (pulse-ai, `dashboard/frontend`, tokens in `src/app/ui/token
 ### Media gallery
 
 - Every tile is just the image, 4:3, filled edge to edge (`object-fit: cover`) with no frame, border or background. Each item's focal point is `focus` in `_data/media.json`. The full uncropped image shows in the viewer.
-- Under each tile: the caption in General Sans 15px body colour, up to two lines (cut at a whole word with an ellipsis if longer), then the meta line in 13px muted ("Video · 1:03 · Week 5", "Screenshot · simulated data · Week 10").
+- Under each tile: the caption in General Sans 14px body colour on one line (cut with an ellipsis if longer), with the label in 14px muted beside it ("Video · 1:03 · Week 5", "Screenshot · simulated data · Week 10").
 - Video tiles carry a small round play button, bottom left, 12px in.
 - Screenshots of the dashboard (a dark UI) are used as they are, edge to edge, with no frame or shadow.

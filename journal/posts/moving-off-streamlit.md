@@ -8,7 +8,7 @@ category: "build-log"
 date: 2026-09-26
 author: "naychi"
 readTime: 2
-excerpt: "A decision, not a writeup: the nurse dashboard is moving off Streamlit, because an alert that arrives late is worse than no alert."
+excerpt: "We're moving the nurse dashboard off Streamlit because it's too slow for alerts."
 motif: lattice
 listMotif: lattice
 chainOrder: -2

@@ -4,7 +4,7 @@ permalink: "project.html"
 title: "Project: Pulse"
 description: "How Pulse works: a contactless monitor with two branches, for in bed and out of bed, that detects pain and alerts nurses on a live dashboard. Fall detection is an experimental prototype. Contactless vital signs, starting with heart and breathing rate from video, are in development. As of the 7 October 2026 showcase it is a working prototype, and the camera cube has its shell printed and hardware integration in progress. The device, the dataset, its limits, and the roadmap."
 ogTitle: "Project: Pulse"
-ogDescription: "Two branches, one threshold, and an honest account of what a five-person student project can and cannot do."
+ogDescription: "How Pulse detects pain and alerts nurses, and what it can't do yet."
 # Top banner: crop of uploads/originals/dashboard_1.png (Bed 02 and Bed 01
 # tiles below the nav bar; the bystander behind the glass is blurred in the
 # file). Swap by changing only these values.
@@ -31,10 +31,10 @@ extraScripts:
         <span class="pixel-mark pixel-mark--on-dark" aria-hidden="true"></span>
         <span class="is-plain eyebrow__label eyebrow__label--on-charcoal">The project</span>
       </span>
-      <h1 id="p-title" style="margin:0;max-width:22ch;font:500 clamp(38px,5.4vw,58px)/1.07 var(--font-sans);letter-spacing:-0.03em">One camera, three frozen models, and a number.</h1>
+      <h1 id="p-title" style="margin:0;max-width:22ch;font:500 clamp(38px,5.4vw,58px)/1.07 var(--font-sans);letter-spacing:-0.03em">How Pulse works</h1>
     </div>
     <div class="page-hero__intro">
-      <p class="page-hero__lede">Pulse is a contactless patient monitor. It detects pain and alerts nurses in real time. Fall detection is an experimental prototype. Contactless vital signs are in development. This page explains how: what it watches for, how the pipeline works, how we decide when to wake someone up, and where it currently stops being true.</p>
+      <p class="page-hero__lede">Pulse is a contactless patient monitor. It detects pain and alerts nurses in real time. Fall detection is an experimental prototype. Contactless vital signs are in development. This page covers what it looks for, how it works, when it sends an alert, and what it can't do yet.</p>
     </div>
   </div>
 </section>
@@ -105,7 +105,7 @@ extraScripts:
           <span class="pixel-mark" aria-hidden="true"></span>
           <span class="is-plain eyebrow__label">03 · How it works</span>
         </span>
-        <h2 data-reveal id="how-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Two branches, because in bed and out of bed aren't the same problem.</h2>
+        <h2 data-reveal id="how-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Pulse works differently when the patient is in bed and out of bed.</h2>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">In bed, a blanket hides the body, so Pulse reads the face: a CNN and an LSTM turn facial expression into a pain score from 0 to 16. Out of bed, the body is visible, so a pose model tracks 33 points on it to read posture and movement. Both run live and feed the same alert engine. Fall detection is the one part that is still experimental.</p>
 
         <figure class="pipe-figure" data-reveal>
@@ -205,9 +205,9 @@ extraScripts:
           <span class="pixel-mark" aria-hidden="true"></span>
           <span class="is-plain eyebrow__label">04 · Deciding when to alert</span>
         </span>
-        <h2 data-reveal id="thr-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Above threshold, and only above threshold, an alert goes out.</h2>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Below it, the room stays quiet. False alarms cost trust: a nurse who is woken three times a night by a sneeze stops trusting the fourth alert, and the fourth alert is the one that matters.</p>
-        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Move the slider to see the trade. The twenty values are illustrative, not measured. The working dashboard uses demo defaults, not clinical thresholds.</p>
+        <h2 data-reveal id="thr-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Pulse sends an alert when the pain score passes a set level, called the threshold.</h2>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Below that level, nothing happens. If there are too many false alarms, nurses stop trusting the alerts and could miss a real one.</p>
+        <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Move the slider to see how the threshold changes false alarms and missed pain. The twenty values are illustrative, not measured. The working dashboard uses demo defaults, not clinical thresholds.</p>
 
         <figure data-reveal style="margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:24px">
           <figcaption class="fig-cap metadata"><span class="fig-num">Figure 2</span> · Threshold demo · 20 illustrative confidence values</figcaption>
@@ -381,13 +381,13 @@ extraScripts:
           <span class="pixel-mark" aria-hidden="true"></span>
           <span class="is-plain eyebrow__label">07 · The data</span>
         </span>
-        <h2 data-reveal id="data-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">We train on a physiotherapy clinic and aim at a bedroom.</h2>
+        <h2 data-reveal id="data-h" style="margin:0;max-width:32ch;font:500 clamp(28px,3.6vw,38px)/1.15 var(--font-sans);letter-spacing:-0.02em">Our training data doesn't match a real bedroom yet.</h2>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">Our models are trained on a published clinical dataset: video of adult patients in a clinical setting, with pain scored frame by frame.</p>
         <p data-reveal style="margin:0;max-width:68ch;font:400 17px/1.7 var(--font-sans);color:var(--ink-body)">That isn't the situation we're building for. The footage shows adults sitting up, well lit and facing the camera, in acute pain provoked on purpose. Our target is a person lying down, in a dark room, seen from an angle, possibly in chronic pain. Nothing in our demo shows that Pulse works there yet.</p>
         <details class="more" data-reveal>
           <summary class="more__summary"><span>What we do about the gap, and the licence</span><span class="more__sign" aria-hidden="true"></span></summary>
           <div class="more__body">
-            <p class="more__text">We align faces before the CNN, and train on copies that are rotated and seen from slightly different angles. That narrows the gap. It does not close it.</p>
+            <p class="more__text">We align faces before the CNN, and train on copies that are rotated and seen from slightly different angles. This helps, but it doesn't fully fix the problem.</p>
             <p class="more__text">The dataset is licensed for non-commercial research and teaching only, and we use it under those terms.</p>
           </div>
         </details>
