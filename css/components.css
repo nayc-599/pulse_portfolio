@@ -949,11 +949,24 @@ main section[id] { scroll-margin-top: 74px; }
   .where-intro__cube { --cube-zoom: 0.9; margin: 20px 0 0 0; }
 }
 
-/* Without 3D transforms the cube collapses to its flat front face. */
-@supports not (transform-style: preserve-3d) {
-  .device-cube__cube { transform: none !important; }
-  .device-cube__cube > div:not(:first-child) { display: none; }
-  .device-cube__cube > div:first-child { transform: none !important; }
+/* The device cube (partials/device-cube.njk): a 200px box, times --cube-zoom,
+   with 28px above and below. The canvas is 360px so the turning cube and its
+   shadow have room to draw past the box without moving anything. */
+.device-cube {
+  --cube: calc(200px * var(--cube-zoom, 1));
+  position: relative;
+  height: calc(var(--cube) * 1.28);
+  min-width: var(--cube);
+}
+.device-cube__canvas, .device-cube__still {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--cube) * 1.8);
+  max-width: none;
+  height: calc(var(--cube) * 1.8);
+  margin: calc(var(--cube) * -0.9) 0 0 calc(var(--cube) * -0.9);
+  pointer-events: none;
 }
 
 /* Page top banner: Team, Project, Journal, Media. One height rule for every

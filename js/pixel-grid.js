@@ -111,16 +111,29 @@ export function face(g, opts) {
         set(cx + ex, cy + ey, 1);
   }
 
-  const x0 = 6 * s, x1 = 17 * s, span = x1 - x0;
-  for (let x = x0; x <= x1; x += 1) {
-    const t = span === 0 ? 0 : (x - x0) / span;
-    const ySmile = 14 * s + 2.4 * s * Math.sin(Math.PI * t);
-    const yFlat = 15.2 * s;
-    const y = lerp(ySmile, yFlat, flat);
-    const yf = Math.floor(y), fr = y - yf;
-    set(x, yf, 1 - fr * 0.55);
-    if (fr > 0.15) set(x, yf + 1, fr);
+  // The Home hero keeps its own rounder smile (opts.curved): a curve with
+  // dimmer pixels where it falls between two rows.
+  if (opts.curved) {
+    const from = 6 * s, to = 17 * s;
+    for (let x = from; x <= to; x += 1) {
+      const y = 14 * s + 2.4 * s * Math.sin(Math.PI * (x - from) / (to - from));
+      const yf = Math.floor(y), fr = y - yf;
+      set(x, yf, 1 - fr * 0.55);
+      if (fr > 0.15) set(x, yf + 1, fr);
+    }
+    return;
   }
+
+  // Everywhere else, the smile is a flat row centred under the eyes, with one pixel raised at
+  // each end. Every pixel is fully lit, and it never moves or bends: only the
+  // eyes blink and glance. `flat` drops the raised ends for a neutral face.
+  const mid = (Math.round(7 * s) + Math.round(16 * s)) / 2;
+  const x0 = Math.ceil(mid - 4 * s), x1 = Math.floor(mid + 4 * s);
+  const row = Math.ceil(15 * s);
+  for (let x = x0; x <= x1; x++) set(x, row, 1);
+  const ends = flat ? row : row - 1;
+  set(x0 - 1, ends, 1);
+  set(x1 + 1, ends, 1);
 }
 
 // 5x5 wordmark face - hand-plotted, too small for face()

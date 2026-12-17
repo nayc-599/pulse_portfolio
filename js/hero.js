@@ -282,7 +282,7 @@ if (root) {
       if (opening.shown && t >= textAt + TEXT_MS && t >= L.lineMs + FADE_MS) { settleFace(); opening = null; }
     }
 
-    face(grid, { dx: state.eye.x, dy: state.eye.y, blink: state.blink, flat: 0 });
+    face(grid, { dx: state.eye.x, dy: state.eye.y, blink: state.blink, curved: true });
     paint(grid, grid.buf, state.bright);
 
     // Scroll tilt, on the face's column.
@@ -309,7 +309,7 @@ if (root) {
   if (rm || !grid) {
     state.awake = true; state.bright = 1; state.blink = 0;
     if (grid) {
-      face(grid, { dx: 0, dy: 0, blink: 0, flat: 0 });
+      face(grid, { dx: 0, dy: 0, blink: 0, curved: true });
       paint(grid, grid.buf, 1);
     }
     if (glowEl) glowEl.style.opacity = '0.6';
